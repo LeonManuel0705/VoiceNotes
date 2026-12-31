@@ -1,43 +1,34 @@
-# Virtual environment
-venv/
-.venv/
-env/
-
 # Python
+.venv/
+venv/
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
 *.egg-info/
 dist/
 build/
+.pytest_cache/
+.ruff_cache/
 
-# IDE
-.vscode/
-.idea/
+# Benchmark audio, models and intermediate results
+bench/cache/
+bench/data/
 
-# Claude
-.claude/
+# Left behind by version 1, may contain recordings and voices
+/app/
+/data/
+/models/
+/voice_profiles/
+/audio_temp/
 
-# Temporary files
-audio_temp/
-*.tmp
-*.log
-
-# Environment variables (secrets)
+# Never commit
 .env
+*.db
+*.wav
+*.flac
 
-# Data (contains database with recordings)
-data/
-
-# Voice profiles (user-specific data, keep folder structure)
-voice_profiles/*
-!voice_profiles/.gitkeep
-
-# Logs (user diagnostic data)
-app/logs/
-
-# OS files
+# Editors and system files
+.idea/
+.vscode/
 .DS_Store
 Thumbs.db
+*.log

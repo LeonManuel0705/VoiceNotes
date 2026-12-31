@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "voicenotes"
+version = "2.0.0"
+description = "Record a lecture, keep the voice you want, read it back. Entirely on your own machine."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "av>=14",
+    "flask>=3.1",
+    "huggingface-hub>=0.30",
+    "numpy>=2.2",
+    "onnx-asr>=0.13",
+    "onnxruntime>=1.22",
+    "parakeet-mlx>=0.8; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "python-docx>=1.1",
+    "reportlab>=4.2",
+    "scipy>=1.15",
+    "sounddevice>=0.5",
+    "soundfile>=0.13",
+]
+
+[project.optional-dependencies]
+insights = ["mlx-lm>=0.32; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+whisper = ["faster-whisper>=1.2"]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.scripts]
+voicenotes = "voicenotes.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voicenotes"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["models: needs downloaded models"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]

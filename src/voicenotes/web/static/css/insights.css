@@ -1,0 +1,138 @@
+.insight-starter {
+  margin-left: auto;
+}
+
+.insight-starter + .note-actions {
+  margin-left: 2px;
+}
+
+.insights {
+  padding-top: 24px;
+}
+
+.insights > h2,
+.insight-head h2 {
+  font-size: 17px;
+}
+
+.insights > h2 {
+  margin: 24px 0 8px;
+}
+
+.insight-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  margin-bottom: 4px;
+}
+
+.insight-head .icon-button {
+  width: 30px;
+  height: 30px;
+}
+
+.insight-head .button {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+
+.insight-summary,
+.insight-keyPoints,
+.insight-tasks {
+  transition: color var(--normal), background-color var(--normal);
+}
+
+.insights[data-outdated] :is(.insight-summary, .insight-keyPoints, .insight-tasks) {
+  color: var(--ink-soft);
+}
+
+.insights[data-outdated] .insight-tasks {
+  background: var(--well);
+}
+
+.insight-summary {
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.insight-keyPoints,
+.insight-tasks {
+  display: grid;
+  gap: 9px;
+  line-height: 1.45;
+}
+
+.insight-keyPoints li,
+.insight-tasks li {
+  position: relative;
+  padding-left: 17px;
+}
+
+.insight-keyPoints li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0.2em;
+  width: 5px;
+  height: 1.05em;
+  border-radius: var(--round);
+  background: var(--ink-faint);
+}
+
+.insight-tasks {
+  gap: 0;
+  padding: 7px;
+  border-radius: 20px;
+  background: light-dark(#fff1c2, #2e2c20);
+}
+
+.insight-tasks li {
+  padding-left: 0;
+}
+
+.insight-task {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 13px;
+  text-align: left;
+  transition: background-color var(--fast), transform var(--fast) var(--out);
+}
+
+button.insight-task:hover {
+  background: light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.08));
+}
+
+button.insight-task:active {
+  transform: scale(0.985);
+}
+
+.insight-time {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.insight-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.insight-work {
+  display: grid;
+  gap: 12px;
+  padding-top: 6px;
+  font-weight: 600;
+}
+
+@media (max-width: 1240px) {
+  .insights {
+    max-width: 640px;
+    padding-top: 6px;
+  }
+}

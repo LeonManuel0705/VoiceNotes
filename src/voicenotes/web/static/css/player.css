@@ -1,0 +1,168 @@
+.player {
+  position: absolute;
+  z-index: 4;
+  inset: auto 18px 16px;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  height: 88px;
+  padding: 0 16px 0 14px;
+  border: 1px solid var(--glass-line);
+  border-radius: 28px;
+  background: var(--dock);
+  box-shadow: var(--shadow-l);
+}
+
+.player-keys,
+.player-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.player-now,
+.player-end {
+  min-width: 46px;
+  font-weight: 650;
+}
+
+.player-now {
+  text-align: right;
+}
+
+.player-end {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.player-speed {
+  min-width: 48px;
+  height: 36px;
+  padding: 0 9px;
+  border-radius: var(--round);
+  font-weight: 650;
+  transition: background-color var(--fast), transform var(--fast) var(--out);
+}
+
+.player-speed:hover,
+.player-speed[aria-expanded="true"] {
+  background: light-dark(rgb(22 33 44 / 0.07), rgb(255 255 255 / 0.09));
+}
+
+.player-speed:active {
+  transform: scale(0.94);
+}
+
+.wave {
+  position: relative;
+  height: 58px;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: none;
+  view-transition-name: voices;
+}
+
+.wave canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.wave > canvas {
+  transition: opacity var(--slow) ease;
+}
+
+.wave[data-started] > canvas {
+  opacity: 0.36;
+}
+
+.wave-played {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translateX(-100%);
+}
+
+.wave-head {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: -1.5px;
+  width: 3px;
+  border-radius: var(--round);
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.wave-bubble {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 0;
+  padding: 3px 9px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--fast);
+}
+
+.wave:hover .wave-bubble {
+  opacity: 1;
+}
+
+@media (max-width: 1080px) {
+  .player-keys .icon-button-ghost {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .player {
+    inset: auto 8px 10px;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: 46px 54px;
+    gap: 4px 8px;
+    height: 122px;
+    padding: 8px 14px;
+    border-radius: 26px;
+  }
+
+  .player .wave {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    height: 44px;
+  }
+
+  .player-keys {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .player-keys .icon-button-ghost {
+    display: inline-grid;
+  }
+
+  .player-keys .icon-button-voice {
+    width: 48px;
+    height: 48px;
+  }
+
+  .player-now {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: left;
+    padding-left: 4px;
+  }
+
+  .player-end {
+    display: none;
+  }
+
+  .player-tools {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}

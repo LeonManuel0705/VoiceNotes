@@ -1,0 +1,410 @@
+.recording {
+  display: grid;
+  grid-template-rows: auto minmax(110px, 400px) minmax(28dvh, 1fr) auto;
+}
+
+.record-head {
+  padding: 18px 40px 0;
+}
+
+.record-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: -10px;
+}
+
+.record-bar .note-folder,
+.record-bar .icon-button {
+  color: var(--ink);
+}
+
+.record-bar .demo-line {
+  margin: 0 0 0 auto;
+}
+
+.record-state {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding-bottom: 14px;
+  font: 700 24px/1.1 var(--font-display);
+}
+
+.record-state .icon {
+  flex: none;
+  color: var(--danger);
+}
+
+.recording[data-notice] .feed-hint {
+  opacity: 0;
+}
+
+.record-now {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.timer {
+  font: 800 116px/0.95 var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+.timer-digits {
+  display: flex;
+}
+
+.digit {
+  display: inline-block;
+  width: 0.57em;
+  text-align: center;
+}
+
+.digit-colon {
+  width: 0.3em;
+  transform: translateY(-0.06em);
+}
+
+.record-voices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 560px;
+  padding-bottom: 12px;
+}
+
+.record-voice {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 230px;
+  height: 40px;
+  padding: 0 16px 0 14px;
+  border-radius: var(--round);
+  background: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.08));
+  color: var(--voice-text);
+  font-weight: 650;
+}
+
+.record-voice[data-now] {
+  background: var(--voice-strong);
+  color: var(--on-voice);
+}
+
+.record-voice[data-now] .voice-bars i {
+  background: currentColor;
+}
+
+.ribbon {
+  position: relative;
+  min-height: 0;
+  transition: opacity var(--normal);
+}
+
+.ribbon-track {
+  position: absolute;
+  inset: 0 14px 0 0;
+  overflow: hidden;
+}
+
+.ribbon[data-paused] {
+  opacity: 0.5;
+}
+
+.ribbon-wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.ribbon-pen {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 8px;
+  height: 100%;
+}
+
+.ribbon-pen path {
+  stroke: var(--ink);
+  stroke-width: 8px;
+}
+
+.feed {
+  position: relative;
+  min-height: 0;
+}
+
+.feed-scroll {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 30px 40px 10px;
+  -webkit-mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.5) 30%, #000 62%);
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.5) 30%, #000 62%);
+}
+
+.feed[data-reading] .feed-scroll {
+  -webkit-mask-image: linear-gradient(transparent, #000 34px, #000 calc(100% - 34px), transparent);
+  mask-image: linear-gradient(transparent, #000 34px, #000 calc(100% - 34px), transparent);
+}
+
+.feed .icon-button-stage {
+  position: absolute;
+  right: 40px;
+  bottom: 10px;
+  width: 44px;
+  height: 44px;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.feed .icon-button-stage:hover {
+  background: color-mix(in srgb, var(--ink) 86%, var(--sheet));
+  color: var(--on-ink);
+}
+
+.feed-scroll:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--radius-l);
+}
+
+.feed-list {
+  flex: none;
+  width: 100%;
+  max-width: 860px;
+  margin-top: auto;
+}
+
+.feed-turn {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 90px;
+}
+
+.feed-turn + .feed-turn {
+  margin-top: 16px;
+}
+
+.feed-hint {
+  color: color-mix(in srgb, var(--ink) 62%, transparent);
+  font: 700 27px/1.3 var(--font-display);
+}
+
+.feed-name {
+  color: light-dark(color-mix(in srgb, var(--voice-text) 78%, var(--ink)), var(--voice-text));
+  font: 700 15px/1.5 var(--font-text);
+}
+
+.feed-name:empty {
+  display: none;
+}
+
+.feed-text {
+  font-size: 22px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.sentence:not([data-known]) {
+  opacity: 0.68;
+}
+
+.draft {
+  color: color-mix(in srgb, var(--ink) 66%, transparent);
+}
+
+.draft-word {
+  display: inline-block;
+  white-space: pre;
+}
+
+.draft-pulse {
+  display: inline-block;
+  width: 20px;
+  height: 17px;
+  margin-left: 4px;
+  vertical-align: -2px;
+}
+
+.draft-pulse path {
+  stroke: var(--ink);
+  stroke-width: 4px;
+}
+
+.record-controls {
+  display: grid;
+  place-items: center;
+  min-height: 146px;
+  padding: 6px 16px 16px;
+}
+
+.record-keys {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 22px;
+}
+
+.record-keys > :first-child {
+  justify-self: end;
+}
+
+.record-keys > :last-child {
+  justify-self: start;
+}
+
+.button-stage {
+  height: 48px;
+  padding: 0 21px;
+  background: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.1));
+}
+
+.button-stage:hover {
+  background: light-dark(#ffffff, rgb(255 255 255 / 0.18));
+}
+
+.stop {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 5px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: var(--record);
+  color: #ffffff;
+  font: 700 16.5px/1 var(--font-text);
+  box-shadow: 0 10px 26px -12px rgb(221 44 36 / 0.7);
+  transition: background-color var(--fast), transform var(--normal) var(--spring);
+}
+
+.stop:hover {
+  background: var(--record-hover);
+  transform: scale(1.05);
+}
+
+.stop:active {
+  transform: scale(0.93);
+  transition-duration: 90ms;
+}
+
+.record-sure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.record-sure strong {
+  margin-right: 10px;
+  font: 700 21px/1.2 var(--font-display);
+}
+
+.record-sure .button {
+  height: 48px;
+  padding: 0 21px;
+}
+
+@media (max-width: 820px) {
+  body:has(.recording) .tabbar {
+    display: none;
+  }
+
+  body:has(.recording) .shell {
+    height: 100dvh;
+  }
+
+  .record-head {
+    padding: 10px 16px 0;
+  }
+
+  .record-now {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+  }
+
+  .timer {
+    font-size: 84px;
+  }
+
+  .record-state {
+    align-items: flex-end;
+    padding-bottom: 8px;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+  }
+
+  .record-state .icon {
+    display: none;
+  }
+
+  .record-voices {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    grid-column: 1 / -1;
+    max-width: calc(100vw - 32px);
+    padding-bottom: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .record-voice {
+    flex: none;
+    height: 36px;
+  }
+
+  .feed-scroll {
+    padding: 26px 16px 10px;
+  }
+
+  .feed .icon-button-stage {
+    right: 16px;
+  }
+
+  .feed-text {
+    font-size: 19px;
+  }
+
+  .record-controls {
+    min-height: 112px;
+    padding-bottom: 10px;
+  }
+
+  .stop {
+    gap: 3px;
+    width: 92px;
+    height: 92px;
+    font-size: 14.5px;
+  }
+
+  .record-bar {
+    flex-wrap: wrap;
+  }
+
+  .record-bar .demo-line {
+    margin: 0 0 0 10px;
+  }
+
+  .record-keys {
+    gap: 12px;
+  }
+
+  .button-stage {
+    padding: 0 16px;
+  }
+
+  .record-sure strong {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+  }
+}

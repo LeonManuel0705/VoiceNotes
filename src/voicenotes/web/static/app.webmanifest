@@ -1,0 +1,9 @@
+{
+  "name": "VoiceNotes",
+  "short_name": "VoiceNotes",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e6edf2",
+  "theme_color": "#e6edf2",
+  "icons": [{ "src": "/static/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

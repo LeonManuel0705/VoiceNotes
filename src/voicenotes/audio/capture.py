@@ -22,6 +22,8 @@ def _sounddevice() -> Any:
         import sounddevice
     except OSError as error:
         raise MicrophoneError("PortAudio is missing, so no microphone can be used.") from error
+    except Exception as error:
+        raise MicrophoneError("The sound system does not answer, so no microphone can be used.") from error
     return sounddevice
 
 

@@ -34,18 +34,20 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
 
 @pytest.fixture(autouse=True)
 def quiet_computer(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    import sounddevice
-
     def refuse(*_args: object, **_kwargs: object) -> None:
         raise AssertionError("Tests must not open a browser or an audio stream.")
 
     for name in ("open", "open_new", "open_new_tab"):
         monkeypatch.setattr(webbrowser, name, refuse)
+    monkeypatch.setenv("VOICENOTES_HOME", str(tmp_path / "home"))
+    try:
+        import sounddevice
+    except Exception:
+        return
     for name in ("InputStream", "OutputStream", "Stream", "RawInputStream", "RawOutputStream", "RawStream"):
         monkeypatch.setattr(sounddevice, name, refuse)
     for name in ("play", "rec", "playrec"):
         monkeypatch.setattr(sounddevice, name, refuse)
-    monkeypatch.setenv("VOICENOTES_HOME", str(tmp_path / "home"))
 
 
 def unit(*values: float) -> np.ndarray:

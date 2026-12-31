@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import sys
 import types
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -177,3 +178,13 @@ def test_a_computer_without_a_working_microphone_says_so(sound, monkeypatch):
     sound.plugged = []
     with pytest.raises(MicrophoneError, match="Built-in could not be opened: Device unavailable"):
         Microphone().start(lambda _: None)
+
+
+def test_a_computer_without_a_sound_system_is_explained(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    (tmp_path / "sounddevice.py").write_text("raise RuntimeError('no server')")
+    monkeypatch.syspath_prepend(tmp_path)
+    monkeypatch.delitem(sys.modules, "sounddevice", raising=False)
+    with pytest.raises(MicrophoneError, match="sound system does not answer"):
+        list_devices()

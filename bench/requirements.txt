@@ -1,0 +1,11 @@
+faster-whisper>=1.2
+huggingface-hub>=0.30
+numpy>=2.0
+onnx-asr>=0.13
+onnxruntime>=1.22
+pyarrow>=18
+scipy>=1.14
+soundfile>=0.13
+speechbrain>=1.0
+torch>=2.6
+torchaudio>=2.6

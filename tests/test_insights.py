@@ -5,6 +5,7 @@ from test_export import make_note, segment, speaker
 
 from voicenotes.insights import InsightsError, summarise
 from voicenotes.insights.answers import AnswerError, Task, parse_overview, parse_tasks
+from voicenotes.insights.dates import LATER, asks_for_later
 from voicenotes.insights.evidence import Evidence
 from voicenotes.insights.exams import announces_exam, is_certain
 from voicenotes.insights.passages import read_passages
@@ -232,7 +233,8 @@ EXAM = "Wir schreiben am Montag die Klausur."
 def talk(*turns):
     turns = [(TEACHER, " ".join(START)), *turns]
     segments = [segment(index, who, text) for index, (who, text) in enumerate(turns)]
-    return make_note(segments=segments, speakers=[speaker(1), speaker(2)], insights=None)
+    present = [speaker(who - 100) for who in sorted({who for who, _ in turns} - {None})]
+    return make_note(segments=segments, speakers=present, insights=None)
 
 
 @pytest.mark.parametrize(
@@ -245,6 +247,18 @@ def talk(*turns):
         [(TEACHER, "Nein, am Dienstag habt ihr frei.")],
         [(TEACHER, "Moment, am Dienstag ist ja Wandertag.")],
         [(TEACHER, "Nein, wir schreiben am Dienstag nicht.")],
+        [(TEACHER, "Moment, am Dienstag, da ist ja Wandertag.")],
+        [(TEACHER, "Nein, am Freitag, da ist Zeugnisausgabe.")],
+        [(TEACHER, "Moment, Mittwoch, da ist doch schon die Mathearbeit.")],
+        [(TEACHER, "Entschuldigung, am Freitag, das ist ein Feiertag.")],
+        [(TEACHER, "Sorry, am Donnerstag, was war da noch mal.")],
+        [(TEACHER, "Quatsch, am 12. Januar, da fängt das Praktikum an.")],
+        [(TEACHER, "Moment, bis Dienstag, da müsst ihr mir noch die Zettel geben.")],
+        [(TEACHER, "Moment, bis Dienstag.")],
+        [(TEACHER, "Nein, am Dienstag, am Dienstag ist Sportfest.")],
+        [(TEACHER, "Moment, am Freitag, am Freitag habt ihr ja frei.")],
+        [(TEACHER, "Moment, am Dienstag, Mittwoch, da bin ich nicht da.")],
+        [(None, "Nein, Dienstag.")],
     ],
 )
 def test_other_dates_nearby_leave_the_exam_to_the_judge(turns):
@@ -273,11 +287,30 @@ def test_questions_and_groans_raise_no_doubt(turns):
         [(STUDENT, "Nein, bis Dienstag!"), (TEACHER, "Doch, bis Montag.")],
         [(TEACHER, "Wir sehen uns am Donnerstag. Ach nein, am Freitag.")],
         [(STUDENT, "Ist am Freitag frei?"), (TEACHER, "Nein, am Donnerstag.")],
+        [(TEACHER, "Ach nein, am Dienstag, da bin ich nicht da.")],
+        [(TEACHER, "Moment, am Dienstag, da ist Elternabend.")],
+        [(TEACHER, "Nein, am Dienstag, am Dienstag ist Wandertag.")],
+        [(TEACHER, "Ach nein, am Mittwoch, da sehen wir uns nicht.")],
     ],
 )
 def test_other_dates_nearby_leave_the_homework_alone(turns):
     homework = "Lest bis Montag Seite 12."
-    assert found_tasks(("Seite 12", homework), note=talk((TEACHER, homework), *turns)) == [homework]
+    model = FakeModel(overview(), tasks(("Seite 12", homework)))
+    note = talk((TEACHER, homework), *turns)
+    assert [task["text"] for task in summarise(model, note)["tasks"]] == [homework]
+    assert len(model.judged) == 1
+
+
+def test_a_second_deadline_leaves_the_first_one_alone():
+    said = "Lest bis Montag Seite 12. Moment, bis Mittwoch, da brauche ich noch eure Unterschriften."
+    assert evidence_of(said).sentence(0) == "Lest bis Montag Seite 12."
+
+
+def test_judge_sees_a_date_that_may_not_be_a_correction():
+    homework, remark = "Lest bis Montag Seite 12.", "Ach nein, am Dienstag, da bin ich nicht da."
+    model = FakeModel(overview(), tasks(("Seite 12", homework)))
+    summarise(model, lesson(*START, f"{homework} {remark}"))
+    assert f"{homework} {remark}" in model.judged[0]
 
 
 def test_a_date_alone_is_not_a_task():
@@ -339,6 +372,36 @@ def test_the_speaker_can_correct_the_exam_date(correction):
         ("Lest bis Montag Seite 12. Quatsch, bis Dienstag.", "Lest bis Dienstag Seite 12."),
         ("Lest bis Montag Seite 12. Ist am Freitag frei? Nein, am Mittwoch.", "Lest bis Montag Seite 12."),
         ("The test is on Monday. No, sorry, on Wednesday.", "The test is on Wednesday."),
+        (
+            "Lest bis Montag Seite 12. Entschuldigung, bis Mittwoch, da haben wir uns wieder.",
+            "Lest bis Mittwoch Seite 12.",
+        ),
+        (
+            "Wir schreiben am Montag die Klausur. Nein, am Dienstag, nicht am Montag.",
+            "Wir schreiben am Dienstag die Klausur.",
+        ),
+        (
+            "Wir schreiben am Montag die Klausur. Moment, am Freitag, in der zweiten Stunde.",
+            "Wir schreiben am Freitag die Klausur.",
+        ),
+        (
+            "Wir schreiben am Montag die Klausur. Nein, am Freitag, Entschuldigung.",
+            "Wir schreiben am Freitag die Klausur.",
+        ),
+        (
+            "Wir schreiben am Montag die Klausur. Moment, am Freitag, da habe ich mich vertan.",
+            "Wir schreiben am Freitag die Klausur.",
+        ),
+        ("The test is on Monday. Sorry, on Tuesday, that was wrong.", "The test is on Tuesday."),
+        (
+            "Wir schreiben am Montag die Klausur. Nein, Dienstag, um 8.",
+            "Wir schreiben am Dienstag die Klausur.",
+        ),
+        (
+            "Wir schreiben am Montag die Klausur. Ach nein, Freitag, weil Montag frei ist.",
+            "Wir schreiben am Freitag die Klausur.",
+        ),
+        ("Lest bis Montag Seite 12. Nein, bis Freitag, das reicht auch.", "Lest bis Freitag Seite 12."),
     ],
 )
 def test_corrected_date_replaces_the_wrong_one(said, expected):
@@ -394,6 +457,39 @@ def test_work_without_a_later_time_nearby_is_no_task():
     assert found_tasks(("Gedanken aufschreiben", sentence), note=note) == [sentence]
 
 
+@pytest.mark.parametrize(
+    ("language", "sentence"),
+    [
+        ("de", "Heute Abend lest ihr Seite 12 und 13."),
+        ("de", "In zwei Wochen gebt ihr das Referat ab."),
+        ("de", "In einem Monat haltet ihr eure Vorträge."),
+        ("de", "Übernächste Woche bringt ihr das Geld mit."),
+        ("de", "Ende der Woche gebt ihr mir die Hefte."),
+        ("de", "In 14 Tagen haltet ihr die Vorträge."),
+        ("de", "Für die Klausur lernt ihr Kapitel drei und vier."),
+        ("de", "Am zwanzigsten bringt ihr das Geld mit."),
+        ("de", "Nach Ostern gebt ihr die Lesetagebücher ab."),
+        ("en", "Read chapter three tonight."),
+        ("en", "In two weeks you hand in the essay."),
+        ("en", "Hand in the forms at the end of the month."),
+        ("en", "Finish the worksheet after school."),
+        ("en", "Please bring your books in March."),
+        ("en", "Bring your trainers on the fifth."),
+    ],
+)
+def test_later_times_are_recognised(language, sentence):
+    note = lesson(*START, sentence, language=language)
+    assert found_tasks(("Aufgabe", sentence), note=note) == [sentence]
+
+
+@pytest.mark.parametrize(
+    "sentence", ["Im August 1914 waren alle begeistert.", "In March 1933 you had to vote."]
+)
+def test_a_month_of_the_past_is_no_later_time(sentence):
+    assert not asks_for_later(sentence)
+    assert not LATER.search(sentence)
+
+
 def test_languages_without_known_dates_leave_the_time_to_the_judge():
     sentence = "Lisez le chapitre quatre pour jeudi."
     pairs = [("Lire le chapitre quatre", sentence)]
@@ -446,6 +542,10 @@ def test_waived_tasks_and_questions_never_reach_the_model(sentence):
         "Cancel down all the fractions on page 12 for Monday.",
         "If you want to pass, learn the words by Monday.",
         "Bitte lest das Kapitel bis Montag, das ist nicht freiwillig.",
+        "Bringt am Montag alles mit und lasst nichts weg.",
+        "Lasst bis Montag keine Aufgabe weg.",
+        "Bring the slips by Friday or the trip will be cancelled.",
+        "Macht das bis Montag fertig, das ist keine Hausaufgabe für die Note.",
     ],
 )
 def test_homework_that_only_sounds_waived_reaches_the_judge(sentence):
@@ -480,6 +580,69 @@ def test_homework_that_only_sounds_waived_reaches_the_judge(sentence):
         ("Die Aufgabe 4 könnt ihr weglassen, die machen wir zusammen in der Stunde.", ""),
         ("I wanted you to do page 23 as well, but skip that one.", ""),
         ("You were supposed to do that by Monday.", ""),
+        ("Lest bis Montag Seite 12, aber das müsst ihr nicht aufschreiben.", "Lest bis Montag Seite 12."),
+        ("Lest bis Montag Seite 12 aber das müsst ihr nicht aufschreiben.", "Lest bis Montag Seite 12."),
+        ("Lest bis Montag Seite 12 das müsst ihr nicht aufschreiben.", "Lest bis Montag Seite 12."),
+        ("Bringt am Mittwoch Kleber mit, aber den müsst ihr nicht kaufen.", "Bringt am Mittwoch Kleber mit."),
+        (
+            "Macht bis Donnerstag Aufgabe 5, aber das muss nicht schön aussehen.",
+            "Macht bis Donnerstag Aufgabe 5.",
+        ),
+        (
+            "Lest bis Montag Seite 12, macht Aufgabe 3, das müsst ihr nicht abschreiben.",
+            "Lest bis Montag Seite 12, macht Aufgabe 3.",
+        ),
+        (
+            "Bringt bis Mittwoch fünf Euro mit, das muss nicht passend sein.",
+            "Bringt bis Mittwoch fünf Euro mit.",
+        ),
+        ("Ihr müsst nicht Seite 3 aber Seite 4 bis Montag lesen.", "Seite 4 bis Montag lesen."),
+        (
+            "Lest bis Montag den Artikel, die Fremdwörter, die müsst ihr nicht alle verstehen.",
+            "Lest bis Montag den Artikel.",
+        ),
+        (
+            "Das Buch lest ihr bis Montag, das müsst ihr nicht zusammenfassen.",
+            "Das Buch lest ihr bis Montag.",
+        ),
+        ("Finish the poster by Friday, but it doesn't have to be pretty.", "Finish the poster by Friday."),
+        ("Lest bis Montag Seite 12, macht Aufgabe 3, das müsst ihr nicht machen.", ""),
+        ("Das Plakat bis Mittwoch, das müsst ihr nicht mehr machen.", ""),
+        ("Aufgabe 7 bis Montag, das lassen wir weg.", ""),
+        ("Number six for Monday, you don't have to do that.", ""),
+        ("Nein, die Aufgabe 4 braucht ihr nicht zu machen.", ""),
+        ("Lest bis Montag Seite 12, nein, braucht ihr nicht zu machen.", ""),
+        ("Lest bis Montag Seite 12, aber nur, wenn ihr wollt.", ""),
+        ("Die Parallelklasse muss bis Mittwoch ein Plakat machen, ihr nicht.", ""),
+        ("Macht bis Montag Aufgabe 4, das gilt nur für die Parallelklasse.", ""),
+        ("Macht bis Montag Aufgabe 4, das macht die Parallelklasse auch.", "Macht bis Montag Aufgabe 4."),
+        ("Write the essay by Friday, that worked well in the other class.", "Write the essay by Friday."),
+        ("Macht Aufgabe 3 für morgen, ach nein, die ist gestrichen, die machen wir zusammen.", ""),
+        ("Am Freitag müsst ihr keine Turnschuhe mitbringen, die sind in der Halle.", ""),
+        ("Das Buch braucht ihr am Montag nicht, das ist in der Bücherei.", ""),
+        ("Macht bis Dienstag die Übung 4, Übung 5 braucht ihr nicht.", "Macht bis Dienstag die Übung 4."),
+        (
+            "Lest bis Montag Seite 12, aber das müsst ihr nicht.",
+            "Lest bis Montag Seite 12, aber das müsst ihr nicht.",
+        ),
+        (
+            "Lest bis Montag Seite 12 aber schreibt nichts auf.",
+            "Lest bis Montag Seite 12 aber schreibt nichts auf.",
+        ),
+        ("Lest bis Montag Seite 12, das solltet ihr eigentlich schaffen.", "Lest bis Montag Seite 12."),
+        (
+            "Den Text auf Seite 12 bis Montag, den müsst ihr nicht abschreiben.",
+            "Den Text auf Seite 12 bis Montag, den müsst ihr nicht abschreiben.",
+        ),
+        ("Do page 12 at home, that was supposed to be for today.", "Do page 12 at home."),
+        (
+            "Ihr müsst bis Montag nichts schreiben, nur lesen.",
+            "Ihr müsst bis Montag nichts schreiben, nur lesen.",
+        ),
+        (
+            "Das Blatt müsst ihr nicht abgeben, das müsst ihr nur bis Montag lesen.",
+            "Das Blatt müsst ihr nicht abgeben, das müsst ihr nur bis Montag lesen.",
+        ),
     ],
 )
 def test_only_the_part_that_still_holds_is_judged(sentence, remaining):
@@ -506,19 +669,30 @@ def test_question_of_a_student_does_not_take_the_place_of_the_homework(quote):
         ("Macht bis Montag die Aufgaben 2 und 3. Gibt es Fragen?", 2),
         ("Das war im 19. Jahrhundert so.", 1),
         ("Wir treffen uns zur 3. Stunde.", 1),
+        ("Macht Aufgabe 3 bis 12. Dezember bitte fertig.", 1),
+        ("Lest Seite 40 bis 12. Januar bitte durch.", 1),
     ],
 )
 def test_page_number_can_end_a_sentence(text, count):
     assert len(evidence_of(text).indices(bool)) == count
 
 
-def test_homework_at_the_end_of_a_long_list_is_judged():
+def test_everything_the_model_named_is_judged():
     homework = "Lest bis Montag das Kapitel zu Ende."
     others = [f"Schlagt bis dahin bitte Seite {number} auf." for number in range(20, 70)]
-    pairs = [(text, text) for text in (homework, *others, HOMEWORK, others[0].replace("20", "99"))]
+    pairs = [(text, text) for text in (homework, *others, HOMEWORK)]
     note = lesson(*START, " ".join(quote for _, quote in pairs))
     model = FakeModel(overview(), tasks(*pairs), verdicts={"Schlagt": ASSIGNED | {"when": "now"}})
     assert [task["text"] for task in summarise(model, note)["tasks"]] == [homework, HOMEWORK]
+    assert len(model.judged) == len(pairs)
+
+
+def test_dates_the_model_did_not_name_never_push_out_the_homework():
+    homework = "Lest bitte zu Hause Seite 12."
+    history = " ".join(f"Im August waren alle in Stadt {number} begeistert." for number in range(20, 65))
+    model = FakeModel(overview(), tasks(("Seite 12 lesen", homework)), verdicts={"begeistert": NOTHING})
+    found = summarise(model, lesson(*START, f"{homework} {history}"))["tasks"]
+    assert [task["text"] for task in found] == ["Seite 12 lesen"]
     assert len(model.judged) == MOST_CANDIDATES
 
 

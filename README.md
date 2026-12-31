@@ -97,8 +97,8 @@ The scripts are in [bench](bench). All results, including the bad ones, are in
   text, but not all: with six people talking in the background, 6 of 60 recordings still had more than
   three words too many. Without the filter it was 14.
 * Someone who says two words in a whole lesson may end up as *Unknown* or under a different name.
-* The homework list is a help, not a promise. On eight lessons written for the test it found 6 of 10 tasks,
-  and 2 of its 8 entries were wrong. One click shows the sentence behind each of them.
+* The homework list is a help, not a promise. In sixteen lessons written for the test it found about half of
+  the tasks (9 of 19), and 7 of its 16 entries were wrong. One click shows the sentence behind each of them.
 * The summary is written by a small model and can be wrong. The transcript is next to it for a reason.
 
 ## Privacy

@@ -116,8 +116,12 @@ def bring_back_speakers(
         ]
         if not said:
             continue
-        others = rows(connection, "SELECT position, color FROM speakers WHERE note_id = ?", (note_id,))
-        speaker_id = insert(
+        others = rows(
+            connection, "SELECT id, position, color, voice_id FROM speakers WHERE note_id = ?", (note_id,)
+        )
+        speaker_id = next(
+            (row["id"] for row in others if row["voice_id"] and row["voice_id"] == before["voice_id"]), None
+        ) or insert(
             connection,
             "speakers",
             note_id=note_id,

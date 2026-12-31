@@ -190,6 +190,7 @@ export function voiceBar(note, { onspeakers, onnote }) {
   function pill(speaker, total, spoken) {
     const name = speakerName(speaker);
     const only = focused(note)?.id === speaker.id;
+    const alone = note.speakers.length === 1;
     const edit = iconButton({
       label: t('editVoice', { name }),
       glyph: 'caret-down',
@@ -202,8 +203,10 @@ export function voiceBar(note, { onspeakers, onnote }) {
       'li',
       { class: 'voice', data: { voice: speaker.color, id: speaker.id, hidden: speaker.hidden, only } },
       h(
-        'button',
-        { type: 'button', class: 'voice-main', 'aria-pressed': String(only), title: only ? t('allVoices') : t('onlyVoice', { name }), onclick: () => focus(speaker) },
+        alone ? 'div' : 'button',
+        alone
+          ? { class: 'voice-main' }
+          : { type: 'button', class: 'voice-main', 'aria-pressed': String(only), title: only ? t('allVoices') : t('onlyVoice', { name }), onclick: () => focus(speaker) },
         voiceBars(),
         h('span', { class: 'voice-name clip' }, name),
         h('span', { class: 'voice-share' }, share(speaker.seconds, total)),

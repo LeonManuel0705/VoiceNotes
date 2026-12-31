@@ -31,13 +31,13 @@ class Passage:
 def read_passages(note: dict) -> list[Passage]:
     visible = visible_note(note, include_hidden=False)
     labels = labels_for(note["language"])
-    several = len(visible["speakers"]) > 1
-    names = {
-        speaker["id"]: single_line(speaker_name(speaker, labels))
-        for speaker in visible["speakers"]
-        if several
-    }
-    spoken = [_passage(segment, names.get(segment["speaker_id"])) for segment in visible["segments"]]
+    names = {speaker["id"]: single_line(speaker_name(speaker, labels)) for speaker in visible["speakers"]}
+    somebody_unknown = any(segment["speaker_id"] not in names for segment in visible["segments"])
+    several = bool(names) and len(names) + somebody_unknown > 1
+    spoken = [
+        _passage(segment, names.get(segment["speaker_id"], labels.unknown) if several else None)
+        for segment in visible["segments"]
+    ]
     return [
         joined
         for _, group in groupby(filter(None, spoken), key=lambda passage: passage.speaker)

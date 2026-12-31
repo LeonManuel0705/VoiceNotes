@@ -19,9 +19,10 @@ def confirmed_tasks(tasks: Sequence[Task], evidence: Evidence, interview: Interv
         index = evidence.best_sentence(task)
         if index is not None:
             wording.setdefault(index, task.text)
-    named = {*wording, *evidence.indices(asks_for_later)}
-    strongest = sorted(named, key=lambda index: (evidence.is_dated(index), index), reverse=True)
-    candidates = {*strongest[:MOST_CANDIDATES], *evidence.indices(announces_exam)}
+    overlooked = [index for index in evidence.indices(asks_for_later) if index not in wording]
+    overlooked.sort(key=lambda index: (evidence.is_dated(index), index), reverse=True)
+    places_left = max(0, MOST_CANDIDATES - len(wording))
+    candidates = {*wording, *overlooked[:places_left], *evidence.indices(announces_exam)}
     judged = {index: _is_assigned(index, evidence, interview) for index in sorted(candidates)}
     for index in [index for index, assigned in judged.items() if assigned]:
         for neighbour in evidence.dated_neighbours(index):

@@ -10,7 +10,7 @@ from operator import attrgetter
 from ..text.sentences import is_sentence_end, word_set
 from .answers import Task
 from .corrections import corrected_date, only_objects, settled, with_date
-from .dates import LATER, dates_in
+from .dates import LATER, MONTH, dates_in
 from .passages import Passage, Place
 
 TOKEN = re.compile(r"\w+")
@@ -18,6 +18,7 @@ POINTS_BACK = re.compile(
     r"(?:(?:Und|And|Also) )?(?:[Dd](?:ie|as|en|er|em)|[Ii]t|[Tt]h(?:ey|em|at|ose|is|ese)) [a-zäöü]"
 )
 PAGE_AT_END = re.compile(r"\d+\.")
+STARTS_WITH_MONTH = re.compile(rf"{MONTH}\b", re.IGNORECASE)
 BETWEEN_NUMBERS = word_set("und bis and to")
 NUMBERED = word_set(
     "seite seiten aufgabe aufgaben nummer kapitel übung übungen zeile page pages exercise exercises question "
@@ -96,10 +97,13 @@ class Evidence:
         count = 1
         while count < len(same_speaker) and only_objects(same_speaker[count - 1].text):
             count += 1
-        date = corrected_date(" ".join(sentence.text for sentence in same_speaker[:count]))
-        target = self._last_dated_statement(speaker) if date else None
-        text = with_date(self.sentence(target), date.group()) if date and target is not None else None
-        if target is None or text is None:
+        target = self._last_dated_statement(speaker)
+        if target is None:
+            return 1, None
+        correction = " ".join(sentence.text for sentence in same_speaker[:count])
+        date = corrected_date(correction, self.sentence(target))
+        text = with_date(self.sentence(target), date.group()) if date else None
+        if text is None:
             return 1, None
         self._sentences[target] = replace(self._sentences[target], text=text)
         return count, target
@@ -237,7 +241,10 @@ def _sentence_ranges(tokens: Sequence[str]) -> Iterator[tuple[int, int]]:
 
 
 def _ends_with_page(tokens: Sequence[str], index: int) -> bool:
-    if not PAGE_AT_END.fullmatch(tokens[index]) or not tokens[index + 1][0].isupper():
+    following = tokens[index + 1]
+    if not PAGE_AT_END.fullmatch(tokens[index]) or not following[0].isupper():
+        return False
+    if STARTS_WITH_MONTH.match(following):
         return False
     before = index - 1
     while before > 0 and (tokens[before].strip(",").isdigit() or tokens[before] in BETWEEN_NUMBERS):

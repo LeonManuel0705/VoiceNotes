@@ -350,3 +350,18 @@ def test_hearing_one_voice_does_not_bring_back_every_splinter(library: Library) 
     library.save_analysis(note["id"], lesson_with_a_short_reply(None), encoder="fake-voices")
     assert "Zellteilung" not in library.note_summary(note["id"])["preview"]
     assert [speaker["hidden"] for speaker in library.note(note["id"])["speakers"]] == [False, True]
+
+
+def test_a_saved_voice_found_elsewhere_is_not_listed_twice(library: Library) -> None:
+    note = make(library, analysis=lesson_with_a_short_reply(2))
+    emma = library.remember_speaker(note["id"], note["speakers"][2]["id"], "Emma")
+    again = analysis_of(
+        spoken(0.0, 20.0, "Heute geht es um Licht.", 0),
+        spoken(21.0, 22.0, "Zellteilung.", None),
+        spoken(30.0, 40.0, "Brauchen Pflanzen Licht?", 1),
+        voices={1: emma["id"]},
+    )
+    library.save_analysis(note["id"], again, encoder="fake-voices")
+    found = library.note(note["id"])
+    assert labels(found) == [(None, None), ("Emma", emma["id"])]
+    assert [segment["speaker_id"] for segment in found["segments"][1:]] == [found["speakers"][1]["id"]] * 2

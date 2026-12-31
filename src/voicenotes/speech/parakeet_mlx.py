@@ -13,6 +13,7 @@ from .chunks import transcribe_chunks
 from .words import Token, merge_tokens
 
 CACHE_BYTES = 256 * 1024 * 1024
+DOUBT_PER_ENTROPY = 0.5
 
 
 class ParakeetMlx:
@@ -67,8 +68,8 @@ class ParakeetMlx:
         mel = get_logmel(mx.array(samples), self._model.preprocessor_config)
         aligned = self._model.generate(mel.astype(mx.bfloat16))[0]
         mx.clear_cache()
-        spread = math.log(len(self._model.vocabulary) + 1)
+        most_doubt = math.log(len(self._model.vocabulary) + 1) * DOUBT_PER_ENTROPY
         return merge_tokens(
-            Token(token.text, token.start, token.end, math.exp((token.confidence - 1) * spread))
+            Token(token.text, token.start, token.end, math.exp((token.confidence - 1) * most_doubt))
             for token in aligned.tokens
         )

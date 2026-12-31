@@ -60,12 +60,24 @@ summary begins again later. After five quiet minutes all models leave the memory
 2. Find speech with Silero VAD.
 3. Transcribe to words with timestamps, in pieces of up to 20 seconds that end in a pause. Where
    somebody speaks but no words came back, that part is transcribed a second time.
+   Out of background chatter Parakeet makes English phrases nobody said. In a recording in another
+   language, an English phrase the model is unsure of is heard once more on its own, unless clear English
+   is spoken close to it. If the same words do not come back, it is left out. As long as it is not clear
+   which language is spoken, or there is no word list for it, nothing is left out. Live, the last few
+   hundred words decide on the language, because one short utterance is too little for that.
 4. Embed passages of 1.2 to 6 seconds with ReDimNet2 and cluster them to find out who is there. Then
    embed windows of 1.5 seconds, give each to the closest voice and smooth the result into turns. How
    alike two pieces have to be depends on how long they are, because a short answer shows less of a
    voice. That is how students who never say more than one sentence still get their own speaker.
+   Two voices that both speak for half a minute or more and about equally long have to be much more alike
+   before they count as one person. A long voice does leave pieces of itself, two equally long ones are
+   mostly two people. From half a minute on, the single windows count too: when those of one voice are
+   clearly further away from the other than its own are, they stay apart, no matter how alike the
+   averages look. A wrong join cannot be undone by hand, a missing one can.
 5. Compare each cluster with the voices the user has saved.
 6. Give every word a speaker, then cut segments at speaker changes, sentence ends and pauses.
+   In a long recording a voice with fewer than three words, or with less than a word every two seconds,
+   is breath or noise and not a person. Its words stay in the text without a speaker.
 7. Clean the text.
 
 `pipeline.analyse(audio, *, engine, encoder, voices, language, vocabulary, options, progress) -> Analysis`

@@ -17,6 +17,7 @@ from ..audio.vad import (
     speech_scores,
 )
 from ..types import SAMPLE_RATE, Transcript, Word
+from .invented import surely_spoken_language, without_invented
 from .language import detect_language
 
 LONGEST_CHUNK = 20.0
@@ -29,6 +30,7 @@ MARGIN = 0.6
 SUSPICIOUS_SPEECH = 1.2
 SECOND_LISTEN = 15.0
 CONTEXT = 0.3
+STILLNESS = np.zeros(SAMPLE_RATE // 2, dtype=np.float32)
 
 Listen = Callable[[np.ndarray], tuple[Word, ...]]
 
@@ -112,6 +114,12 @@ def _listen_again(recording: Recording, chunk: Chunk, words: list[Word], listen:
     return sorted([*words, *found], key=lambda word: word.start) if found else words
 
 
+def listen_alone(audio: np.ndarray, start: float, end: float, listen: Listen) -> tuple[Word, ...]:
+    first = max(int((start - CONTEXT) * SAMPLE_RATE), 0)
+    phrase = audio[first : int((end + CONTEXT) * SAMPLE_RATE)]
+    return listen(np.concatenate((STILLNESS, phrase, STILLNESS)))
+
+
 def transcribe_chunks(
     audio: np.ndarray,
     listen: Listen,
@@ -127,6 +135,11 @@ def transcribe_chunks(
         words += _listen_again(recording, chunk, _hear(recording, chunk, listen), listen)
         if progress is not None:
             progress(chunk.last / audio.size)
+    words = without_invented(
+        words,
+        lambda start, end: listen_alone(audio, start, end, listen),
+        language or surely_spoken_language(words),
+    )
     return Transcript(
         words=tuple(words),
         language=language or detect_language(" ".join(word.text for word in words)),

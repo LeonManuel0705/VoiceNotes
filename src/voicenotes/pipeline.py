@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Sequence
 from dataclasses import replace
 
@@ -22,6 +23,11 @@ from .types import (
     Turn,
     VoiceEncoder,
 )
+
+WORDS_THAT_LEAVE_SPLINTERS = 200
+FEWEST_WORDS = 3
+SECONDS_PER_WORD = 2.0
+SURELY_A_PERSON = 10
 
 
 def analyse(
@@ -57,7 +63,7 @@ def analyse(
     segments = build_segments(
         transcript.words, turns, language=transcript.language, vocabulary=vocabulary, options=options
     )
-    segments, speakers = _only_heard(segments, speakers)
+    segments, speakers = _only_people(segments, speakers)
     report("write", 1.0)
     return Analysis(
         duration=audio.size / SAMPLE_RATE,
@@ -68,16 +74,29 @@ def analyse(
     )
 
 
-def _only_heard(
+def _only_people(
     segments: Sequence[Segment], speakers: Sequence[DetectedSpeaker]
 ) -> tuple[tuple[Segment, ...], tuple[DetectedSpeaker, ...]]:
-    heard = {segment.speaker for segment in segments}
-    kept = [speaker for speaker in speakers if speaker.index in heard]
+    words: Counter[int | None] = Counter()
+    for segment in segments:
+        words[segment.speaker] += len(segment.words)
+    splinters_possible = max(words.values(), default=0) >= WORDS_THAT_LEAVE_SPLINTERS
+    kept = [
+        speaker
+        for speaker in speakers
+        if words[speaker.index] >= (_words_expected(speaker) if splinters_possible else 1)
+    ]
     position = {speaker.index: index for index, speaker in enumerate(kept)}
     return (
         tuple(
-            segment if segment.speaker is None else replace(segment, speaker=position[segment.speaker])
+            segment if segment.speaker is None else replace(segment, speaker=position.get(segment.speaker))
             for segment in segments
         ),
         tuple(replace(speaker, index=position[speaker.index]) for speaker in kept),
     )
+
+
+def _words_expected(speaker: DetectedSpeaker) -> float:
+    if speaker.voice_id is not None:
+        return 1
+    return min(max(speaker.seconds / SECONDS_PER_WORD, FEWEST_WORDS), SURELY_A_PERSON)

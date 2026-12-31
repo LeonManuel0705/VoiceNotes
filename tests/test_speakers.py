@@ -5,7 +5,7 @@ from itertools import pairwise
 import numpy as np
 import pytest
 
-from voicenotes.speakers.clustering import agglomerate, smoothest_path
+from voicenotes.speakers.clustering import agglomerate, join_similar, smoothest_path
 from voicenotes.speakers.diarise import separate
 from voicenotes.speakers.tracker import SpeakerTracker
 from voicenotes.speakers.voices import recognise
@@ -122,6 +122,46 @@ def test_short_clips_need_less_likeness_than_long_ones():
     vectors = np.array([[1, 0], [0.5, 0.75**0.5]], dtype=np.float32)
     assert agglomerate(vectors, np.array([1.5, 1.5])).tolist() == [0, 0]
     assert len(set(agglomerate(vectors, np.array([15.0, 15.0])).tolist())) == 2
+
+
+def at_angle(likeness: float) -> list[float]:
+    return [likeness, (1 - likeness**2) ** 0.5]
+
+
+@pytest.mark.parametrize(
+    ("seconds", "people"),
+    [((60, 50), 2), ((600, 50), 1), ((60, 5), 1), ((12, 10), 1)],
+)
+def test_two_long_voices_of_similar_length_have_to_be_more_alike(seconds, people):
+    vectors = np.array([[1, 0], at_angle(0.74)], dtype=np.float32)
+    joined = join_similar(vectors, np.array([0, 1]), np.array(seconds, dtype=np.float32))
+    assert len(set(joined.tolist())) == people
+
+
+def test_two_long_pieces_of_one_voice_become_one_speaker():
+    vectors = np.array([[1, 0], at_angle(0.85)], dtype=np.float32)
+    assert join_similar(vectors, np.array([0, 1]), np.array([60, 50])).tolist() == [0, 0]
+
+
+def scattered(centre: list[float], scatter: float, count: int) -> np.ndarray:
+    noise = np.random.default_rng(count).normal(size=(count, 64))
+    noise *= scatter / np.linalg.norm(noise, axis=1, keepdims=True)
+    vectors = np.hstack([np.tile(centre, (count, 1)), noise])
+    return (vectors / np.linalg.norm(vectors, axis=1, keepdims=True)).astype(np.float32)
+
+
+@pytest.mark.parametrize(("scatter", "people"), [(0.2, 2), (1.2, 1)])
+def test_a_long_voice_only_joins_when_its_moments_fit_as_well_as_the_others(scatter, people):
+    vectors = np.vstack([scattered([1, 0], scatter, 400), scattered(at_angle(0.72), scatter, 30)])
+    labels = np.repeat([0, 1], [400, 30])
+    joined = join_similar(vectors, labels, np.full(430, 1.5, dtype=np.float32))
+    assert len(set(joined.tolist())) == people
+
+
+def test_students_who_sound_alike_do_not_pull_each_other_into_one_voice():
+    angles = np.deg2rad([0, 41, 82])
+    vectors = np.stack([np.cos(angles), np.sin(angles)], axis=1).astype(np.float32)
+    assert join_similar(vectors, np.array([0, 1, 2]), np.array([60, 50, 40])).tolist() == [0, 1, 2]
 
 
 def test_only_short_answers_still_give_a_speaker():

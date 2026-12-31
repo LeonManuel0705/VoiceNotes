@@ -155,6 +155,50 @@ def test_sentences_arrive_while_recording_and_the_last_one_at_stop(tmp_path):
     assert load_audio(room.path).size == 7.75 * SAMPLE_RATE
 
 
+class Talk(Engine):
+    def __init__(self, *lines: tuple[str, float]) -> None:
+        super().__init__()
+        self.lines = list(lines)
+
+    def transcribe(self, audio, language=None, progress=None) -> Transcript:
+        text, confidence = self.lines.pop(0) if self.lines else ("", 1.0)
+        words = [
+            Word(index * 0.2, index * 0.2 + 0.15, word, confidence) for index, word in enumerate(text.split())
+        ]
+        return Transcript(tuple(words), language, audio.size / SAMPLE_RATE, self.name)
+
+
+GERMAN = ("Wir haben das Thema und die Aufgabe.", 0.95)
+INVENTED = ("Yeah, I think that's a good", 0.3)
+NOTHING = ("", 1.0)
+
+
+@pytest.fixture
+def without_drafts(monkeypatch) -> None:
+    monkeypatch.setattr(live, "SHORTEST_DRAFT", 60.0)
+
+
+def texts_after_two_sentences(tmp_path, *lines: tuple[str, float]) -> list[str]:
+    room = Room(tmp_path, engine=Talk(*lines))
+    for _ in range(2):
+        room.source.play(silent(0.5), spoken(0.7), silent(1.5))
+    room.session.stop()
+    return [segment["text"] for segment in room.session.segments]
+
+
+def test_an_invented_sentence_is_left_out_once_the_language_is_known(tmp_path, without_drafts):
+    assert texts_after_two_sentences(tmp_path, GERMAN, INVENTED, NOTHING) == [GERMAN[0]]
+
+
+def test_a_mumbled_first_sentence_stays_while_the_language_is_open(tmp_path, without_drafts):
+    assert texts_after_two_sentences(tmp_path, INVENTED, GERMAN) == [INVENTED[0], GERMAN[0]]
+
+
+def test_mumbled_english_stays_in_an_english_recording(tmp_path, without_drafts):
+    clear = ("What did they say about the people?", 0.95)
+    assert texts_after_two_sentences(tmp_path, clear, INVENTED) == [clear[0], INVENTED[0]]
+
+
 def test_the_file_holds_every_sample_in_order(tmp_path):
     room = Room(tmp_path)
     samples = np.random.default_rng(0).uniform(-0.5, 0.5, 5 * SAMPLE_RATE).astype(np.float32)

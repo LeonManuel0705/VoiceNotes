@@ -7,6 +7,7 @@ import time
 from collections import deque
 from collections.abc import Callable, Sequence
 from enum import Enum, auto
+from functools import partial
 from pathlib import Path
 from typing import Literal
 
@@ -18,6 +19,8 @@ from .audio.watch import AudioSource, MicrophoneWatch
 from .awake import keep_awake
 from .errors import VoiceNotesError
 from .speakers.tracker import SpeakerTracker
+from .speech.chunks import listen_alone
+from .speech.invented import surely_spoken_language, without_invented
 from .text.options import DEFAULT_OPTIONS, TextOptions
 from .text.segments import build_segments
 from .text.vocabulary import Vocabulary
@@ -33,6 +36,7 @@ DRAFT_REST = 7.0
 SHORTEST_DRAFT = 0.8
 MOST_WAITING = 300.0
 PATIENCE = 3.0
+REMEMBERED_WORDS = 300
 
 State = Literal["ready", "recording", "paused", "stopped", "failed"]
 OnEvent = Callable[[str, dict], None]
@@ -67,6 +71,7 @@ class LiveSession:
         self._options = options
         self._language = language
         self._heard_language = language
+        self._last_words: deque[Word] = deque(maxlen=REMEMBERED_WORDS)
         self._tracker = SpeakerTracker(encoder, voices, first_color) if encoder is not None else None
 
         self._state: State = "ready"
@@ -308,6 +313,7 @@ class LiveSession:
         words = self._hear(utterance)
         if not words:
             return
+        self._last_words.extend(words)
         turns = self._turns(utterance)
         for segment in self._compose(words, turns):
             if self._abandoned:
@@ -319,11 +325,16 @@ class LiveSession:
 
     def _hear(self, utterance: Utterance) -> list[Word]:
         transcript = self._engine.transcribe(utterance.audio, self._language)
-        self._heard_language = transcript.language or self._heard_language
+        usual = self._language or surely_spoken_language(self._last_words)
+        self._heard_language = usual or transcript.language or self._heard_language
+        words = without_invented(transcript.words, partial(self._hear_alone, utterance.audio), usual)
         return [
             Word(word.start + utterance.start, word.end + utterance.start, word.text, word.confidence)
-            for word in transcript.words
+            for word in words
         ]
+
+    def _hear_alone(self, audio: np.ndarray, start: float, end: float) -> tuple[Word, ...]:
+        return listen_alone(audio, start, end, lambda phrase: self._engine.transcribe(phrase).words)
 
     def _turns(self, utterance: Utterance) -> list[Turn]:
         if self._tracker is None:

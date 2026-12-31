@@ -96,10 +96,11 @@ The scripts are in [bench](bench). All results, including the bad ones, are in
 
 ## Privacy
 
-The server listens on `127.0.0.1` only and opens with a key that is made on your computer, so other
-websites and other users of the machine stay out. It loads nothing from the internet and has no
-telemetry. The only connection it ever opens is the model download you start yourself. Everything is in
-one folder you can copy or delete: see [Where things are](docs/USAGE.md#where-things-are).
+The server listens on `127.0.0.1` only. Requests from other websites are refused, and the page opens
+only with a key that is made on your computer. It loads nothing from the internet and has no telemetry.
+The only connection it ever opens is the model download you start yourself. Everything is in one folder
+you can copy or delete: see [Where things are](docs/USAGE.md#where-things-are). The limits of this
+protection are in [Security](docs/ARCHITECTURE.md#security).
 
 Ask before you record other people.
 

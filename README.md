@@ -1,73 +1,140 @@
 # VoiceNotes
 
-A voice to text note taking application for macOS that runs entirely offline. Speech
-recognition, grammar correction, summarisation and speaker filtering all happen on the
-machine. No recording ever leaves the device.
+Records a lesson, writes down what everybody says and lets you keep the one voice you need. It runs
+on your own computer and uploads nothing.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/note-dark.png">
+  <img src="docs/images/note-light.png" alt="A biology lesson in VoiceNotes. The teacher's voice is selected, the text of the pupils is folded away into small coloured marks.">
+</picture>
 
 ## The problem it was built for
 
-Recording a lecture in a classroom gives you a file in which the teacher is one voice among
-twenty. Generic transcription turns that into an unusable wall of overlapping speech.
+Record a lesson from the third row and the teacher is one voice among twenty five. Ordinary
+transcription turns that into a wall of text in which nobody knows who said what.
 
-VoiceNotes solves it with speaker verification. Record thirty seconds of the person you
-actually want, and the filter transcribes only them. Everyone else in the room becomes
-silence.
+VoiceNotes gives every voice a colour. Tap the teacher and everyone else folds away, in the text, in
+the waveform and in what you export. Tap again and they are back. Nothing is thrown away.
+
+## Try it
+
+```bash
+git clone https://github.com/LeonManuel0705/VoiceNotes.git
+cd VoiceNotes
+./start.sh serve --demo
+```
+
+The first start installs about 800 MB of Python packages into the folder. The demo then opens a library
+of example lessons, most of them German. It needs no microphone and no models, so it cannot transcribe
+your own files. `./start.sh` without arguments starts the real thing and offers to download the models it
+needs (2.5 GB, once).
+
+You need Python 3.12 to 3.14 with SQLite 3.45 or newer, on macOS or Linux. `./start.sh doctor` checks
+both. It is made for Macs with Apple Silicon and quick there. On other machines the same model runs on
+the processor.
 
 ## What it does
 
-**Transcription.** Live recording with real time transcription in German and English through
-Whisper, with automatic language detection. Existing files work too: MP3, MP4, WAV, M4A,
-FLAC, OGG and WebM, and video files can produce SRT subtitles.
+**Records without losing anything.** Audio goes to disk while it is being recorded. Close the tab,
+let the computer crash, unplug the microphone in the middle: what was said until then is there, and
+the recording goes on with the next microphone it finds.
 
-**Speaker filtering.** A voice profile built with TitaNet, NVIDIA's speaker verification
-model, chosen because it holds up in noisy environments where simpler embeddings do not.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/recording-dark.png">
+  <img src="docs/images/recording-light.png" alt="A running recording. Three voices in three colours, the current sentence is still being written.">
+</picture>
 
-**Custom vocabulary.** Whisper reliably mangles domain terms, names and abbreviations. You
-teach it: enter how a word sounds and how it should be written, and the correction is applied
-to every future transcription. "crisp er" becomes CRISPR.
+**Tells voices apart.** Nobody has to train anything first. Give a voice a name and choose
+*Remember this voice*, and it is recognised in every later recording.
 
-**Post processing on device.** Grammar correction through MLX on Apple Silicon with
-LanguageTool as the fallback, summarisation and topic detection across sixteen subject
-categories through Qwen2.5 running locally, and automatic tagging from content.
+**Takes you to the moment.** Click a word and playback goes there. Search finds "synthese" inside
+"Photosynthese" and jumps to the second it was said.
 
-**Organisation.** Nested folders, tags, full text search, editable transcripts, and export to
-Word, Markdown or plain text, either per note or a whole folder at once.
+**Sums up, with proof.** A small language model on your computer writes a summary and lists homework
+and exam dates. Every task has to match a sentence in the transcript, and one click takes you there. The
+model is optional (2.3 GB) and needs Apple Silicon.
 
-**Adaptive learning.** Corrections feed back in, so the same mistake gets made less often.
+**Hands it on.** Word, PDF, Markdown, text, subtitles (SRT, VTT) and JSON, one note or a whole folder.
 
-## Requirements
+**Learns your words.** "crisp er" becomes CRISPR, once you have told it.
 
-macOS, ideally Apple Silicon, Python 3.9 or newer, and ffmpeg.
+German and English interface. The speech model understands 25 European languages.
 
-```bash
-brew install ffmpeg
-./setup_offline.sh    # first run only
-./start.sh            # http://localhost:5050
-```
+## How good is it
 
-First setup downloads roughly 2 GB of models: Whisper, TitaNet, LanguageTool language data
-and the MLX model. That happens once, and afterwards the application never needs a network
-connection again.
+Six simulated German lessons with 21 speakers nobody tuned the program on. Both versions heard 30
+seconds of the teacher first and then had to deliver the teacher's text.
 
-## Stack
+| | Version 1, quiet room | Version 2, quiet room | Version 1, busy room | Version 2, busy room |
+|:---|---:|---:|---:|---:|
+| Teacher's words that are kept | 97.5 % | **99.0 %** | 93.7 % | **97.4 %** |
+| Words of other people let through | 17.7 % | **1.8 %** | 17.5 % | **4.6 %** |
+| Word error rate of the teacher's text | 69.1 % | **11.7 %** | 91.2 % | **22.1 %** |
 
-| Component | Used for |
-|:---|:---|
-| Whisper | Speech recognition |
-| TitaNet | Speaker verification and voice filtering |
-| MLX with Qwen2.5 | Summarisation, topic detection, grammar, on Apple Silicon |
-| LanguageTool | Offline grammar fallback |
-| Flask and SocketIO | Real time web interface |
-| SQLite | Notes, tags, vocabulary |
+Version 1 did not lose the teacher. Its text was the problem: it fed its own last words back into the
+speech model and got stuck, so in the busy room more than half of what it wrote was repetition. Version 2
+reaches the same numbers without hearing the teacher first.
+
+With one clear voice and no noise, the text that appears while recording has about a fifth of the errors
+it had before (6 to 7 % instead of 31 to 35 %). For imported files it is a draw: version 1 already used a
+bigger model there and was just as good. With six people talking in the background it was even better on
+one of the two test sets.
+
+An hour of audio takes about a minute and a half on a MacBook Pro with M5.
+
+The scripts are in [bench](bench). All results, including the bad ones, are in
+[BENCHMARKS.md](docs/BENCHMARKS.md).
+
+## What it cannot do
+
+* These numbers come from read speech and simulated classrooms. A real one is harder.
+* When two people talk at the same time, only one of them is written down properly.
+* In loud chatter the speech model sometimes puts English phrases into a German text that nobody said.
+* Someone who says two words in a whole lesson may end up under a different name.
+* The homework list misses things. It would rather leave one out than invent one.
+* The summary is written by a small model and can be wrong. The transcript is next to it for a reason.
 
 ## Privacy
 
-Everything is local. Recordings, transcripts and voice profiles live in
-`~/Documents/voice-notes/`, the database is a plain SQLite file, and there is no server to
-send anything to.
+The server listens on `127.0.0.1` only and opens with a key that is made on your computer, so other
+websites and other users of the machine stay out. It loads nothing from the internet and has no
+telemetry. The only connection it ever opens is the model download you start yourself. Everything is in
+one folder you can copy or delete: see [Where things are](docs/USAGE.md#where-things-are).
 
-Detailed usage instructions and troubleshooting are in [USAGE.md](USAGE.md).
+Ask before you record other people.
 
-## License
+## Inside
 
-MIT
+| Part | Built with |
+|:---|:---|
+| Speech to text | Parakeet TDT 0.6B v3, on MLX or ONNX Runtime |
+| Finding speech | Silero VAD |
+| Telling voices apart | ReDimNet2 B3 on ONNX Runtime, own clustering |
+| Summaries | Qwen3 4B on MLX |
+| Server | Python, Flask, SQLite with full text search, server sent events |
+| Interface | HTML, CSS and JavaScript modules, no framework, no build step |
+
+More than 1000 tests run without models or a microphone:
+
+```bash
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/pytest
+```
+
+[Using VoiceNotes](docs/USAGE.md) · [Architecture](docs/ARCHITECTURE.md) ·
+[Benchmarks](docs/BENCHMARKS.md)
+
+## Version 1
+
+The first version started in December 2025 with Whisper and a voice filter. The filter decided every three
+seconds whether the right person was talking and deleted the rest. `./start.sh import-legacy` takes its notes
+over.
+
+## Licence
+
+The code is MIT. Models are downloaded separately and have their own licences:
+[Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) by NVIDIA (CC BY 4.0),
+[ReDimNet2](https://github.com/PalabraAI/redimnet2) by PalabraAI (MIT),
+[ONNX version](https://huggingface.co/diarizeapp/redimnet2-b3-onnx) by diarizeapp (Apache 2.0),
+[Qwen3](https://huggingface.co/Qwen/Qwen3-4B) by Alibaba (Apache 2.0). Silero VAD (MIT), the fonts
+(SIL Open Font License) and the Phosphor icons (MIT) come with the code.

@@ -1,61 +1,36 @@
 #!/bin/bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")" && pwd)
+python=$root/.venv/bin/python
+stamp=$root/.venv/installed
 
-# Voice Notes App Startup Script
-# ==============================
+find_python() {
+  local candidate
+  for candidate in python3.13 python3.12 python3.14 python3; do
+    if command -v "$candidate" >/dev/null 2>&1 &&
+      "$candidate" -c 'import sys; sys.exit(not (3, 12) <= sys.version_info[:2] <= (3, 14))' 2>/dev/null; then
+      echo "$candidate"
+      return
+    fi
+  done
+  echo "VoiceNotes needs Python 3.12, 3.13 or 3.14. On a Mac: brew install python@3.13" >&2
+  exit 1
+}
 
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-APP_DIR="$SCRIPT_DIR/app"
-VENV_DIR="$SCRIPT_DIR/venv"
+wanted="$root $(cksum <"$root/pyproject.toml")"
 
-echo ""
-echo "=============================================="
-echo "          Voice Notes App"
-echo "=============================================="
-echo ""
-
-# Check if Python 3 is installed
-if ! command -v python3 &> /dev/null; then
-    echo "❌ Error: Python 3 is not installed."
-    echo "   Please install Python 3 from https://www.python.org/downloads/"
-    exit 1
+if [ ! -f "$stamp" ] || [ "$(cat "$stamp")" != "$wanted" ]; then
+  if ! "$python" -m pip --version >/dev/null 2>&1; then
+    system_python=$(find_python)
+    "$system_python" -m venv --clear "$root/.venv"
+  fi
+  echo "Installing about 800 MB of packages. This takes a few minutes and happens only once."
+  "$python" -m pip install --quiet --disable-pip-version-check -e "${root}[insights]"
+  echo "$wanted" >"$stamp"
 fi
 
-# Create virtual environment if it doesn't exist
-if [ ! -d "$VENV_DIR" ]; then
-    echo "📦 Creating virtual environment..."
-    python3 -m venv "$VENV_DIR"
+if [ $# -eq 0 ]; then
+  set -- serve
 fi
-
-# Activate virtual environment
-source "$VENV_DIR/bin/activate"
-
-# Install/upgrade dependencies
-echo "📦 Checking dependencies..."
-pip install --quiet --upgrade pip
-pip install --quiet -r "$APP_DIR/requirements.txt"
-
-# Check if ffmpeg is installed (required for Whisper)
-if ! command -v ffmpeg &> /dev/null; then
-    echo ""
-    echo "⚠️  Warning: ffmpeg is not installed."
-    echo "   Whisper requires ffmpeg for audio processing."
-    echo ""
-    echo "   Install it with Homebrew:"
-    echo "   brew install ffmpeg"
-    echo ""
-    read -p "   Press Enter to continue anyway, or Ctrl+C to exit..."
-fi
-
-echo ""
-echo "🚀 Starting Voice Notes server..."
-echo ""
-echo "   Open your browser at: http://localhost:5050"
-echo ""
-echo "   Press Ctrl+C to stop the server"
-echo ""
-echo "=============================================="
-echo ""
-
-# Run the app
-cd "$APP_DIR"
-python3 app.py
+export VOICENOTES_COMMAND=$0
+exec "$python" -m voicenotes "$@"

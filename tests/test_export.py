@@ -8,7 +8,7 @@ from docx import Document as open_word
 from reportlab.platypus import Paragraph
 
 from voicenotes.export import FORMATS, ExportError, render
-from voicenotes.export.document import build_document
+from voicenotes.export.document import build_document, paragraphs
 from voicenotes.export.filenames import safe_name
 from voicenotes.export.pdf import build_story
 from voicenotes.export.plain import escape_markdown
@@ -279,3 +279,30 @@ def test_file_names(title, name):
 
 def test_long_file_names_are_shortened():
     assert len(safe_name("ä" * 400, "Notiz").encode()) <= 120
+
+
+def test_sentences_of_one_turn_form_a_paragraph():
+    said = [
+        segment(1, 101, "Guten Morgen.", 0.0),
+        segment(2, 101, "Setzt euch bitte.", 2.0),
+        segment(3, 101, "Nach einer Pause geht es weiter.", 20.0),
+        segment(4, 102, "Welche Seite?", 24.0),
+        segment(5, 101, "Seite 12.", 26.0),
+    ]
+    assert [[part["id"] for part in paragraph] for paragraph in paragraphs(said)] == [[1, 2], [3], [4], [5]]
+    text = exported_text(make_note(segments=said), "txt")
+    assert "Guten Morgen. Setzt euch bitte." in text
+
+
+def test_a_long_talk_is_split_into_paragraphs():
+    talk = [segment(number, 101, "Eins zwei drei vier.", number * 2.5) for number in range(60)]
+    lengths = [paragraph[-1]["end"] - paragraph[0]["start"] for paragraph in paragraphs(talk)]
+    assert len(lengths) == 3 and max(lengths) < 65
+    assert sum(len(paragraph) for paragraph in paragraphs(talk)) == 60
+
+
+def test_notes_without_times_get_paragraphs_too():
+    old = [
+        {**segment(number, 101, "Ein Satz."), "start": 0.0, "end": 0.0, "words": []} for number in range(20)
+    ]
+    assert [len(paragraph) for paragraph in paragraphs(old)] == [8, 8, 4]

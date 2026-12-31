@@ -8,6 +8,9 @@ from .labels import Labels, format_clock, format_duration, format_moment, labels
 
 UNPRINTABLE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\ufffe\uffff]")
 LINE_BREAKS = re.compile("\r\n|[\r\u2028\u2029]")
+PAUSE_SECONDS = 3
+PARAGRAPH_SECONDS = 60
+PARAGRAPH_SEGMENTS = 8
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,19 +73,42 @@ def _was_said_in(task: dict, segments: list[dict]) -> bool:
     return any(segment["start"] <= task["start"] <= segment["end"] for segment in segments)
 
 
+def paragraphs(segments: list[dict]) -> list[list[dict]]:
+    timed = any(segment["end"] > 0 for segment in segments)
+    found: list[list[dict]] = []
+    for segment in segments:
+        if not printable(segment["text"]):
+            continue
+        if found and _continues(found[-1], segment, timed=timed):
+            found[-1].append(segment)
+        else:
+            found.append([segment])
+    return found
+
+
+def _continues(paragraph: list[dict], segment: dict, *, timed: bool) -> bool:
+    last = paragraph[-1]
+    if last["speaker_id"] != segment["speaker_id"]:
+        return False
+    if not timed:
+        return len(paragraph) < PARAGRAPH_SEGMENTS
+    return (
+        segment["start"] - last["end"] < PAUSE_SECONDS
+        and last["end"] - paragraph[0]["start"] < PARAGRAPH_SECONDS
+    )
+
+
 def build_document(note: dict) -> Document:
     labels = labels_for(note["language"])
     names = {speaker["id"]: single_line(speaker_name(speaker, labels)) for speaker in note["speakers"]}
     insights = note["insights"] or {"summary": "", "key_points": [], "tasks": [], "topics": []}
     passages = []
     speaking = None
-    for segment in note["segments"]:
-        text = printable(segment["text"])
-        if not text:
-            continue
-        speaker = names.get(segment["speaker_id"]) if len(names) > 1 else None
+    for paragraph in paragraphs(note["segments"]):
+        speaker = names.get(paragraph[0]["speaker_id"]) if len(names) > 1 else None
+        text = " ".join(printable(segment["text"]) for segment in paragraph)
         passages.append(
-            Passage(format_clock(segment["start"]), speaker if speaker != speaking else None, text)
+            Passage(format_clock(paragraph[0]["start"]), speaker if speaker != speaking else None, text)
         )
         speaking = speaker
     return Document(

@@ -11,12 +11,17 @@ from .shapes import pack_embedding
 
 PALETTE_SIZE = 8
 SAME_SPEAKER_SHARE = 0.5
+KEPT_COLUMNS = ("label", "voice_id", "named", "hidden", "encoder", "embedding")
 
 
 @dataclass(frozen=True, slots=True)
 class Match:
     speaker: dict
     share: float
+
+    @property
+    def is_same_speaker(self) -> bool:
+        return self.share >= SAME_SPEAKER_SHARE
 
 
 def earlier_speakers(connection: sqlite3.Connection, note_id: int) -> list[dict]:
@@ -38,18 +43,17 @@ def replace_speakers(
     connection: sqlite3.Connection,
     note_id: int,
     analysis: Analysis,
-    earlier: list[dict],
+    matches: dict[int, Match],
     encoder: str | None,
 ) -> dict[int, int]:
     connection.execute("DELETE FROM segments WHERE note_id = ?", (note_id,))
     connection.execute("DELETE FROM speakers WHERE note_id = ?", (note_id,))
     voices = {row["id"]: row for row in rows(connection, "SELECT id, name, color FROM voices")}
-    previous = match_speakers(analysis, earlier)
-    colors = choose_colors(analysis.speakers, voices, previous, first=first_color(note_id))
+    colors = choose_colors(analysis.speakers, voices, matches, first=first_color(note_id))
     speaker_ids = {}
     for position, speaker in enumerate(analysis.speakers, start=1):
-        match = previous.get(speaker.index)
-        before = match.speaker if match and match.share >= SAME_SPEAKER_SHARE else None
+        match = matches.get(speaker.index)
+        before = match.speaker if match and match.is_same_speaker else None
         voice = voices.get(speaker.voice_id)
         named = before is not None and before["named"]
         speaker_ids[speaker.index] = insert(
@@ -77,11 +81,7 @@ def match_speakers(analysis: Analysis, earlier: list[dict]) -> dict[int, Match]:
     for index, segments in spoken.items():
         seconds = sum(segment.end - segment.start for segment in segments)
         for before in earlier:
-            shared = sum(
-                max(0.0, min(segment.end, end) - max(segment.start, start))
-                for segment in segments
-                for start, end in before["spans"]
-            )
+            shared = sum(shared_seconds(segment.start, segment.end, before["spans"]) for segment in segments)
             if shared > 0:
                 candidates.append((shared, index, Match(before, shared / seconds)))
     matched: dict[int, Match] = {}
@@ -91,6 +91,53 @@ def match_speakers(analysis: Analysis, earlier: list[dict]) -> dict[int, Match]:
             matched[index] = match
             taken.add(match.speaker["id"])
     return matched
+
+
+def bring_back_speakers(
+    connection: sqlite3.Connection, note_id: int, earlier: list[dict], matches: dict[int, Match]
+) -> None:
+    found = [match.speaker for match in matches.values() if match.is_same_speaker]
+    found_ids = {speaker["id"] for speaker in found}
+    somebody_hidden = any(speaker["hidden"] for speaker in found)
+    for before in earlier:
+        changed_by_hand = before["named"] or (before["hidden"] and not somebody_hidden)
+        if before["id"] in found_ids or not changed_by_hand:
+            continue
+        nobodys = rows(
+            connection,
+            "SELECT id, start, end FROM segments WHERE note_id = ? AND speaker_id IS NULL",
+            (note_id,),
+        )
+        said = [
+            segment["id"]
+            for segment in nobodys
+            if shared_seconds(segment["start"], segment["end"], before["spans"])
+            > SAME_SPEAKER_SHARE * (segment["end"] - segment["start"])
+        ]
+        if not said:
+            continue
+        others = rows(connection, "SELECT position, color FROM speakers WHERE note_id = ?", (note_id,))
+        speaker_id = insert(
+            connection,
+            "speakers",
+            note_id=note_id,
+            position=max((row["position"] for row in others), default=0) + 1,
+            color=free_color(before["color"], {row["color"] for row in others}),
+            **{column: before[column] for column in KEPT_COLUMNS},
+        )
+        for segment_id in said:
+            connection.execute(
+                "UPDATE segments SET speaker_id = ?, recognised_id = ? WHERE id = ?",
+                (speaker_id, speaker_id, segment_id),
+            )
+
+
+def shared_seconds(start: float, end: float, spans: Sequence[tuple[float, float]]) -> float:
+    return sum(max(0.0, min(end, last) - max(start, first)) for first, last in spans)
+
+
+def free_color(wanted: int, taken: set[int]) -> int:
+    return next((color for color in (wanted, *range(PALETTE_SIZE)) if color not in taken), wanted)
 
 
 def first_color(note_id: int) -> int:

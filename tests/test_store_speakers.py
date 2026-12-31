@@ -5,6 +5,7 @@ import pytest
 from conftest import LESSON, analysis_of, spoken, unit
 
 from voicenotes.store import Conflict, Invalid, Library, NotFound
+from voicenotes.types import Analysis
 
 
 def make(library: Library, analysis=LESSON, encoder: str = "fake-voices") -> dict:
@@ -295,3 +296,57 @@ def test_taking_a_name_away_cuts_the_link_too(library: Library) -> None:
     library.remember_speaker(note["id"], note["speakers"][0]["id"], "Anna")
     speakers = library.update_speaker(note["id"], note["speakers"][0]["id"], {"label": None})
     assert (speakers[0]["label"], speakers[0]["voice_id"]) == (None, None)
+
+
+def lesson_with_a_short_reply(speaker: int | None) -> Analysis:
+    return analysis_of(
+        spoken(0.0, 20.0, "Heute geht es um Licht.", 0),
+        spoken(21.0, 22.0, "Zellteilung.", speaker),
+        spoken(30.0, 40.0, "Brauchen Pflanzen Licht?", 1),
+    )
+
+
+@pytest.mark.parametrize("encoder", ["fake-voices", "newer-voices"])
+def test_a_named_voice_with_a_single_word_survives_a_new_transcription(
+    library: Library, encoder: str
+) -> None:
+    note = make(library, analysis=lesson_with_a_short_reply(2))
+    emma = note["speakers"][2]
+    library.update_speaker(note["id"], emma["id"], {"label": "Emma"})
+    for _ in range(2):
+        library.save_analysis(note["id"], lesson_with_a_short_reply(None), encoder=encoder)
+        again = library.note(note["id"])
+        kept = again["speakers"][2]
+        assert (kept["label"], kept["position"], kept["color"]) == ("Emma", 3, emma["color"])
+        assert kept["seconds"] == emma["seconds"]
+        assert [segment["speaker_id"] for segment in again["segments"]] == [
+            again["speakers"][0]["id"],
+            kept["id"],
+            again["speakers"][1]["id"],
+        ]
+        assert not any(segment["moved"] for segment in again["segments"])
+        assert library.voice_print_model(note["id"], kept["id"]) == "fake-voices"
+
+
+def test_a_short_voice_without_a_name_is_not_brought_back(library: Library) -> None:
+    note = make(library, analysis=lesson_with_a_short_reply(2))
+    library.save_analysis(note["id"], lesson_with_a_short_reply(None), encoder="fake-voices")
+    again = library.note(note["id"])
+    assert len(again["speakers"]) == 2
+    assert again["segments"][1]["speaker_id"] is None
+
+
+def test_what_only_a_short_voice_said_stays_hidden_after_a_new_transcription(library: Library) -> None:
+    note = make(library, analysis=lesson_with_a_short_reply(2))
+    library.update_speaker(note["id"], note["speakers"][2]["id"], {"hidden": True})
+    library.save_analysis(note["id"], lesson_with_a_short_reply(None), encoder="fake-voices")
+    assert "Zellteilung" not in library.note_summary(note["id"])["preview"]
+    assert [speaker["hidden"] for speaker in library.note(note["id"])["speakers"]] == [False, False, True]
+
+
+def test_hearing_one_voice_does_not_bring_back_every_splinter(library: Library) -> None:
+    note = make(library, analysis=lesson_with_a_short_reply(2))
+    library.focus_speaker(note["id"], note["speakers"][0]["id"], True)
+    library.save_analysis(note["id"], lesson_with_a_short_reply(None), encoder="fake-voices")
+    assert "Zellteilung" not in library.note_summary(note["id"])["preview"]
+    assert [speaker["hidden"] for speaker in library.note(note["id"])["speakers"]] == [False, True]

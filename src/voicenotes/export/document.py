@@ -4,6 +4,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
+from ..hidden import divide_segments
 from .labels import Labels, format_clock, format_duration, format_moment, labels_for, speaker_name
 
 UNPRINTABLE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\ufffe\uffff]")
@@ -53,16 +54,15 @@ def single_line(text: str) -> str:
 def visible_note(note: dict, *, include_hidden: bool) -> dict:
     if include_hidden:
         return note
-    hidden = {speaker["id"] for speaker in note["speakers"] if speaker["hidden"]}
-    silenced = [segment for segment in note["segments"] if segment["speaker_id"] in hidden]
+    visible, silenced = divide_segments(note)
     insights = note["insights"]
     if insights:
         tasks = [task for task in insights["tasks"] if not _was_said_in(task, silenced)]
         insights = {**insights, "tasks": tasks}
     return {
         **note,
-        "speakers": [speaker for speaker in note["speakers"] if speaker["id"] not in hidden],
-        "segments": [segment for segment in note["segments"] if segment["speaker_id"] not in hidden],
+        "speakers": [speaker for speaker in note["speakers"] if not speaker["hidden"]],
+        "segments": visible,
         "insights": insights,
     }
 
@@ -104,8 +104,11 @@ def build_document(note: dict) -> Document:
     insights = note["insights"] or {"summary": "", "key_points": [], "tasks": [], "topics": []}
     passages = []
     speaking = None
-    for paragraph in paragraphs(note["segments"]):
-        speaker = names.get(paragraph[0]["speaker_id"]) if len(names) > 1 else None
+    spoken = paragraphs(note["segments"])
+    somebody_unknown = any(paragraph[0]["speaker_id"] not in names for paragraph in spoken)
+    several = bool(names) and len(names) + somebody_unknown > 1
+    for paragraph in spoken:
+        speaker = names.get(paragraph[0]["speaker_id"], labels.unknown) if several else None
         text = " ".join(printable(segment["text"]) for segment in paragraph)
         passages.append(
             Passage(format_clock(paragraph[0]["start"]), speaker if speaker != speaking else None, text)
@@ -114,7 +117,7 @@ def build_document(note: dict) -> Document:
     return Document(
         labels=labels,
         title=single_line(note["title"]) or labels.untitled,
-        details=_details(note, labels, names, insights["topics"]),
+        details=_details(note, labels, names, insights["topics"], several=several),
         summary=printable(insights["summary"]),
         key_points=_lines(insights["key_points"]),
         tasks=tuple(
@@ -127,13 +130,13 @@ def build_document(note: dict) -> Document:
 
 
 def _details(
-    note: dict, labels: Labels, names: dict[int, str], topics: list[str]
+    note: dict, labels: Labels, names: dict[int, str], topics: list[str], *, several: bool
 ) -> tuple[tuple[str, str], ...]:
     details = [
         (labels.date, format_moment(note["created_at"], labels)),
         (labels.duration, format_duration(note["duration"] or 0, labels)),
     ]
-    if names and (len(names) > 1 or note["speakers"][0]["label"]):
+    if several or (names and note["speakers"][0]["label"]):
         voices = [
             f"{names[speaker['id']]} ({format_duration(speaker['seconds'], labels)})"
             for speaker in note["speakers"]

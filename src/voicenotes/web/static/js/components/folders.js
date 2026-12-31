@@ -105,6 +105,7 @@ function row(folder) {
     glyph: 'dots-three',
     size: 16,
     'aria-haspopup': 'menu',
+    data: { folder: folder.id },
     onclick: () =>
       openMenu(more, [
         { label: t('rename'), glyph: 'pencil-simple', select: () => edit({ rename: folder.id }) },

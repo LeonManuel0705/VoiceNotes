@@ -112,9 +112,31 @@ def test_unknown_format_is_refused():
 @pytest.mark.parametrize("format", ["docx", *TEXT_FORMATS])
 def test_hidden_speakers_are_left_out_unless_asked_for(format):
     assert "Newton" in exported_text(make_note(), format)
-    for secret in ("Geheimes", "Störer", "103"):
+    for secret in ("Geheimes", "Störer", "103", "Zwischenruf"):
         assert secret not in exported_text(make_note(), format)
-    assert "Geheimes" in exported_text(make_note(), format, include_hidden=True)
+    for secret in ("Geheimes", "Zwischenruf"):
+        assert secret in exported_text(make_note(), format, include_hidden=True)
+
+
+@pytest.mark.parametrize("others", [[], [speaker(2)]])
+@pytest.mark.parametrize(("language", "unknown"), [("de", "Unbekannt"), ("en", "Unknown")])
+def test_words_of_nobody_known_never_stand_under_the_name_before(others, language, unknown):
+    note = make_note(
+        language=language,
+        speakers=[speaker(1, "Frau Übel"), *others],
+        segments=[segment(1, 101, "Guten Morgen."), segment(2, None, "Zellteilung."), segment(3, 101, "Ja.")],
+    )
+    assert [(passage.speaker, passage.text) for passage in build_document(note).passages] == [
+        ("Frau Übel", "Guten Morgen."),
+        (unknown, "Zellteilung."),
+        ("Frau Übel", "Ja."),
+    ]
+
+
+def test_a_text_without_any_voices_names_nobody():
+    note = make_note(speakers=[], segments=[segment(1, None, "Guten Morgen."), segment(2, None, "Ja.")])
+    assert {passage.speaker for passage in build_document(note).passages} == {None}
+    assert "Stimmen" not in exported_text(note, "txt")
 
 
 def test_tasks_show_when_they_were_announced():
@@ -163,7 +185,6 @@ def test_word_document_reads_in_order():
         "0:20\tDie Kraft misst man in Newton.",
         "Stimme 2",
         "0:40\tUnd die Masse?",
-        "0:50\tEin Zwischenruf.",
     ]
 
 
@@ -241,7 +262,7 @@ def test_single_unnamed_voice_is_not_mentioned():
 
 def test_json_keeps_the_note_shape():
     note = json.loads(exported_text(make_note(), "json"))
-    assert [item["id"] for item in note["segments"]] == [1, 2, 4, 5]
+    assert [item["id"] for item in note["segments"]] == [1, 2, 4]
     assert note["insights"]["tasks"] == [{"text": "Seite 12 lesen", "segment_id": 2, "start": 21.5}]
     assert "preview" not in note and "signature" not in note
 

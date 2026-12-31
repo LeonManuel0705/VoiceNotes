@@ -1,4 +1,5 @@
 import { h, setData } from '../dom.js';
+import { foldedVoices } from '../folded.js';
 import { clock } from '../format.js';
 import { t } from '../i18n.js';
 import { calm } from '../motion.js';
@@ -47,19 +48,22 @@ export function waveform(note, { signal, onseek }) {
   let peaks = [];
   let frame = 0;
 
-  const visible = (id) => !note.speakers.find((speaker) => speaker.id === id)?.hidden;
-  const target = () => levels.map((level, bar) => (visible(owners[bar]) ? Math.max(BAR, level * (height - 6)) : BAR));
+  function target() {
+    const folded = foldedVoices(note);
+    return levels.map((level, bar) => (folded(owners[bar]) ? BAR : Math.max(BAR, level * (height - 6))));
+  }
 
   function paint() {
     const colors = new Map(note.speakers.map((speaker) => [speaker.id, colorOf(speaker.color)]));
     const quiet = colorOf(null);
+    const folded = foldedVoices(note);
     for (const canvas of [back, front]) {
       const context = canvas.getContext('2d');
       context.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
       context.clearRect(0, 0, width, height);
       sizes.forEach((size, bar) => {
         const owner = owners[bar];
-        context.fillStyle = owner !== null && visible(owner) ? colors.get(owner) ?? quiet : quiet;
+        context.fillStyle = folded(owner) ? quiet : colors.get(owner) ?? quiet;
         context.beginPath();
         context.roundRect(bar * (BAR + GAP), (height - size) / 2, BAR, size, BAR / 2);
         context.fill();

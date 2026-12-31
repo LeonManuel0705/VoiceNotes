@@ -1,4 +1,5 @@
 import { s } from '../dom.js';
+import { foldedVoices } from '../folded.js';
 
 const HEIGHT = 100;
 
@@ -31,14 +32,15 @@ export function signature(note, { slices = note.signature.length, className = ''
     preserveAspectRatio: 'none',
     'aria-hidden': 'true',
   });
+  const folded = foldedVoices(note);
   for (const [id, path] of lines) {
     const line = s('path', { d: path, 'vector-effect': 'non-scaling-stroke', class: 'signature-voice' });
     const speaker = colors.get(id);
     if (speaker) {
       line.dataset.voice = speaker.color;
       line.dataset.speaker = speaker.id;
-      if (speaker.hidden) line.dataset.hidden = '';
     }
+    if (folded(id)) line.dataset.hidden = '';
     svg.append(line);
   }
   return svg;

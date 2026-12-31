@@ -1,16 +1,30 @@
 import { api } from '../../api.js';
+import { foldedVoices } from '../../folded.js';
 
 const LEAD = 0.15;
+const SHORT_PAUSE = 1;
 
 function visibleRanges(note) {
-  const hidden = new Set(note.speakers.filter((speaker) => speaker.hidden).map((speaker) => speaker.id));
-  if (!hidden.size) return null;
+  if (!note.speakers.some((speaker) => speaker.hidden)) return null;
+  const folded = foldedVoices(note);
   const ranges = [];
-  for (const segment of note.segments) {
-    if (hidden.has(segment.speaker_id)) continue;
+  let spoken = 0;
+  let skipped = null;
+  for (const { speaker_id: speakerId, start, end } of note.segments) {
     const last = ranges.at(-1);
-    if (last && segment.start - last[1] < 1) last[1] = Math.max(last[1], segment.end);
-    else ranges.push([Math.max(0, segment.start - LEAD), segment.end + LEAD]);
+    if (folded(speakerId)) {
+      if (last && skipped === null) last[1] = Math.max(spoken, Math.min(last[1], start));
+      skipped = Math.max(skipped ?? 0, end);
+      continue;
+    }
+    if (last && skipped === null && start - last[1] < SHORT_PAUSE) {
+      spoken = Math.max(spoken, end);
+      last[1] = spoken + LEAD;
+    } else {
+      ranges.push([Math.min(start, Math.max(start - LEAD, skipped ?? 0)), end + LEAD]);
+      spoken = end;
+    }
+    skipped = null;
   }
   return ranges;
 }

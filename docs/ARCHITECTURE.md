@@ -77,7 +77,8 @@ summary begins again later. After five quiet minutes all models leave the memory
 5. Compare each cluster with the voices the user has saved.
 6. Give every word a speaker, then cut segments at speaker changes, sentence ends and pauses.
    In a long recording a voice with fewer than three words, or with less than a word every two seconds,
-   is breath or noise and not a person. Its words stay in the text without a speaker.
+   is breath or noise and not a person. Its words stay in the text without a speaker. The interface and
+   the exports call them unknown, and they fold away as soon as somebody is hidden (`hidden.py`).
 7. Clean the text.
 
 `pipeline.analyse(audio, *, engine, encoder, voices, language, vocabulary, options, progress) -> Analysis`
@@ -120,8 +121,9 @@ folder moves its notes and folders one level up.
 was asked for, null for automatic. They stay apart, so a failed attempt never relabels the old text.
 
 `named` is set when a person gave the speaker its label, by renaming or remembering. Only such labels
-survive a new transcription. What the program recognised by itself, in the live text or in an earlier
-pass, is replaced by what the new pass recognises.
+survive a new transcription, even when the new pass takes that voice for noise. What the program
+recognised by itself, in the live text or in an earlier pass, is replaced by what the new pass
+recognises.
 
 Audio stays as it was imported when browsers can play its container and codec
 (`services/playback.py` holds the short list). Everything else, such as Apple Lossless or ADPCM, is

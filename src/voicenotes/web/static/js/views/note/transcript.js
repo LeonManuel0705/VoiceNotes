@@ -1,11 +1,14 @@
 import { fill, h, setData } from '../../dom.js';
+import { foldedVoices } from '../../folded.js';
 import { timed } from '../../format.js';
 import { calm, play } from '../../motion.js';
 import { foldElement, hydrate, segmentElement, turnElement } from './turn.js';
 import { groupTurns, segmentAt, wordAt } from './turns.js';
+import { focused } from './voices.js';
 
 const NEAR = 200;
 const SAME_MOMENT = 0.03;
+const RESIZE_IS_OVER = 100;
 
 export function transcript(note, { signal, scroller, onseek, onmenu, onrevert, find }) {
   const element = h('div', { class: 'transcript', data: { plain: !timed(note) } });
@@ -28,7 +31,35 @@ export function transcript(note, { signal, scroller, onseek, onmenu, onrevert, f
     },
     { root: scroller, rootMargin: '600px 0px' },
   );
-  signal.addEventListener('abort', () => observer.disconnect());
+  const resizes = new ResizeObserver(resized);
+  let width = 0;
+  let resizing;
+  resizes.observe(scroller);
+  signal.addEventListener('abort', () => {
+    observer.disconnect();
+    resizes.disconnect();
+    clearTimeout(resizing);
+  });
+
+  function resized() {
+    const before = width;
+    width = scroller.clientWidth;
+    if (!before || !width || before === width) return;
+    clearTimeout(resizing);
+    resizing = setTimeout(forgetOldHeights, RESIZE_IS_OVER);
+  }
+
+  function forgetOldHeights() {
+    const near = nearby();
+    const seen = [...element.children].filter((child) => near(child.getBoundingClientRect()));
+    for (const child of seen) child.style.setProperty('content-visibility', 'visible');
+    requestAnimationFrame(() => seen.forEach((child) => child.style.removeProperty('content-visibility')));
+  }
+
+  function nearby() {
+    const frame = scroller.getBoundingClientRect();
+    return (box) => box.bottom > frame.top - NEAR && box.top < frame.bottom + NEAR;
+  }
 
   function block(turn, voices) {
     if (!blocks.has(turn.key)) {
@@ -42,14 +73,15 @@ export function transcript(note, { signal, scroller, onseek, onmenu, onrevert, f
 
   function arrange() {
     const voices = speakers();
+    const folded = foldedVoices(note);
     const children = [];
     let run = [];
     const flush = () => {
       if (!run.length) return;
-      const folded = run;
+      const together = run;
       children.push(
-        foldElement(folded, voices, () => {
-          for (const turn of folded) peeked.add(turn.key);
+        foldElement(together, voices, () => {
+          for (const turn of together) peeked.add(turn.key);
           relayout();
         }),
       );
@@ -57,22 +89,24 @@ export function transcript(note, { signal, scroller, onseek, onmenu, onrevert, f
     };
     shown = [];
     for (const turn of turns) {
-      if (voices.get(turn.speakerId)?.hidden && !peeked.has(turn.key)) {
+      if (folded(turn.speakerId) && !peeked.has(turn.key)) {
         run.push(turn);
         continue;
       }
       flush();
       shown.push(...turn.segments);
-      children.push(block(turn, voices));
+      const section = block(turn, voices);
+      setData(section, 'opened', folded(turn.speakerId));
+      children.push(section);
     }
     flush();
     fill(element, children);
-    setData(element, 'solo', note.speakers.length > 1 && note.speakers.filter((speaker) => !speaker.hidden).length === 1);
+    setData(element, 'solo', focused(note) !== null);
   }
 
   function relayout() {
     const frame = scroller.getBoundingClientRect();
-    const near = (box) => box.bottom > frame.top - NEAR && box.top < frame.bottom + NEAR;
+    const near = nearby();
     const before = new Map([...element.children].map((child) => [child.dataset.key, { child, box: child.getBoundingClientRect() }]));
     const origin = element.getBoundingClientRect();
     arrange();

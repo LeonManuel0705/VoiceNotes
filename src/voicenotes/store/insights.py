@@ -4,6 +4,7 @@ import hashlib
 import json
 import sqlite3
 
+from ..hidden import divide_segments
 from .database import insert, timestamp
 
 
@@ -13,18 +14,12 @@ def fingerprint(note: dict) -> str:
         for speaker in note["speakers"]
         if not speaker["hidden"]
     }
-    hidden = set(hidden_segments(note))
-    visible = [
-        [names.get(segment["speaker_id"]), segment["text"]]
-        for segment in note["segments"]
-        if segment["id"] not in hidden
-    ]
+    visible = [[names.get(segment["speaker_id"]), segment["text"]] for segment in divide_segments(note)[0]]
     return hashlib.sha256(json.dumps(visible).encode()).hexdigest()
 
 
 def hidden_segments(note: dict) -> list[int]:
-    hidden = {speaker["id"] for speaker in note["speakers"] if speaker["hidden"]}
-    return [segment["id"] for segment in note["segments"] if segment["speaker_id"] in hidden]
+    return [segment["id"] for segment in divide_segments(note)[1]]
 
 
 def store_insights(connection: sqlite3.Connection, note: dict, insights: dict) -> None:

@@ -3,7 +3,7 @@ import { h, setData } from '../../dom.js';
 import { on } from '../../events.js';
 import { live, loudness, speakerOf } from '../../live.js';
 import { calm } from '../../motion.js';
-import { colorOf, forget, onThemeChange } from '../../palette.js';
+import { colorOf, onThemeChange } from '../../palette.js';
 
 const SLOT = 0.25;
 const LAG = 0.12;
@@ -149,10 +149,7 @@ export function ribbon({ signal, paused }) {
   const show = () => setData(element, 'paused', paused());
   show();
   on('live.state', show, signal);
-  onThemeChange(() => {
-    forget();
-    wake();
-  }, signal);
+  onThemeChange(() => wake(), signal);
 
   const observer = new ResizeObserver(measure);
   observer.observe(track);

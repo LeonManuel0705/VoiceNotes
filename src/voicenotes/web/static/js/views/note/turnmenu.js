@@ -19,6 +19,8 @@ export function turnMenu(note, turn, anchor, { edit, revert, onassigned }) {
       return true;
     });
 
+  const choices = turn.speakerId === null || note.speakers.length > 1 ? note.speakers : [];
+
   async function assign(speaker) {
     if (!(await give(speaker.id))) return;
     toast(t('assigned', { name: speakerName(speaker) }), { action: t('undo'), onaction: () => give(turn.speakerId), time: UNDO_TIME });
@@ -37,15 +39,13 @@ export function turnMenu(note, turn, anchor, { edit, revert, onassigned }) {
           toast(t('copied'));
         },
       },
-      note.speakers.length > 1 && { heading: t('assign') },
-      ...(note.speakers.length > 1
-        ? note.speakers.map((speaker) => ({
-            label: speakerName(speaker),
-            voice: speaker.color,
-            checked: speaker.id === turn.speakerId,
-            select: () => speaker.id !== turn.speakerId && assign(speaker),
-          }))
-        : []),
+      choices.length > 0 && { heading: t('assign') },
+      ...choices.map((speaker) => ({
+        label: speakerName(speaker),
+        voice: speaker.color,
+        checked: speaker.id === turn.speakerId,
+        select: () => speaker.id !== turn.speakerId && assign(speaker),
+      })),
     ],
     t('turnActions', { name: speakerName(note.speakers.find((speaker) => speaker.id === turn.speakerId)), time: '' }),
   );

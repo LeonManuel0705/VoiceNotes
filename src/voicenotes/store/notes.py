@@ -18,13 +18,21 @@ from .shapes import (
 )
 from .signature import draw_signature
 from .tags import drop_unused_tags, find_tag, set_tags
-from .transcript import earlier_speakers, replace_segments, replace_speakers
+from .transcript import (
+    bring_back_speakers,
+    earlier_speakers,
+    match_speakers,
+    replace_segments,
+    replace_speakers,
+)
 
 SUMMARY_COLUMNS = """
 n.*, (
     SELECT group_concat(opening.text, ' ') FROM (
         SELECT s.text FROM segments s LEFT JOIN speakers p ON p.id = s.speaker_id
-        WHERE s.note_id = n.id AND coalesce(p.hidden, 0) = 0
+        WHERE s.note_id = n.id AND NOT coalesce(
+            p.hidden, EXISTS (SELECT 1 FROM speakers h WHERE h.note_id = n.id AND h.hidden)
+        )
         ORDER BY s.position LIMIT 4
     ) AS opening
 ) AS preview
@@ -237,8 +245,10 @@ class Notes:
         with self.database.write() as connection:
             require_note(connection, note_id, deleted=True)
             earlier = earlier_speakers(connection, note_id)
-            speaker_ids = replace_speakers(connection, note_id, analysis, earlier, encoder)
+            matches = match_speakers(analysis, earlier)
+            speaker_ids = replace_speakers(connection, note_id, analysis, matches, encoder)
             replace_segments(connection, note_id, analysis.segments, speaker_ids)
+            bring_back_speakers(connection, note_id, earlier, matches)
             update(
                 connection,
                 "notes",

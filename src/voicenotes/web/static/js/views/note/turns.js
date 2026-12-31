@@ -12,13 +12,14 @@ export function groupTurns(note) {
     const previous = last?.segments.at(-1);
     const same = last && last.speakerId === segment.speaker_id;
     const moved = Boolean(previous?.moved) !== Boolean(segment.moved);
+    const unknown = segment.speaker_id === null && note.speakers.length > 0;
     const pause = previous ? segment.start - previous.end : 0;
     if (same && !moved && pause < PAUSE && !full(last, previous.end)) {
       last.segments.push(segment);
       last.end = segment.end;
       continue;
     }
-    turns.push({ key: segment.id, speakerId: segment.speaker_id, start: segment.start, end: segment.end, segments: [segment], continued: Boolean(same && !moved) });
+    turns.push({ key: segment.id, speakerId: segment.speaker_id, start: segment.start, end: segment.end, segments: [segment], continued: Boolean(same && !moved && !unknown) });
   }
   return turns;
 }

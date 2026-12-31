@@ -7,14 +7,17 @@ import { attempt, failure } from './toast.js';
 
 const written = (note) => Boolean(note.preview) && ['ready', 'failed'].includes(note.status);
 
+const redrawn = ({ dataset }) => document.querySelector(`[data-folder="${dataset.folder}"]`);
+
 export async function folderExportMenu(anchor, folders) {
   const lists = await attempt(() => Promise.all(folders.map((folder) => api.notes({ folder: folder.id }))));
-  if (!lists || !anchor.isConnected) return;
+  if (!lists) return;
   const notes = lists.flat().filter(written);
   if (!notes.length) {
     failure({ code: 'empty_folder' });
     return;
   }
   const entries = formatEntries((format) => api.folderExportUrl(folders[0].id, format), { timed: notes.some(timed) });
-  openMenu(anchor, entries, t('exportFolder'));
+  const button = anchor.isConnected ? anchor : redrawn(anchor);
+  if (button) openMenu(button, entries, t('exportFolder'));
 }

@@ -43,6 +43,9 @@ From the menu of a voice you can
 If a passage belongs to someone else, open its menu and pick the right person. **Undo** appears for a
 moment afterwards, and the menu can move it back later.
 
+A word or two that fit nobody are marked **Unknown**. They fold away too when you keep one voice, and
+you can give them to a person in the same way.
+
 Exports contain what you see. Folded voices are left out unless you ask for them.
 
 ## Correct the text

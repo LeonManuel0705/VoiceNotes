@@ -19,6 +19,7 @@ class Labels:
     tasks: str
     transcript: str
     voice: str
+    unknown: str
     page: str
     hours: str
     minutes: str
@@ -39,6 +40,7 @@ GERMAN = Labels(
     tasks="Aufgaben",
     transcript="Mitschrift",
     voice="Stimme {}",
+    unknown="Unbekannt",
     page="Seite {} von {}",
     hours="{} Std.",
     minutes="{} Min.",
@@ -71,6 +73,7 @@ ENGLISH = Labels(
     tasks="Tasks",
     transcript="Transcript",
     voice="Voice {}",
+    unknown="Unknown",
     page="Page {} of {}",
     hours="{} h",
     minutes="{} min",

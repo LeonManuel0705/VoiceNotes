@@ -8,6 +8,9 @@ export const forget = () => {
   cache = new Map();
 };
 
+const dark = matchMedia('(prefers-color-scheme: dark)');
+dark.addEventListener('change', forget);
+
 export function colorOf(voice, tone = 'solid') {
   const key = `${voice}/${tone}`;
   if (cache.has(key)) return cache.get(key);
@@ -21,6 +24,6 @@ export function colorOf(voice, tone = 'solid') {
 }
 
 export function onThemeChange(callback, signal) {
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', callback, { signal });
+  dark.addEventListener('change', callback, { signal });
   addEventListener('themechange', callback, { signal });
 }

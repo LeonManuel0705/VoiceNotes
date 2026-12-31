@@ -255,11 +255,19 @@ def test_a_note_without_speech_is_ready_and_empty(library: Library) -> None:
     assert (note["status"], note["segments"], note["speakers"], note["preview"]) == ("ready", [], [], "")
 
 
-def test_text_without_speaker_is_never_hidden(library: Library) -> None:
-    note_id = make(library, analysis=analysis_of(spoken(0, 1, "Hallo", None), spoken(1, 2, "Ja", 0)))
-    speaker = library.note(note_id)["speakers"][0]["id"]
-    library.update_speaker(note_id, speaker, {"hidden": True})
-    assert library.note_summary(note_id)["preview"] == "Hallo"
+def test_words_of_nobody_known_are_hidden_as_soon_as_somebody_is(library: Library) -> None:
+    lesson = analysis_of(spoken(0, 1, "Hallo", None), spoken(1, 2, "Ja", 0), spoken(2, 3, "Nein", 1))
+    note_id = make(library, analysis=lesson)
+    assert library.note_summary(note_id)["preview"] == "Hallo Ja Nein"
+    library.focus_speaker(note_id, library.note(note_id)["speakers"][0]["id"], True)
+    assert library.note_summary(note_id)["preview"] == "Ja"
+    library.focus_speaker(note_id, library.note(note_id)["speakers"][0]["id"], False)
+    assert library.note_summary(note_id)["preview"] == "Hallo Ja Nein"
+
+
+def test_a_note_without_any_speaker_shows_everything(library: Library) -> None:
+    note_id = make(library, analysis=analysis_of(spoken(0, 1, "Hallo", None), spoken(1, 2, "Ja", None)))
+    assert library.note_summary(note_id)["preview"] == "Hallo Ja"
 
 
 def test_settings_have_defaults_and_refuse_nonsense(library: Library) -> None:

@@ -7,7 +7,7 @@ import { enter } from '../motion.js';
 import { go, paths } from '../router.js';
 import { store } from '../store.js';
 import { iconButton } from './controls.js';
-import { formatEntries } from './formats.js';
+import { folderExportMenu } from './folderexport.js';
 import { inlineInput } from './inlineinput.js';
 import { openMenu } from './menu.js';
 import { attempt } from './toast.js';
@@ -69,7 +69,7 @@ const create = (parentId) =>
     oncancel: () => edit(null),
   });
 
-const exports = (folder) => formatEntries((format) => api.folderExportUrl(folder.id, format));
+const family = (folder) => [folder, ...ordered(store.get().folders, folder.id)];
 
 function row(folder) {
   if (editing?.rename === folder.id) {
@@ -109,7 +109,7 @@ function row(folder) {
       openMenu(more, [
         { label: t('rename'), glyph: 'pencil-simple', select: () => edit({ rename: folder.id }) },
         folder.depth < 2 && { label: t('newSubfolder'), glyph: 'folder-plus', select: () => edit({ parent: folder.id }) },
-        folder.notes > 0 && { label: t('exportFolder'), glyph: 'file-zip', select: () => openMenu(more, exports(folder), t('exportFolder')) },
+        family(folder).some(({ notes }) => notes > 0) && { label: t('exportFolder'), glyph: 'file-zip', select: () => folderExportMenu(more, family(folder)) },
         '-',
         { label: t('delete'), glyph: 'trash', danger: true, select: () => deleteFolder(folder) },
       ]),

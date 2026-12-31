@@ -214,7 +214,7 @@ export default {
   fault_no_text: 'Hier gibt es nichts zusammenzufassen',
   fault_insights_unavailable: 'Zusammenfassen geht auf diesem Computer nicht',
   fault_no_voice_print: 'Von dieser Stimme gibt es noch zu wenig Ton',
-  fault_empty_folder: 'Der Ordner ist leer',
+  fault_empty_folder: 'Hier gibt es noch nichts zu exportieren',
   fault_no_audio: 'Der Ton ist nicht mehr da',
   fault_not_found: 'Das gibt es nicht mehr',
   fault_disk_full: 'Auf der Festplatte ist kein Platz mehr',

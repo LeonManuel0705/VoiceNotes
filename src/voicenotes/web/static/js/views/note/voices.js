@@ -69,7 +69,7 @@ function mergeChoice(speaker, others, onmerge) {
         ),
       ),
     );
-    fill(element, h('h3', { class: 'menu-heading' }, t('mergeWith')), h('ul', { class: 'merge-list' }, entries));
+    fill(element, h('h3', { class: 'menu-heading' }, t('mergeWith')), h('ul', { class: 'merge-list scroll' }, entries));
   }
 
   function question(other) {

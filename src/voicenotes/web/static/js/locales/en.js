@@ -214,7 +214,7 @@ export default {
   fault_no_text: 'There is nothing to summarise',
   fault_insights_unavailable: 'Summaries are not available on this computer',
   fault_no_voice_print: 'There is not enough audio of this voice yet',
-  fault_empty_folder: 'The folder is empty',
+  fault_empty_folder: 'There is nothing to export here yet',
   fault_no_audio: 'The audio is gone',
   fault_not_found: 'This does not exist any more',
   fault_disk_full: 'The disk is full',

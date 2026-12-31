@@ -32,6 +32,9 @@ const common = {
   '?': showShortcuts,
 };
 
+const INPUT_METHOD_KEY = 229;
+const belongsToInputMethod = (event) => event.isComposing || event.keyCode === INPUT_METHOD_KEY;
+
 const TYPING_GOES_ON = 1200;
 const oneCharacter = (key) => key.length === 1;
 
@@ -55,6 +58,7 @@ function watchTyping() {
 
 export function listenKeys(currentView) {
   const stillTyping = watchTyping();
+  addEventListener('keydown', (event) => belongsToInputMethod(event) && event.stopImmediatePropagation(), true);
   addEventListener('keydown', (event) => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) {
       if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
@@ -63,7 +67,7 @@ export function listenKeys(currentView) {
       }
       return;
     }
-    if (isTyping(event.target) || document.querySelector('dialog[open], .popover')) return;
+    if (isTyping(event.target) || document.querySelector('dialog[open], .popover:not([data-closing])')) return;
     if (oneCharacter(event.key) && stillTyping()) {
       event.preventDefault();
       return;

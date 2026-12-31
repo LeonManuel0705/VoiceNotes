@@ -26,6 +26,11 @@ function place(panel, anchor) {
   panel.style.setProperty('transform-origin', `${alignRight ? 'right' : 'left'} ${above ? 'bottom' : 'top'}`);
 }
 
+function scrollsInside(panel, { target, ctrlKey }) {
+  const list = target.closest?.('.scroll');
+  return ctrlKey || (list && panel.contains(list) && list.scrollHeight > list.clientHeight);
+}
+
 export function closePopover({ restore = true, discard = false } = {}) {
   if (!open) return;
   const { panel, anchor, controller, onclose } = open;
@@ -69,12 +74,14 @@ export function openPopover(anchor, content, { role = 'dialog', label, onclose, 
     },
     { signal, capture: true },
   );
+  addEventListener('wheel', (event) => scrollsInside(panel, event) || event.preventDefault(), { signal, passive: false });
   addEventListener('hashchange', () => closePopover({ restore: false }), { signal });
   addEventListener('resize', () => closePopover({ restore: false }), { signal });
   panel.addEventListener(
     'keydown',
     (event) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         event.stopPropagation();
         closePopover({ discard: true });
       }

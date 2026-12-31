@@ -44,6 +44,7 @@ function searchBox(value, { onsearch, ondown }) {
     },
     onkeydown: (event) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         set('', true);
         input.blur();
       }

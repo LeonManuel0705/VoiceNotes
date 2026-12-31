@@ -93,7 +93,7 @@ export function noteRow(note, { query = '' } = {}) {
       ondragstart: (event) => startDrag(event, note),
       ondragend: endDrag,
     },
-    h('a', { class: 'cover-link', href: `#${paths.note(note.id)}`, 'aria-label': name }),
+    h('a', { class: 'cover-link', href: `#${paths.note(note.id)}`, 'aria-label': name, draggable: 'false' }),
     h('div', { class: 'row-picture' }, image),
     h('div', { class: 'row-text' }, title, stage),
     h('div', { class: 'row-tags' }, note.tags.slice(0, 2).map((tag) => h('span', { class: 'tag tag-quiet' }, tag))),

@@ -90,7 +90,11 @@ function controls(signal) {
     enterAll([...element.firstElementChild.children], 10);
     (on ? keep : discard).focus({ preventScroll: true });
   }
-  sure.addEventListener('keydown', (event) => event.key === 'Escape' && ask(false));
+  sure.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    ask(false);
+  });
 
   store.watch(['recording'], () => {
     pause.querySelector('.button-label').textContent = t(isPaused() ? 'resume' : 'pause');

@@ -144,6 +144,10 @@
   gap: 10px;
 }
 
+.merge-list {
+  max-height: min(209px, 34dvh);
+}
+
 .merge-ask {
   padding: 4px 5px 0;
   font-weight: 600;
@@ -352,6 +356,7 @@ dialog h2 {
   font-size: 23px;
 }
 
+dialog:focus-visible,
 dialog h2:focus-visible {
   outline: none;
 }

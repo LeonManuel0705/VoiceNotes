@@ -1,0 +1,83 @@
+from __future__ import annotations
+
+from collections.abc import Sequence
+from dataclasses import replace
+
+import numpy as np
+
+from .audio.vad import find_speech
+from .errors import NoAudio, NoSpeech
+from .speakers.diarise import separate
+from .text.options import DEFAULT_OPTIONS, TextOptions
+from .text.segments import build_segments
+from .text.vocabulary import Vocabulary
+from .types import (
+    SAMPLE_RATE,
+    Analysis,
+    DetectedSpeaker,
+    KnownVoice,
+    Progress,
+    Segment,
+    SpeechEngine,
+    Turn,
+    VoiceEncoder,
+)
+
+
+def analyse(
+    audio: np.ndarray,
+    *,
+    engine: SpeechEngine,
+    encoder: VoiceEncoder | None,
+    voices: Sequence[KnownVoice] = (),
+    language: str | None = None,
+    vocabulary: Vocabulary | None = None,
+    options: TextOptions = DEFAULT_OPTIONS,
+    progress: Progress | None = None,
+) -> Analysis:
+    if audio.size == 0:
+        raise NoAudio("The recording contains no sound.")
+    report = progress or (lambda stage, value: None)
+
+    report("listen", 0.0)
+    transcript = engine.transcribe(audio, language, lambda value: report("listen", value))
+    report("listen", 1.0)
+    if not transcript.words:
+        raise NoSpeech("Nobody was heard speaking in this recording.")
+
+    turns: list[Turn] = []
+    speakers: list[DetectedSpeaker] = []
+    if encoder is not None:
+        report("speakers", 0.0)
+        regions = transcript.regions or find_speech(audio)
+        turns, speakers = separate(audio, regions, encoder, voices, lambda value: report("speakers", value))
+        report("speakers", 1.0)
+
+    report("write", 0.0)
+    segments = build_segments(
+        transcript.words, turns, language=transcript.language, vocabulary=vocabulary, options=options
+    )
+    segments, speakers = _only_heard(segments, speakers)
+    report("write", 1.0)
+    return Analysis(
+        duration=audio.size / SAMPLE_RATE,
+        language=transcript.language,
+        engine=transcript.engine,
+        segments=segments,
+        speakers=speakers,
+    )
+
+
+def _only_heard(
+    segments: Sequence[Segment], speakers: Sequence[DetectedSpeaker]
+) -> tuple[tuple[Segment, ...], tuple[DetectedSpeaker, ...]]:
+    heard = {segment.speaker for segment in segments}
+    kept = [speaker for speaker in speakers if speaker.index in heard]
+    position = {speaker.index: index for index, speaker in enumerate(kept)}
+    return (
+        tuple(
+            segment if segment.speaker is None else replace(segment, speaker=position[segment.speaker])
+            for segment in segments
+        ),
+        tuple(replace(speaker, index=position[speaker.index]) for speaker in kept),
+    )

@@ -8,6 +8,8 @@ from common import RESULTS, read_json
 
 DOCUMENT = Path(__file__).parent.parent / "docs" / "BENCHMARKS.md"
 SETS = {"mls_test": "audiobooks", "fleurs_test": "modern sentences"}
+LONG_LESSONS = {"unseen60": ", unseen speakers", "long60": "", "long90": ""}
+PROGRAM_PARTS = {"new_live": "live", "new_file": "files", "new_app": "whole program"}
 SPEECH_ROWS = ("old_live", "new_live", "old_file", "new_file", "new_file_int8", "new_app", "turbo")
 
 Row = Sequence[object]
@@ -55,6 +57,67 @@ def noise(results: dict) -> str:
                 kept = [cell and cell["main_voice_kept"] for cell in cells]
                 rows.append([part_label, "the same, main voice kept", *map(split_errors, kept)])
     return table(["Speech", "Wrong + missing + added words in percent", "20 dB", "10 dB", "0 dB"], rows, 2)
+
+
+def then_and_now(then: object, now: object) -> str:
+    return str(now) if then == now else f"{then} → **{now}**"
+
+
+def invented(results: dict) -> str:
+    first, present = results["speech_recognition_first"], results["speech_recognition"]
+    levels = ("clean", "20 dB", "10 dB", "0 dB")
+
+    def wrong_and_added(entry: dict) -> str:
+        return f"{entry['wer']:.1f} ({entry['insertions']:.1f})"
+
+    rows = []
+    for part, part_label in SETS.items():
+        for name, label in PROGRAM_PARTS.items():
+            pairs = [
+                (first[name]["results"][f"{part} {level}"], present[name]["results"][f"{part} {level}"])
+                for level in levels
+            ]
+            readings = {label: pairs}
+            if name == "new_app":
+                readings["the same, main voice kept"] = [
+                    (then["main_voice_kept"], now["main_voice_kept"]) for then, now in pairs
+                ]
+            for reading, cells in readings.items():
+                shown = [then_and_now(*map(wrong_and_added, pair)) for pair in cells]
+                rows.append([part_label, reading, *shown])
+    return table(["Speech", "Word error rate (added words)", *levels], rows, 2)
+
+
+def joining(results: dict) -> str:
+    rows = []
+    for noise_level in ("quiet", "busy"):
+        for name, remark in LONG_LESSONS.items():
+            pair = [
+                results[key].get(f"{name} {noise_level}") for key in ("long_lessons_first", "long_lessons")
+            ]
+            if not all(pair):
+                continue
+            columns = (
+                [f"{entry['students_let_through_percent']} %" for entry in pair],
+                [f"{entry['teacher_transcript']['wer']:.1f}" for entry in pair],
+                [entry["diarisation_error"] for entry in pair],
+                [f"{entry['people']['found']}/{entry['people']['real']}" for entry in pair],
+                [entry["people"]["without_own_voice"] for entry in pair],
+                [f"{entry['people']['in_a_wrong_voice_percent']} %" for entry in pair],
+            )
+            minutes = f"{pair[1]['minutes']:.0f} minutes{remark}"
+            rows.append([noise_level, minutes, *(then_and_now(*column) for column in columns)])
+    head = [
+        "Room",
+        "Length",
+        "Others let through",
+        "Word error rate, teacher only",
+        "Diarisation error",
+        "People found/real",
+        "People without a voice of their own",
+        "Students' words in a wrong voice",
+    ]
+    return table(head, rows, 2)
 
 
 def ablation(results: dict) -> str:
@@ -176,15 +239,112 @@ def speed(results: dict) -> str:
     return table([measured["label"], *columns.values()], rows)
 
 
+def long_lessons(results: dict) -> str:
+    measured = results["long_lessons"]
+    rows = []
+    for noise_level in ("quiet", "busy"):
+        short = results["classroom/new_known_voice"][noise_level]["by_cast"]["mls_train"]
+        groups = measured[f"short {noise_level}"]
+        found = " ".join(f"{group['found']}/{group['real']}" for group in groups)
+        rows.append(
+            [
+                noise_level,
+                f"6 minutes, {short['lessons']} lessons",
+                f"{short['teacher_kept_percent']} %",
+                f"{short['students_let_through_percent']} %",
+                f"{short['teacher_transcript']['wer']:.1f}",
+                "",
+                short["diarisation"]["error"],
+                found,
+                max(group["voices_of_teacher"] for group in groups),
+            ]
+        )
+        for name, remark in LONG_LESSONS.items():
+            entry = measured.get(f"{name} {noise_level}")
+            if entry:
+                parts = [part["wer"] for part in entry["over_time"]]
+                rows.append(
+                    [
+                        noise_level,
+                        f"{entry['minutes']:.0f} minutes{remark}",
+                        f"{entry['teacher_kept_percent']} %",
+                        f"{entry['students_let_through_percent']} %",
+                        f"{entry['teacher_transcript']['wer']:.1f}",
+                        f"{min(parts)} to {max(parts)}",
+                        entry["diarisation_error"],
+                        f"{entry['people']['found']}/{entry['people']['real']}",
+                        entry["people"]["voices_of_teacher"],
+                    ]
+                )
+    head = [
+        "Room",
+        "Length",
+        "Teacher's words kept",
+        "Others let through",
+        "Word error rate, teacher only",
+        "best and worst ten minutes",
+        "Diarisation error",
+        "People found/real",
+        "Voices found for the teacher",
+    ]
+    return table(head, rows, 2)
+
+
+def crowd(results: dict) -> str:
+    rows = []
+    for noise_level in ("quiet", "busy"):
+        first, present = results["crowd_first"][noise_level], results[f"crowd/{noise_level}"]
+        lengths = sorted({int(key.split()[2]) for key in present})
+        for students in sorted({int(key.split()[0]) for key in present}):
+            cells = []
+            for minutes in lengths:
+                field = f"{students} students, {minutes} minutes"
+                shares = [entry[field]["in_a_wrong_voice_percent"] for entry in (first, present)]
+                cells.append(then_and_now(*(f"{share:.0f} %" for share in shares)))
+            rows.append([noise_level, students, *cells])
+    return table(["Room", "Students", *(f"{minutes} minutes" for minutes in lengths)], rows)
+
+
+def long_speed(results: dict) -> str:
+    stages = {
+        "recognition": "Recognition",
+        "voices": "Comparing voices",
+        "sorting": "Sorting them",
+        "text": "Writing the text",
+    }
+    rows = []
+    for name, entry in results["long_lessons"].items():
+        if not name.startswith("short"):
+            parts = [entry["stages"][stage] for stage in stages]
+            lesson, noise_level = name.split()[:2]
+            rows.append(
+                [
+                    f"{entry['minutes']:.0f} minutes{LONG_LESSONS.get(lesson, '')}, {noise_level}",
+                    entry["run"],
+                    *(f"{part['seconds']:.1f} ({part['processor_seconds']:.1f})" for part in parts),
+                    round(sum(part["seconds"] for part in parts)),
+                    entry["peak_mb"],
+                ]
+            )
+    rows.sort(key=lambda row: (row[1] != "normal", float(str(row[0]).split()[0])))
+    head = ["Lesson", "Priority", *stages.values(), "Seconds in total", "Peak memory in MB"]
+    return table(head, rows, 2)
+
+
 TABLES: dict[str, Callable[[dict], str]] = {
     "speech": speech,
     "noise": noise,
+    "invented": invented,
     "ablation": ablation,
     "correction": correction,
     "encoders": encoders,
     "new_speakers": lessons("mls_train"),
     "known_speakers": lessons("mls_test"),
+    "long_lessons": long_lessons,
+    "joining": joining,
+    "crowd": crowd,
     "speed": speed,
+    "long_speed": long_speed,
 }
 
 

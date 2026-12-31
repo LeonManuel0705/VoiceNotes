@@ -4,7 +4,8 @@ import argparse
 import json
 import math
 import time
-from collections import defaultdict
+import zlib
+from collections import defaultdict, deque
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import cache
@@ -100,6 +101,7 @@ def whisper_file(name: str) -> Callable[[bool], Hear]:
     return load
 
 
+@cache
 def parakeet_words(quantization: str | None, gpu: bool) -> Callable[[np.ndarray], tuple]:
     import onnx_asr
     import onnxruntime
@@ -116,23 +118,29 @@ def parakeet_words(quantization: str | None, gpu: bool) -> Callable[[np.ndarray]
         sess_options=options,
         providers=["CUDAExecutionProvider", "CPUExecutionProvider"] if gpu else ["CPUExecutionProvider"],
     ).with_timestamps()
+    heard: dict[int, tuple] = {}
 
     def listen(samples: np.ndarray) -> tuple:
-        result = model.recognize(samples, sample_rate=SAMPLE_RATE)
-        parts = zip(result.tokens, result.timestamps, result.end_timestamps, result.logprobs, strict=True)
-        return merge_tokens(Token(text, start, end, math.exp(score)) for text, start, end, score in parts)
+        key = zlib.crc32(samples.tobytes())
+        if key not in heard:
+            result = model.recognize(samples, sample_rate=SAMPLE_RATE)
+            parts = zip(result.tokens, result.timestamps, result.end_timestamps, result.logprobs, strict=True)
+            heard[key] = merge_tokens(
+                Token(text, start, end, math.exp(score)) for text, start, end, score in parts
+            )
+        return heard[key]
 
     return listen
 
 
-def new_file(quantization: str | None) -> Callable[[bool], Hear]:
+def new_file(quantization: str | None, language: str | None) -> Callable[[bool], Hear]:
     def load(gpu: bool) -> Hear:
         from voicenotes.speech.chunks import transcribe_chunks
 
         listen = parakeet_words(quantization, gpu)
 
         def hear(audio: np.ndarray) -> Heard:
-            transcript = transcribe_chunks(audio, listen, engine="parakeet", language="de", progress=None)
+            transcript = transcribe_chunks(audio, listen, engine="parakeet", language=language, progress=None)
             return Heard((transcript.text,))
 
         return hear
@@ -140,54 +148,86 @@ def new_file(quantization: str | None) -> Callable[[bool], Hear]:
     return load
 
 
-def new_live(gpu: bool) -> Hear:
-    from voicenotes.audio.vad import UtteranceSplitter
+def new_live(language: str | None) -> Callable[[bool], Hear]:
+    def load(gpu: bool) -> Hear:
+        from voicenotes.audio.vad import UtteranceSplitter
+        from voicenotes.live import REMEMBERED_WORDS
+        from voicenotes.speech.chunks import listen_alone, transcribe_chunks
+        from voicenotes.speech.invented import surely_spoken_language, without_invented
 
-    transcribe_utterance = new_file(None)(gpu)
+        def transcribe(audio: np.ndarray, spoken: str | None = None) -> tuple:
+            listen = parakeet_words(None, gpu)
+            return transcribe_chunks(audio, listen, engine="parakeet", language=spoken, progress=None).words
 
-    def hear(audio: np.ndarray) -> Heard:
-        splitter = UtteranceSplitter()
-        utterances = []
-        for start in range(0, len(audio), SAMPLE_RATE // 10):
-            utterances += splitter.push(audio[start : start + SAMPLE_RATE // 10])
-        utterances += splitter.flush()
-        return Heard(tuple(transcribe_utterance(utterance.audio).pieces[0] for utterance in utterances))
+        def write_down(audio: np.ndarray, last_words: deque) -> str:
+            def alone(start: float, end: float) -> tuple:
+                return listen_alone(audio, start, end, transcribe)
 
-    return hear
+            usual = language or surely_spoken_language(last_words)
+            kept = without_invented(transcribe(audio, language), alone, usual)
+            last_words.extend(kept)
+            return " ".join(word.text for word in kept)
+
+        def hear(audio: np.ndarray) -> Heard:
+            splitter = UtteranceSplitter()
+            utterances = []
+            for start in range(0, len(audio), SAMPLE_RATE // 10):
+                utterances += splitter.push(audio[start : start + SAMPLE_RATE // 10])
+            utterances += splitter.flush()
+            last_words: deque = deque(maxlen=REMEMBERED_WORDS)
+            return Heard(tuple(write_down(utterance.audio, last_words) for utterance in utterances))
+
+        return hear
+
+    return load
 
 
-def new_app(gpu: bool) -> Hear:
+@cache
+def app_parts() -> tuple:
+    from classroom import EmbeddedOnce
+
     from voicenotes.config import Paths
-    from voicenotes.errors import NoSpeech
     from voicenotes.models import ModelStore
-    from voicenotes.pipeline import analyse
     from voicenotes.speakers.encoder import create_encoder
     from voicenotes.speech.registry import create_engine
 
     store = ModelStore(Paths.resolve().models)
-    engine, encoder = create_engine(store), create_encoder(store)
+    return create_engine(store), EmbeddedOnce(create_encoder(store))
 
-    def hear(audio: np.ndarray) -> Heard:
-        try:
-            analysis = analyse(audio, engine=engine, encoder=encoder, language="de")
-        except NoSpeech:
-            return Heard((), main_voice="")
-        main = max(analysis.speakers, key=lambda speaker: speaker.seconds).index
-        return Heard(
-            tuple(segment.text for segment in analysis.segments),
-            main_voice=" ".join(segment.text for segment in analysis.segments if segment.speaker == main),
-        )
 
-    return hear
+def new_app(language: str | None) -> Callable[[bool], Hear]:
+    def load(gpu: bool) -> Hear:
+        from voicenotes.errors import NoSpeech
+        from voicenotes.pipeline import analyse
+
+        engine, encoder = app_parts()
+
+        def hear(audio: np.ndarray) -> Heard:
+            try:
+                analysis = analyse(audio, engine=engine, encoder=encoder, language=language)
+            except NoSpeech:
+                return Heard((), main_voice="")
+            main = max(analysis.speakers, key=lambda speaker: speaker.seconds).index
+            return Heard(
+                tuple(segment.text for segment in analysis.segments),
+                main_voice=" ".join(segment.text for segment in analysis.segments if segment.speaker == main),
+            )
+
+        return hear
+
+    return load
 
 
 RECOGNISERS: dict[str, tuple[str, Callable[[bool], Hear]]] = {
     "old_live": ("VoiceNotes 1 live: Whisper small in 3 s pieces", old_live),
-    "new_live": ("VoiceNotes 2 live: Parakeet on whole utterances", new_live),
+    "new_live": ("VoiceNotes 2 live: Parakeet on whole utterances", new_live(None)),
     "old_file": ("VoiceNotes 1 files: Whisper medium", whisper_file("medium")),
-    "new_file": ("VoiceNotes 2 files: Parakeet, full precision", new_file(None)),
-    "new_file_int8": ("VoiceNotes 2 files: Parakeet int8", new_file("int8")),
-    "new_app": ("VoiceNotes 2, whole program", new_app),
+    "new_file": ("VoiceNotes 2 files: Parakeet, full precision", new_file(None, None)),
+    "new_file_int8": ("VoiceNotes 2 files: Parakeet int8", new_file("int8", None)),
+    "new_app": ("VoiceNotes 2, whole program", new_app(None)),
+    "new_live_german": ("VoiceNotes 2 live, language set to German", new_live("de")),
+    "new_file_german": ("VoiceNotes 2 files, language set to German", new_file(None, "de")),
+    "new_app_german": ("VoiceNotes 2, whole program, language set to German", new_app("de")),
     "turbo": ("Whisper large-v3-turbo", whisper_file("turbo")),
     "old_live_uncut": ("Whisper small, live settings, clip not cut", old_live_uncut),
 }
@@ -281,7 +321,7 @@ def report() -> None:
                 if name == "old_live":
                     saved = scored(name, dataset, condition, text_of=lambda entry: " ".join(entry["pieces"]))
                     row["last_piece_lost_at_stop"] = word_error_rate(*saved)
-                if name == "new_app":
+                if name.startswith("new_app"):
                     kept = scored(name, dataset, condition, text_of=lambda entry: entry["main_voice"])
                     row["main_voice_kept"] = word_error_rate(*kept)
                 if (old := PAIRS.get(name)) and (before := scored(old, dataset, condition)):

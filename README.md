@@ -67,13 +67,17 @@ seconds of the teacher first and then had to deliver the teacher's text.
 
 | | Version 1, quiet room | Version 2, quiet room | Version 1, busy room | Version 2, busy room |
 |:---|---:|---:|---:|---:|
-| Teacher's words that are kept | 97.5 % | **99.0 %** | 93.7 % | **97.4 %** |
-| Words of other people let through | 17.7 % | **1.8 %** | 17.5 % | **4.6 %** |
-| Word error rate of the teacher's text | 69.1 % | **11.7 %** | 91.2 % | **22.1 %** |
+| Teacher's words that are kept | 97.5 % | **99.0 %** | 93.7 % | **97.2 %** |
+| Words of other people let through | 17.7 % | **1.8 %** | 17.5 % | **4.3 %** |
+| Word error rate of the teacher's text | 69.1 % | **11.7 %** | 91.2 % | **22.0 %** |
 
 Version 1 did not lose the teacher. Its text was the problem: it fed its own last words back into the
 speech model and got stuck, so in the busy room more than half of what it wrote was repetition. Version 2
 reaches the same numbers without hearing the teacher first.
+
+Those lessons last six minutes. In a simulated hour in the busy room with twelve students, all of them
+new to the program, 98 % of the teacher's words are kept and 5 % of what the others say slips in. One
+student gets no voice of their own, and one in four of the students' words stays without a name.
 
 With one clear voice and no noise, the text that appears while recording has about a fifth of the errors
 it had before (6 to 7 % instead of 31 to 35 %). For imported files it is a draw: version 1 already used a
@@ -89,8 +93,10 @@ The scripts are in [bench](bench). All results, including the bad ones, are in
 
 * These numbers come from read speech and simulated classrooms. A real one is harder.
 * When two people talk at the same time, only one of them is written down properly.
-* In loud chatter the speech model sometimes puts English phrases into a German text that nobody said.
-* Someone who says two words in a whole lesson may end up under a different name.
+* In loud chatter the speech model makes up English phrases. A filter takes most of them out of a German
+  text, but not all: with six people talking in the background, 6 of 60 recordings still had more than
+  three words too many. Without the filter it was 14.
+* Someone who says two words in a whole lesson may end up as *Unknown* or under a different name.
 * The homework list is a help, not a promise. On eight lessons written for the test it found 6 of 10 tasks,
   and 2 of its 8 entries were wrong. One click shows the sentence behind each of them.
 * The summary is written by a small model and can be wrong. The transcript is next to it for a reason.

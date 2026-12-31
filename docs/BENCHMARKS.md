@@ -8,13 +8,16 @@ The short version:
 
 - **Recording a lesson got much better.** In simulated lessons in a quiet room, the word error rate of the
   teacher's text is 11.7 percent in version 2 and 69.1 percent in version 1. Of what others say, 1.8 percent stay in
-  that text, before it was 17.7. With loud background noise the word error rate is 22.1 percent against 91.2, which is
+  that text, before it was 17.7. With loud background noise the word error rate is 22.0 percent against 91.2, which is
   better and still not good.
+- **A whole lesson of 60 or 90 minutes works.** The teacher stays one voice until the end and nothing gets worse over
+  time. In a loud room with twelve students, all of them unknown to the program, 98 percent of the teacher's words are
+  kept and 5 percent of what the others say slips in. One student has no voice of their own there, and every fourth word
+  of the students has no name.
 - **Text while speaking** has about a fifth of the errors.
-- **Imported files are a draw.** The larger Whisper model that version 1 used for them is as good, and with people
-  talking in the background sometimes better.
-- **An hour of recording** is ready after about a minute and a half on a MacBook with an M5 chip, with a peak of 2.2 GB
-  of memory.
+- **Imported files are a draw.** The larger Whisper model that version 1 used for them is as good, in a quiet room and
+  with people talking in the background.
+- **An hour of recording** is ready after 93 seconds on a MacBook with an M5 chip, with a peak of 2.6 GB of memory.
 
 ## Speech recognition
 
@@ -34,7 +37,7 @@ speaking. **Files** is what happens to an imported recording, and in version 2 a
 | VoiceNotes 1 live: Whisper small in 3 s pieces | 30.9 (27.3 to 35.1) | 35.2 (30.7 to 39.9) |
 | VoiceNotes 2 live: Parakeet on whole utterances | 6.6 (5.0 to 8.4) | 6.0 (4.6 to 7.6) |
 | VoiceNotes 1 files: Whisper medium | 6.6 (5.3 to 8.1) | 4.7 (3.7 to 5.8) |
-| VoiceNotes 2 files: Parakeet, full precision | 5.6 (4.4 to 6.8) | 5.2 (4.1 to 6.4) |
+| VoiceNotes 2 files: Parakeet, full precision | 5.6 (4.4 to 6.8) | 5.1 (4.0 to 6.2) |
 | VoiceNotes 2 files: Parakeet int8 | 5.8 (4.6 to 7.0) | 5.7 (4.6 to 6.9) |
 | VoiceNotes 2, whole program | 5.7 (4.5 to 6.8) | 4.6 (3.5 to 5.7) |
 <!-- end -->
@@ -44,10 +47,11 @@ The numbers in brackets are 95 percent intervals from resampling whole speakers 
 - **Live, version 2 makes about a fifth of the errors.** Compared clip by clip, 21 percent of the errors are left on
   audiobooks (17 to 26) and 17 percent on modern sentences (13 to 21).
 - **For files it is a draw.** Whisper medium was a good model and still is. Version 2 makes 15 percent fewer errors on
-  audiobooks (5 to 26). On modern sentences it makes 10 percent more, but the interval goes from 14 percent fewer to 42
+  audiobooks (5 to 26). On modern sentences it makes 7 percent more, but the interval goes from 16 percent fewer to 38
   percent more, so nothing is proven there. In version 2 a live recording gets this quality too, because it is
   transcribed again as a whole when it is finished. Version 1 kept the live text.
-- "int8" is the smaller model file for computers without an Apple chip. It costs at most half a point.
+- "int8" is the smaller model file for computers without an Apple chip. It costs 0.2 points on audiobooks and 0.6 on
+  modern sentences.
 - "Whole program" is version 2 as it runs on a Mac, with the MLX version of the model. The other rows of version 2 were
   computed on a PC. The results agree, so the numbers from the PC hold for the Mac.
 - Whisper large-v3-turbo was meant to be in this table as a reference and was not measured.
@@ -92,17 +96,17 @@ voice afterwards. "Main voice kept" shows what is left after that sorting.
 | Speech | Wrong + missing + added words in percent | 20 dB | 10 dB | 0 dB |
 | :--- | :--- | ---: | ---: | ---: |
 | audiobooks | VoiceNotes 1 live: Whisper small in 3 s pieces | not measured | **48.5** = 30.7 + 6.4 + 11.4 | not measured |
-| audiobooks | VoiceNotes 2 live: Parakeet on whole utterances | **7.0** = 5.3 + 0.7 + 1.0 | **9.5** = 7.5 + 0.9 + 1.0 | **61.1** = 27.7 + 30.2 + 3.3 |
+| audiobooks | VoiceNotes 2 live: Parakeet on whole utterances | **6.7** = 5.3 + 0.7 + 0.7 | **9.4** = 7.5 + 0.9 + 0.9 | **61.0** = 27.1 + 30.9 + 3.0 |
 | audiobooks | VoiceNotes 1 files: Whisper medium | not measured | **11.9** = 9.3 + 1.1 + 1.5 | not measured |
-| audiobooks | VoiceNotes 2 files: Parakeet, full precision | **6.8** = 5.3 + 0.8 + 0.8 | **9.3** = 7.4 + 0.9 + 0.9 | **60.9** = 27.6 + 30.0 + 3.3 |
-| audiobooks | VoiceNotes 2, whole program | **7.2** = 5.3 + 0.9 + 0.9 | **10.6** = 7.8 + 1.1 + 1.7 | **63.7** = 25.7 + 35.6 + 2.4 |
-| audiobooks | the same, main voice kept | **7.2** = 5.3 + 0.9 + 0.9 | **10.6** = 7.8 + 1.1 + 1.7 | **64.3** = 24.8 + 37.2 + 2.3 |
+| audiobooks | VoiceNotes 2 files: Parakeet, full precision | **6.5** = 5.3 + 0.8 + 0.5 | **9.3** = 7.4 + 0.9 + 0.9 | **60.7** = 27.0 + 30.6 + 3.0 |
+| audiobooks | VoiceNotes 2, whole program | **7.1** = 5.3 + 0.9 + 0.8 | **10.1** = 7.7 + 1.1 + 1.3 | **63.3** = 25.1 + 36.1 + 2.0 |
+| audiobooks | the same, main voice kept | **7.1** = 5.3 + 0.9 + 0.8 | **10.1** = 7.7 + 1.1 + 1.3 | **63.9** = 24.2 + 37.7 + 2.0 |
 | modern sentences | VoiceNotes 1 live: Whisper small in 3 s pieces | not measured | **107.8** = 51.6 + 3.3 + 52.9 | not measured |
-| modern sentences | VoiceNotes 2 live: Parakeet on whole utterances | **10.6** = 4.1 + 0.7 + 5.7 | **23.5** = 10.2 + 2.2 + 11.1 | **92.0** = 18.9 + 71.1 + 2.0 |
+| modern sentences | VoiceNotes 2 live: Parakeet on whole utterances | **10.1** = 4.1 + 0.7 + 5.2 | **20.2** = 10.2 + 2.2 + 7.7 | **92.0** = 18.9 + 71.1 + 2.0 |
 | modern sentences | VoiceNotes 1 files: Whisper medium | not measured | **17.0** = 12.7 + 1.6 + 2.7 | not measured |
-| modern sentences | VoiceNotes 2 files: Parakeet, full precision | **11.6** = 4.3 + 0.7 + 6.5 | **23.1** = 10.2 + 2.2 + 10.8 | **91.9** = 21.1 + 68.8 + 2.0 |
-| modern sentences | VoiceNotes 2, whole program | **10.5** = 4.7 + 0.5 + 5.3 | **21.5** = 10.7 + 1.8 + 9.0 | **93.4** = 21.0 + 69.9 + 2.5 |
-| modern sentences | the same, main voice kept | **7.6** = 4.7 + 0.5 + 2.4 | **18.9** = 10.7 + 1.9 + 6.2 | **92.7** = 18.3 + 72.6 + 1.8 |
+| modern sentences | VoiceNotes 2 files: Parakeet, full precision | **10.4** = 4.2 + 0.8 + 5.4 | **19.3** = 10.2 + 2.2 + 6.9 | **92.0** = 20.2 + 69.8 + 2.0 |
+| modern sentences | VoiceNotes 2, whole program | **7.5** = 4.6 + 0.6 + 2.4 | **17.3** = 9.9 + 2.6 + 4.8 | **93.2** = 20.5 + 70.4 + 2.2 |
+| modern sentences | the same, main voice kept | **7.3** = 4.6 + 0.6 + 2.2 | **16.4** = 9.9 + 2.7 + 3.8 | **92.5** = 17.8 + 73.1 + 1.6 |
 <!-- end -->
 
 The old models were only measured at 10 dB.
@@ -110,19 +114,44 @@ The old models were only measured at 10 dB.
 - **Live, the picture is the same as in a quiet room**: version 2 makes about a fifth of the errors. The old live mode
   adds half as many words as were said in the modern sentences: sentences it repeats, and its own prompt ("Das ist eine
   Vorlesung oder Unterrichtsstunde auf Deutsch").
-- **For files, Whisper medium has the lower total on modern sentences**, 17.0 against 23.1. It gets slightly more words
-  wrong or loses them (14.3 against 12.3), but it stays mostly silent in the pauses (2.7 percent added words against
-  10.8). On audiobooks version 2 is ahead, 9.3 against 11.9.
-- **Version 2 invents English in the pauses.** The added words are rarely what the German speakers in the background
-  said. Mostly they are phrases like "yeah, I think that's a good". In 14 of the 60 modern sentences at 10 dB it added
-  more than three words. The model chooses the language itself and cannot be told to stay with German.
-- **Keeping only the main voice helps a little.** On modern sentences at 10 dB it removes a third of the added words and
-  loses almost nothing of the speaker (1.8 to 1.9 percent missing). The total goes from 21.5 to 18.9, which is still
-  not better than Whisper medium. On audiobooks nothing changes at 20 and 10 dB. Most of these recordings last 10 to 20
-  seconds and the background is a mix of six people, so there is little to tell apart. The lessons below show what the
-  sorting does with single voices.
+- **For files, nobody is ahead on modern sentences.** The whole program has 17.3 percent, Whisper medium 17.0. Version 2
+  gets fewer words wrong or loses them (12.5 against 14.3), Whisper medium adds fewer (2.7 against 4.8). On audiobooks
+  version 2 is ahead, 10.1 against 11.9.
+- **Keeping only the main voice helps a little.** On modern sentences at 10 dB the total goes from 17.3 to 16.4. On
+  audiobooks nothing changes at 20 and 10 dB. Most of these recordings last 10 to 20 seconds and the background is a mix
+  of six people, so there is little to tell apart. The lessons below show what the sorting does with single voices.
 - **At 0 dB nothing works.** Most of the speech is lost. The program cannot save a recording in which the room is as
   loud as the teacher.
+
+### Invented English
+
+The model chooses the language itself and cannot be told to stay with German. In the pauses of the babble recordings it
+wrote phrases like "yeah, I think that's a good", which nobody had said. So version 2 got a filter: once it is clear
+that a recording is in another language, an unsure English phrase is listened to again on its own and deleted if it
+does not come out the same. This table shows the same recordings before and after, with the added words in brackets.
+
+<!-- table:invented -->
+| Speech | Word error rate (added words) | clean | 20 dB | 10 dB | 0 dB |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| audiobooks | live | 6.6 (0.8) → **6.6 (0.7)** | 7.0 (1.0) → **6.7 (0.7)** | 9.5 (1.0) → **9.4 (0.9)** | 61.1 (3.3) → **61.0 (3.0)** |
+| audiobooks | files | 5.6 (0.5) | 6.8 (0.8) → **6.5 (0.5)** | 9.3 (0.9) | 60.9 (3.3) → **60.7 (3.0)** |
+| audiobooks | whole program | 5.7 (0.5) | 7.2 (0.9) → **7.1 (0.8)** | 10.6 (1.7) → **10.1 (1.3)** | 63.7 (2.4) → **63.3 (2.0)** |
+| audiobooks | the same, main voice kept | 5.7 (0.5) | 7.2 (0.9) → **7.1 (0.8)** | 10.6 (1.7) → **10.1 (1.3)** | 64.3 (2.3) → **63.9 (2.0)** |
+| modern sentences | live | 6.0 (0.8) | 10.6 (5.7) → **10.1 (5.2)** | 23.5 (11.1) → **20.2 (7.7)** | 92.0 (2.0) |
+| modern sentences | files | 5.2 (0.7) → **5.1 (0.6)** | 11.6 (6.5) → **10.4 (5.4)** | 23.1 (10.8) → **19.3 (6.9)** | 91.9 (2.0) → **92.0 (2.0)** |
+| modern sentences | whole program | 4.6 (0.4) | 10.5 (5.3) → **7.5 (2.4)** | 21.5 (9.0) → **17.3 (4.8)** | 93.4 (2.5) → **93.2 (2.2)** |
+| modern sentences | the same, main voice kept | 4.6 (0.4) | 7.6 (2.4) → **7.3 (2.2)** | 18.9 (6.2) → **16.4 (3.8)** | 92.7 (1.8) → **92.5 (1.6)** |
+<!-- end -->
+
+- **The filter costs almost nothing.** Wrong and missing words together grow by two words at most in any of these
+  fields. In the recordings without noise it deleted two phrases, "What's the one?" and "We're going to.", and nobody
+  had said them.
+- **It helps where the problem was.** In the whole program 14 of the 60 modern sentences at 10 dB had more than three
+  added words, now it is 6. In about four of them there still is English that nobody said.
+- The idea for the filter came from these recordings, so expect a little less from it elsewhere.
+- Nobody told version 2 that the recordings are German, because the program finds out by itself unless somebody
+  chooses a language. With German chosen the results differ by 0.2 points at most. At 0 dB it is often not clear which
+  language it is. With German chosen the filter deletes more there, but the total stays nearly the same.
 
 ## The old text correction
 
@@ -213,7 +242,7 @@ The background talkers of both halves come from the dev part. The first half is 
 
 Version 1 gets 30 seconds of the teacher's voice first, as its enrolment did, and then deletes every three second piece
 it does not recognise. Version 2 gets the same 30 seconds as a saved voice. It was also run without any preparation,
-taking whoever speaks most, and gave exactly the same text in all 24 runs, so that needs no row of its own.
+taking whoever speaks most, and gave exactly the same text in all 14 runs, so that needs no row of its own.
 
 **Six lessons with new speakers**
 
@@ -223,7 +252,7 @@ taking whoever speaks most, and gave exactly the same text in all 24 runs, so th
 | quiet | VoiceNotes 1, voice filter on | 6 | 97.5 % | 96.3 % | 17.7 % | 69.1 (54.6 to 84.1) | 27.6 % | does not exist |
 | quiet | VoiceNotes 2, saved voice | 6 | 99.0 % | 98.2 % | 1.8 % | 11.7 (8.6 to 14.8) | 0.0 % | 4.2 |
 | busy | VoiceNotes 1, voice filter on | 6 | 93.7 % | 87.7 % | 17.5 % | 91.2 (82.1 to 100.9) | 57.1 % | does not exist |
-| busy | VoiceNotes 2, saved voice | 6 | 97.4 % | 95.4 % | 4.6 % | 22.1 (14.8 to 28.8) | 0.0 % | 9.2 |
+| busy | VoiceNotes 2, saved voice | 6 | 97.2 % | 94.4 % | 4.3 % | 22.0 (14.8 to 28.8) | 0.0 % | 9.9 |
 <!-- end -->
 
 **Lessons with known speakers**, as far as version 1 was run on them
@@ -246,12 +275,134 @@ taking whoever speaks most, and gave exactly the same text in all 24 runs, so th
   3 percent, so that section is kinder to version 1 than a lesson.
 - **Version 2 is not good in the busy room either.** Every fifth word of the teacher is wrong or missing there.
 - Version 2 found the right number of people in 4 of the 6 quiet and 3 of the 6 busy lessons with new speakers. In the
-  others it found one or two people too many.
+  others it found one or two people too many. The right number does not mean the right people: in two of the busy
+  lessons one student has no voice of their own. Of all words the students say in a busy lesson, 16 percent stand
+  under somebody else's name and 20 percent under nobody's. In the quiet room it is 6 percent each.
 - Both texts are what ends up in the note: in version 1 the live text, here before its text correction, in version 2 the
   transcription after the recording has ended. The optional language model that could polish the text of version 1 was
   not measured.
 
+### A whole lesson
+
+A real lesson lasts 45 to 90 minutes, not six. So three long lessons were built and given to the program in one piece,
+each with a teacher and twelve students who interrupt. Rooms, echo and noise follow the same rules as in the short
+lessons.
+
+The voices come from the training part of the corpus. The teachers have more than enough material, so none of their
+sentences is heard twice. Each student has 24 recordings at most. A recording may come back once or twice, usually with
+another part of it. The background talk repeats itself, about ten minutes are available from each voice.
+
+The first busy hour showed a mistake: the program took different students for one person. The step that joins voices was
+corrected because of that, and the correction was checked on the same 61 minutes, so this lesson is no neutral test any
+more. Afterwards a new one was drawn, from two other files of the corpus, with 13 people who appear nowhere else in
+these tests. Everything about it was fixed before anybody had looked at it, and there was no second draw. **"Unseen
+speakers" is the row to trust.** It exists for the busy room only. The lesson of 91 minutes was not used for the
+correction, but it shares eight of its twelve students with the first hour.
+
+One thing is harder than in reality: the corpus takes almost every passage from another chapter, so a "voice" here has
+been recorded on many days, not in one hour.
+
+<!-- table:long_lessons -->
+| Room | Length | Teacher's words kept | Others let through | Word error rate, teacher only | best and worst ten minutes | Diarisation error | People found/real | Voices found for the teacher |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| quiet | 6 minutes, 6 lessons | 99.0 % | 1.8 % | 11.7 |  | 4.2 | 7/7 7/7 6/5 5/5 6/6 7/6 | 1 |
+| quiet | 61 minutes | 99.2 % | 1.4 % | 6.9 | 5.2 to 7.8 | 5.5 | 17/13 | 2 |
+| quiet | 91 minutes | 98.8 % | 1.1 % | 12.7 | 11.4 to 14.5 | 5.9 | 18/13 | 1 |
+| busy | 6 minutes, 6 lessons | 97.2 % | 4.3 % | 22.0 |  | 9.9 | 7/7 9/7 6/5 6/5 6/6 6/6 | 2 |
+| busy | 61 minutes, unseen speakers | 97.9 % | 4.8 % | 18.2 | 16.2 to 20.7 | 11.8 | 18/13 | 3 |
+| busy | 61 minutes | 98.6 % | 6.5 % | 12.8 | 9.2 to 16.8 | 10.8 | 15/13 | 2 |
+| busy | 91 minutes | 98.2 % | 8.1 % | 21.9 | 18.3 to 24.6 | 11.3 | 21/13 | 2 |
+<!-- end -->
+
+- **The teacher stays one person for the whole lesson.** At most 16 of the teacher's words end up in another voice,
+  out of more than 5,000 in every lesson. With a saved voice and without one the text is the same.
+- **Nothing gets worse towards the end.** The error rate of single ten minute parts goes up and down without a trend.
+  Differences between the lessons come from the readers: the teacher in the first 60 minute lesson speaks more clearly.
+- **In a quiet room the teacher's text is as good as in a short lesson**, and every student has a voice. A few voices
+  too many are found. They are splinters of real people, none has more than 40 words.
+- **In a busy room 5 to 8 percent of what the students say stands in the teacher's text.** Half of that or more comes
+  from one single student in each lesson, whose voice sounds like the teacher's in the noise.
+- **In a busy room every fourth word of the students has no name.** It is in the text, but the program does not say
+  whose it is.
+
+This is what the changes since the first published version 2 brought, on the same recordings:
+
+<!-- table:joining -->
+| Room | Length | Others let through | Word error rate, teacher only | Diarisation error | People found/real | People without a voice of their own | Students' words in a wrong voice |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| quiet | 61 minutes | 1.5 % → **1.4 %** | 7.0 → **6.9** | 6.9 → **5.5** | 17/13 | 1 → **0** | 14.4 % → **8.8 %** |
+| quiet | 91 minutes | 1.1 % | 12.7 | 5.8 → **5.9** | 18/13 | 0 | 9.1 % |
+| busy | 61 minutes, unseen speakers | 5.1 % → **4.8 %** | 18.7 → **18.2** | 17.8 → **11.8** | 14/13 → **18/13** | 6 → **1** | 51.2 % → **14.8 %** |
+| busy | 61 minutes | 17.1 % → **6.5 %** | 16.7 → **12.8** | 16.4 → **10.8** | 9/13 → **15/13** | 6 → **1** | 56.4 % → **22.6 %** |
+| busy | 91 minutes | 8.5 % → **8.1 %** | 22.1 → **21.9** | 13.3 → **11.3** | 18/13 → **21/13** | 2 → **0** | 36.0 % → **22.5 %** |
+<!-- end -->
+
+- **It keeps the students apart.** With unseen speakers six of twelve students had no voice of their own, now it is one.
+  Half of the students' words were in a wrong voice, now it is 15 percent.
+- **It does little for the teacher's text.** Only the hour in which the mistake was found got much better there. With
+  unseen speakers and in the 91 minutes the word error rate falls by less than half a point.
+- It has a price. More words of the students are left without a name: 27 instead of 24 percent with unseen speakers, 25
+  instead of 19 and 24 instead of 20 in the other two busy lessons. In the six short busy lessons the diarisation error
+  went from 9.2 to 9.9 for the same reason, and their word error rate stayed the same.
+
+Is it the length or the number of people that makes it hard? For this table the first 60 minute lesson was taken apart:
+the teacher with only some of the students, and only a part of the hour, twelve random choices for each field. It shows
+how many of the students' words end up in the voice of somebody else, before and after the correction.
+
+<!-- table:crowd -->
+| Room | Students | 6 minutes | 20 minutes | 60 minutes |
+| :--- | ---: | ---: | ---: | ---: |
+| quiet | 3 | 8 % | 6 % | 6 % |
+| quiet | 5 | 13 % | 9 % | 8 % |
+| quiet | 8 | 19 % | 13 % | 10 % |
+| quiet | 12 | 20 % | 19 % → **16 %** | 12 % |
+| busy | 3 | 12 % | 9 % | 15 % → **13 %** |
+| busy | 5 | 34 % | 25 % → **23 %** | 23 % → **16 %** |
+| busy | 8 | 26 % | 42 % → **35 %** | 35 % → **21 %** |
+| busy | 12 | 38 % | 43 % → **33 %** | 55 % → **23 %** |
+<!-- end -->
+
+- More people mean more mistakes, in both rooms. The fields of the busy room jump around a little, twelve choices are
+  not many.
+- In a quiet room more time helps, because the program hears more of everybody. In a busy room with eight or twelve
+  students an hour used to be harder than six minutes, now it is easier.
+- The mistake was in the last step of the sorting, which joins voices that sound alike. In the noise two students were
+  joined, the mixture sounded a little like a third one, and in the end like the teacher. Now two long voices are only
+  joined if they are very similar.
+- In short recordings the correction changes nothing, because nobody has spoken for long enough. Six minutes with twelve
+  students in a busy room are still too much: 38 percent.
+
 ## Speed and memory
+
+**A real hour takes 93 seconds.** That is the first of the 61 minute lessons in one piece, on a MacBook with an M5
+chip and 16 GB, while a browser and a messenger were open. Recognition runs on its graphics part through MLX, speaker
+separation on four processor threads. Loading the models is not included. The speed of version 1 was not measured.
+
+<!-- table:long_speed -->
+| Lesson | Priority | Recognition | Comparing voices | Sorting them | Writing the text | Seconds in total | Peak memory in MB |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 61 minutes, quiet | normal | 39.3 (18.1) | 53.3 (132.3) | 0.1 (0.1) | 0.1 (0.1) | 93 | 2609 |
+| 6 minutes, quiet | background | 7.2 (5.5) | 19.1 (42.2) | 0.0 (0.0) | 0.0 (0.0) | 26 | 2025 |
+| 61 minutes, quiet | background | 103.5 (62.5) | 338.1 (628.9) | 0.7 (0.5) | 0.5 (0.5) | 443 | 2548 |
+| 61 minutes, busy | background | 87.0 (67.4) | 410.3 (641.4) | 0.9 (0.8) | 0.3 (0.3) | 499 | 2551 |
+| 61 minutes, unseen speakers, busy | background | 119.2 (71.2) | 341.4 (680.8) | 0.9 (0.6) | 0.2 (0.2) | 462 | 2540 |
+| 91 minutes, quiet | background | 101.7 (80.8) | 359.6 (810.2) | 3.1 (0.8) | 0.8 (0.4) | 465 | 2676 |
+| 91 minutes, busy | background | 156.8 (108.3) | 434.7 (974.1) | 1.5 (1.4) | 0.6 (0.6) | 594 | 2836 |
+<!-- end -->
+
+The first row had normal priority, as in the program, and was run once. All others had background priority, which is
+slower but leaves the computer free, so only compare them with each other. The numbers in brackets are processor
+seconds.
+
+- **The time grows with the length and not faster.** At normal priority an hour in one piece takes 91 seconds per hour
+  of audio, a short lesson 86 (last table). In the background, 91 minutes take no more than 61 did in proportion.
+- The background rows are rough. Other programs were working at the same time, and two runs of the same length differ
+  by more than a quarter. The short lesson took 26 seconds here and 44 in an earlier run.
+- Sorting the voices is the only step that grows faster than the length. It takes three seconds at most for 91 minutes.
+- Memory grows slowly: 2.0 GB for six minutes, 2.5 to 2.6 for an hour, 2.7 to 2.8 for an hour and a half.
+
+Before that, a lesson of six minutes had been run three times at normal priority and the middle result scaled to an
+hour, with the first published version 2. It fits:
 
 <!-- table:speed -->
 | M5 MacBook, normal priority | Seconds for one hour of audio | Processor seconds for one hour | Peak memory in MB |
@@ -261,20 +412,14 @@ taking whoever speaks most, and gave exactly the same text in all 24 runs, so th
 | Everything | 86 | 136 | 2188 |
 <!-- end -->
 
-One simulated lesson of six minutes, run three times, the middle result scaled to one hour. The computer is a MacBook
-with an M5 chip and 16 GB. Recognition runs on its graphics part through MLX, speaker separation on four processor
-threads. An hour of recording is ready after about a minute and a half.
-
-The computer was not idle. Other programs were working at low priority the whole time, with a load average of about 15
-on 10 cores, so these times are more likely too long than too short. A recording of a full hour in one piece was not
-measured, and neither was the speed of version 1.
-
 ## Limits
 
 - All of this is read speech. Nobody hesitates, breaks off or mumbles as people do in a real lesson, so expect
   worse numbers from every system in these tables.
 - Babble, echo and lessons are simulated. They were chosen to be plausible and were not compared with a recording from
   a real classroom.
+- There are only three long lessons. How good a single one is depends on who happens to sit in it, so the numbers show
+  what can happen and are not averages.
 - One language. German was tested because the notes are German.
 - Librivox recordings and Wikipedia sentences are public, and nobody outside the companies knows whether a model has
   seen them in training. Whisper and Parakeet may both profit from that.

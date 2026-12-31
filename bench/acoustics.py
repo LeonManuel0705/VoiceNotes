@@ -32,10 +32,11 @@ def babble(length: int, rng: np.random.Generator, dataset: str, avoid: Sequence[
     mix = np.zeros(length, dtype=np.float32)
     for speaker in speakers:
         own = [clip for clip in clips if clip.speaker == speaker]
-        voice = np.zeros(0, dtype=np.float32)
-        while len(voice) < length:
+        pieces: list[np.ndarray] = []
+        while sum(map(len, pieces)) < length:
             audio = load_audio(own[rng.integers(len(own))])
-            voice = np.concatenate([voice, audio / loudness(audio)])
+            pieces.append(audio / loudness(audio))
+        voice = np.concatenate(pieces)
         start = rng.integers(len(voice) - length + 1)
         mix += voice[start : start + length]
     return mix

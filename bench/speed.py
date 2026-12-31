@@ -37,7 +37,7 @@ def prepared(part: str) -> tuple[float, Callable[[np.ndarray], object]]:
     run = {
         "speech": lambda samples: engine.transcribe(samples, "de"),
         "speakers": lambda samples: separate(samples, find_speech(samples), encoder, ()),
-        "whole": lambda samples: analyse(samples, engine=engine, encoder=encoder, language="de"),
+        "whole": lambda samples: analyse(samples, engine=engine, encoder=encoder),
     }[part]
     return loading, run
 

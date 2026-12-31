@@ -181,11 +181,11 @@ def new_analysis(lesson: Lesson, with_profile: bool) -> Outcome:
     engine, encoder = new_parts()
     voices = ()
     if with_profile:
-        introduction = analyse(lesson.enrolment, engine=engine, encoder=encoder, language="de")
+        introduction = analyse(lesson.enrolment, engine=engine, encoder=encoder)
         voice = max(introduction.speakers, key=lambda speaker: speaker.seconds)
         voices = (KnownVoice(1, "Teacher", voice.embedding),)
     started = time.perf_counter()
-    analysis = analyse(lesson.audio, engine=engine, encoder=encoder, voices=voices, language="de")
+    analysis = analyse(lesson.audio, engine=engine, encoder=encoder, voices=voices)
     seconds = time.perf_counter() - started
     if with_profile:
         chosen = {speaker.index for speaker in analysis.speakers if speaker.voice_id == 1}

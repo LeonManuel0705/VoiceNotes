@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import argparse
+import math
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import asdict, dataclass
 from functools import cache
+from itertools import cycle
 
 import numpy as np
 from acoustics import babble, in_room, loudness, room_response, through_common_microphone, ventilation
@@ -25,12 +27,17 @@ from scoring import alignment
 CASTS = {"a": "mls_test", "b": "mls_train"}
 LESSONS_PER_CAST = 6
 MINUTES = 6.0
+LONG_LESSONS = {"long60": 60.0, "long90": 90.0, "unseen60": 60.0}
+LONG_CASTS = {"long60": "mls_long", "long90": "mls_long", "unseen60": "mls_unseen"}
+LONG_TEACHER_CLIPS = {"long60": 190, "long90": 280, "unseen60": 190}
+LONG_STUDENT_CLIPS = 24
 TEACHER_CLIPS = 30
 STUDENT_CLIPS = 12
 NOISE_LEVELS = {"quiet": 20.0, "busy": 10.0}
 ENROLMENT_CLIPS = 4
 ENROLMENT_SECONDS = 33.0
 VOICE_LEVEL = 0.05
+LONGEST_HUM = 600 * SAMPLE_RATE
 SAVE_EVERY = 50
 REVERBERATION = (0.45, 0.7)
 FOLDER = OUTPUT / "lessons"
@@ -103,9 +110,36 @@ def speakers(dataset: str) -> dict[str, list[Clip]]:
     return {name: clips for name, clips in sorted(groups.items()) if len(clips) >= STUDENT_CLIPS}
 
 
+@dataclass(frozen=True, slots=True)
+class Plan:
+    dataset: str
+    teacher: str
+    minutes: float = MINUTES
+    students: tuple[int, int] = (4, 7)
+    teacher_clips: int = TEACHER_CLIPS
+    student_clips: int = STUDENT_CLIPS
+
+
+def plan(name: str) -> Plan:
+    if name in LONG_LESSONS:
+        cast = LONG_CASTS[name]
+        sharing = [lesson for lesson, other in LONG_CASTS.items() if other == cast]
+        clips_needed = max(LONG_TEACHER_CLIPS[lesson] for lesson in sharing)
+        return Plan(
+            cast,
+            teachers(cast, clips_needed)[sharing.index(name)],
+            LONG_LESSONS[name],
+            (12, 13),
+            LONG_TEACHER_CLIPS[name],
+            LONG_STUDENT_CLIPS,
+        )
+    dataset = CASTS[name[0]]
+    return Plan(dataset, teachers(dataset)[int(name[1:])])
+
+
 @cache
-def teachers(dataset: str) -> list[str]:
-    able = [name for name, clips in speakers(dataset).items() if len(clips) >= TEACHER_CLIPS]
+def teachers(dataset: str, clips_needed: int = TEACHER_CLIPS) -> list[str]:
+    able = [name for name, clips in speakers(dataset).items() if len(clips) >= clips_needed]
     return [str(name) for name in np.random.default_rng(2026).permutation(able)[:LESSONS_PER_CAST]]
 
 
@@ -113,16 +147,16 @@ def lesson_names() -> list[str]:
     return [f"{group}{number}" for group in CASTS for number in range(LESSONS_PER_CAST)]
 
 
-def used_clips() -> list[Clip]:
-    return [
-        clip
-        for dataset in CASTS.values()
-        for name, clips in speakers(dataset).items()
-        for clip in clips[: TEACHER_CLIPS if name in teachers(dataset) else STUDENT_CLIPS]
-    ]
+def used_clips(names: Sequence[str]) -> list[Clip]:
+    used: dict[str, Clip] = {}
+    for chosen in map(plan, names):
+        for name, clips in speakers(chosen.dataset).items():
+            count = chosen.teacher_clips if name == chosen.teacher else chosen.student_clips
+            used.update((clip.id, clip) for clip in clips[:count])
+    return list(used.values())
 
 
-def measure_word_times(gpu: bool) -> None:
+def measure_word_times(clips: Sequence[Clip], gpu: bool) -> None:
     import onnx_asr
     import onnxruntime
 
@@ -134,7 +168,7 @@ def measure_word_times(gpu: bool) -> None:
         "nemo-parakeet-tdt-0.6b-v3", MODELS / "parakeet", sess_options=options, providers=providers
     ).with_timestamps()
     result = read_json(TIMES) if TIMES.exists() else {}
-    for clip in used_clips():
+    for clip in clips:
         if clip.id in result:
             continue
         heard = model.recognize(load_audio(clip), sample_rate=SAMPLE_RATE)
@@ -166,7 +200,7 @@ def excerpt(clip: Clip, times: dict, seconds: float | None, rng: np.random.Gener
 
 
 def script(
-    teacher: list[Clip], students: list[list[Clip]], rng: np.random.Generator
+    teacher: Sequence[Clip], students: Sequence[Iterable[Clip]], rng: np.random.Generator
 ) -> Iterator[tuple[Clip, float | None, float]]:
     own = iter(teacher)
     others = [iter(clips) for clips in students]
@@ -189,12 +223,12 @@ def script(
 
 def build(name: str, noise: str) -> Lesson:
     times = read_json(TIMES)
-    dataset = CASTS[name[0]]
-    groups = speakers(dataset)
+    chosen = plan(name)
+    groups = speakers(chosen.dataset)
     rng = np.random.default_rng(seed_of("lesson", name))
-    teacher = teachers(dataset)[int(name[1:])]
+    teacher = chosen.teacher
     others = [speaker for speaker in groups if speaker != teacher]
-    students = [str(speaker) for speaker in rng.choice(others, rng.integers(4, 7), replace=False)]
+    students = [str(speaker) for speaker in rng.choice(others, rng.integers(*chosen.students), replace=False)]
     reverberation = rng.uniform(*REVERBERATION)
     responses = {teacher: room_response(rng.uniform(2.0, 4.0), reverberation, rng)}
     gains = {teacher: 1.0}
@@ -202,14 +236,17 @@ def build(name: str, noise: str) -> Lesson:
         responses[student] = room_response(rng.uniform(1.0, 6.0), reverberation, rng)
         gains[student] = 10 ** (rng.uniform(-8.0, 2.0) / 20)
 
-    length = int(MINUTES * 60 * SAMPLE_RATE)
-    track = np.zeros(length + 40 * SAMPLE_RATE, dtype=np.float32)
+    is_long = name in LONG_LESSONS
+    length = int(chosen.minutes * 60 * SAMPLE_RATE)
+    track = np.zeros(length + 120 * SAMPLE_RATE, dtype=np.float32)
     spoken: list[SpokenWord] = []
     position = 0.5
-    lines = groups[teacher][ENROLMENT_CLIPS:TEACHER_CLIPS]
-    interjections = [groups[student][:STUDENT_CLIPS] for student in students]
+    lines = groups[teacher][ENROLMENT_CLIPS : chosen.teacher_clips]
+    interjections = [groups[student][: chosen.student_clips] for student in students]
+    if is_long:
+        interjections = [cycle(clips) for clips in interjections]
     for clip, seconds, gap in script(lines, interjections, rng):
-        if position >= MINUTES * 60:
+        if position >= chosen.minutes * 60:
             break
         piece = excerpt(clip, times, seconds, rng)
         start = max(0.0, position + gap)
@@ -222,11 +259,12 @@ def build(name: str, noise: str) -> Lesson:
             SpokenWord(start + left, start + right, clip.speaker, text) for left, right, text in piece.words
         ]
         position = start + len(piece.audio) / SAMPLE_RATE
-    track = track[: int((position + 1.0) * SAMPLE_RATE)]
+    end = math.ceil((position + 1.0) / 60) * 60 if is_long else position + 1.0
+    track = track[: int(end * SAMPLE_RATE)]
 
     def add_noise(audio: np.ndarray) -> np.ndarray:
         murmur = babble(len(audio), rng, "mls_dev")
-        hum = ventilation(len(audio), rng)
+        hum = np.resize(ventilation(min(len(audio), LONGEST_HUM), rng), len(audio))
         noise_track = hum / loudness(hum) + 0.7 * murmur / loudness(murmur)
         level = VOICE_LEVEL / 10 ** (NOISE_LEVELS[noise] / 20)
         return np.clip(audio + noise_track / loudness(noise_track) * level, -1, 1).astype(np.float32)
@@ -239,19 +277,30 @@ def build(name: str, noise: str) -> Lesson:
     return Lesson(f"{name}-{noise}", teacher, tuple(spoken), add_noise(track), add_noise(introduction))
 
 
+def to_16_bit(audio: np.ndarray) -> np.ndarray:
+    return np.round(audio * 32767).astype(np.int16)
+
+
+def to_float(audio: np.ndarray) -> np.ndarray:
+    return audio if audio.dtype == np.float32 else audio.astype(np.float32) / 32767
+
+
 def load(name: str, noise: str) -> Lesson:
     path = FOLDER / f"{name}-{noise}.npz"
     if not path.exists():
         lesson = build(name, noise)
         FOLDER.mkdir(parents=True, exist_ok=True)
-        np.savez(path, audio=lesson.audio, enrolment=lesson.enrolment)
+        store = to_16_bit if name in LONG_LESSONS else np.asarray
+        np.savez(path, audio=store(lesson.audio), enrolment=store(lesson.enrolment))
         write_json(
             path.with_suffix(".json"),
             {"teacher": lesson.teacher, "words": [asdict(word) for word in lesson.words]},
         )
     stored, truth = np.load(path), read_json(path.with_suffix(".json"))
     words = tuple(SpokenWord(**word) for word in truth["words"])
-    return Lesson(f"{name}-{noise}", truth["teacher"], words, stored["audio"], stored["enrolment"])
+    return Lesson(
+        f"{name}-{noise}", truth["teacher"], words, to_float(stored["audio"]), to_float(stored["enrolment"])
+    )
 
 
 def describe(lesson: Lesson) -> str:
@@ -267,11 +316,14 @@ def describe(lesson: Lesson) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("names", nargs="*", default=[*lesson_names(), *LONG_LESSONS])
     parser.add_argument("--gpu", action="store_true")
     arguments = parser.parse_args()
-    if not TIMES.exists() or len(read_json(TIMES)) < len(used_clips()):
-        measure_word_times(arguments.gpu)
-    for name in lesson_names():
+    known = read_json(TIMES) if TIMES.exists() else {}
+    clips = used_clips(arguments.names)
+    if any(clip.id not in known for clip in clips):
+        measure_word_times(clips, arguments.gpu)
+    for name in arguments.names:
         for noise in NOISE_LEVELS:
             print(describe(load(name, noise)), flush=True)
 

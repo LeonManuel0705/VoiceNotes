@@ -167,17 +167,17 @@
    }
   },
   "busy": {
-   "teacher_kept_percent": 97.4,
-   "students_let_through_percent": 4.6,
+   "teacher_kept_percent": 97.2,
+   "students_let_through_percent": 4.3,
    "of_these_beside_teacher_percent": 100.0,
-   "worst_teacher_kept_percent": 95.4,
+   "worst_teacher_kept_percent": 94.4,
    "teacher_transcript": {
-    "wer": 22.12,
-    "low": 14.8,
+    "wer": 22.04,
+    "low": 14.79,
     "high": 28.79,
-    "substitutions": 16.33,
-    "deletions": 3.17,
-    "insertions": 2.63,
+    "substitutions": 16.13,
+    "deletions": 3.37,
+    "insertions": 2.54,
     "words": 3503,
     "utterances": 6
    },
@@ -185,16 +185,16 @@
    "lessons": 6,
    "teacher_recognised_in": 6,
    "diarisation": {
-    "error": 9.2,
-    "missed": 5.0,
+    "error": 9.9,
+    "missed": 5.8,
     "false_alarm": 1.3,
-    "confused": 2.9
+    "confused": 2.8
    },
    "diarisation_strict": {
-    "error": 14.8,
-    "missed": 7.7,
+    "error": 15.5,
+    "missed": 8.5,
     "false_alarm": 3.7,
-    "confused": 3.4
+    "confused": 3.3
    },
    "speakers_found_and_true": [
     [
@@ -210,7 +210,7 @@
      5
     ],
     [
-     7,
+     6,
      5
     ],
     [
@@ -224,17 +224,17 @@
    ],
    "by_cast": {
     "mls_train": {
-     "teacher_kept_percent": 97.4,
-     "students_let_through_percent": 4.6,
+     "teacher_kept_percent": 97.2,
+     "students_let_through_percent": 4.3,
      "of_these_beside_teacher_percent": 100.0,
-     "worst_teacher_kept_percent": 95.4,
+     "worst_teacher_kept_percent": 94.4,
      "teacher_transcript": {
-      "wer": 22.12,
-      "low": 14.8,
+      "wer": 22.04,
+      "low": 14.79,
       "high": 28.79,
-      "substitutions": 16.33,
-      "deletions": 3.17,
-      "insertions": 2.63,
+      "substitutions": 16.13,
+      "deletions": 3.37,
+      "insertions": 2.54,
       "words": 3503,
       "utterances": 6
      },
@@ -242,16 +242,16 @@
      "lessons": 6,
      "teacher_recognised_in": 6,
      "diarisation": {
-      "error": 9.2,
-      "missed": 5.0,
+      "error": 9.9,
+      "missed": 5.8,
       "false_alarm": 1.3,
-      "confused": 2.9
+      "confused": 2.8
      },
      "diarisation_strict": {
-      "error": 14.8,
-      "missed": 7.7,
+      "error": 15.5,
+      "missed": 8.5,
       "false_alarm": 3.7,
-      "confused": 3.4
+      "confused": 3.3
      },
      "speakers_found_and_true": [
       [
@@ -267,7 +267,7 @@
        5
       ],
       [
-       7,
+       6,
        5
       ],
       [
@@ -285,6 +285,392 @@
  },
  "classroom/new_main_speaker": {
   "label": "VoiceNotes 2, nothing saved, main speaker",
+  "quiet": {
+   "teacher_kept_percent": 99.1,
+   "students_let_through_percent": 1.7,
+   "of_these_beside_teacher_percent": 100.0,
+   "worst_teacher_kept_percent": 98.2,
+   "teacher_transcript": {
+    "wer": 11.45,
+    "low": 9.12,
+    "high": 13.98,
+    "substitutions": 8.8,
+    "deletions": 1.28,
+    "insertions": 1.36,
+    "words": 4909,
+    "utterances": 8
+   },
+   "repeated_words_percent": 0.0,
+   "lessons": 8,
+   "teacher_recognised_in": 8,
+   "diarisation": {
+    "error": 4.7,
+    "missed": 2.5,
+    "false_alarm": 1.2,
+    "confused": 1.0
+   },
+   "diarisation_strict": {
+    "error": 9.9,
+    "missed": 4.6,
+    "false_alarm": 3.9,
+    "confused": 1.4
+   },
+   "speakers_found_and_true": [
+    [
+     8,
+     6
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   "by_cast": {
+    "mls_test": {
+     "teacher_kept_percent": 99.3,
+     "students_let_through_percent": 1.4,
+     "of_these_beside_teacher_percent": 100.0,
+     "worst_teacher_kept_percent": 99.2,
+     "teacher_transcript": {
+      "wer": 10.81,
+      "low": 8.07,
+      "high": 13.05,
+      "substitutions": 8.25,
+      "deletions": 1.14,
+      "insertions": 1.42,
+      "words": 1406,
+      "utterances": 2
+     },
+     "repeated_words_percent": 0.0,
+     "lessons": 2,
+     "teacher_recognised_in": 2,
+     "diarisation": {
+      "error": 5.9,
+      "missed": 3.6,
+      "false_alarm": 0.9,
+      "confused": 1.4
+     },
+     "diarisation_strict": {
+      "error": 11.3,
+      "missed": 6.0,
+      "false_alarm": 3.5,
+      "confused": 1.8
+     },
+     "speakers_found_and_true": [
+      [
+       8,
+       6
+      ],
+      [
+       5,
+       5
+      ]
+     ]
+    },
+    "mls_train": {
+     "teacher_kept_percent": 99.0,
+     "students_let_through_percent": 1.8,
+     "of_these_beside_teacher_percent": 100.0,
+     "worst_teacher_kept_percent": 98.2,
+     "teacher_transcript": {
+      "wer": 11.7,
+      "low": 8.6,
+      "high": 14.77,
+      "substitutions": 9.02,
+      "deletions": 1.34,
+      "insertions": 1.34,
+      "words": 3503,
+      "utterances": 6
+     },
+     "repeated_words_percent": 0.0,
+     "lessons": 6,
+     "teacher_recognised_in": 6,
+     "diarisation": {
+      "error": 4.2,
+      "missed": 2.1,
+      "false_alarm": 1.3,
+      "confused": 0.8
+     },
+     "diarisation_strict": {
+      "error": 9.4,
+      "missed": 4.1,
+      "false_alarm": 4.1,
+      "confused": 1.2
+     },
+     "speakers_found_and_true": [
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       7,
+       6
+      ]
+     ]
+    }
+   }
+  },
+  "busy": {
+   "teacher_kept_percent": 97.2,
+   "students_let_through_percent": 4.3,
+   "of_these_beside_teacher_percent": 100.0,
+   "worst_teacher_kept_percent": 94.4,
+   "teacher_transcript": {
+    "wer": 22.04,
+    "low": 14.79,
+    "high": 28.79,
+    "substitutions": 16.13,
+    "deletions": 3.37,
+    "insertions": 2.54,
+    "words": 3503,
+    "utterances": 6
+   },
+   "repeated_words_percent": 0.0,
+   "lessons": 6,
+   "teacher_recognised_in": 6,
+   "diarisation": {
+    "error": 9.9,
+    "missed": 5.8,
+    "false_alarm": 1.3,
+    "confused": 2.8
+   },
+   "diarisation_strict": {
+    "error": 15.5,
+    "missed": 8.5,
+    "false_alarm": 3.7,
+    "confused": 3.3
+   },
+   "speakers_found_and_true": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "by_cast": {
+    "mls_train": {
+     "teacher_kept_percent": 97.2,
+     "students_let_through_percent": 4.3,
+     "of_these_beside_teacher_percent": 100.0,
+     "worst_teacher_kept_percent": 94.4,
+     "teacher_transcript": {
+      "wer": 22.04,
+      "low": 14.79,
+      "high": 28.79,
+      "substitutions": 16.13,
+      "deletions": 3.37,
+      "insertions": 2.54,
+      "words": 3503,
+      "utterances": 6
+     },
+     "repeated_words_percent": 0.0,
+     "lessons": 6,
+     "teacher_recognised_in": 6,
+     "diarisation": {
+      "error": 9.9,
+      "missed": 5.8,
+      "false_alarm": 1.3,
+      "confused": 2.8
+     },
+     "diarisation_strict": {
+      "error": 15.5,
+      "missed": 8.5,
+      "false_alarm": 3.7,
+      "confused": 3.3
+     },
+     "speakers_found_and_true": [
+      [
+       7,
+       7
+      ],
+      [
+       9,
+       7
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "classroom/old_filter": {
+  "label": "VoiceNotes 1, voice filter on",
+  "quiet": {
+   "teacher_kept_percent": 97.4,
+   "students_let_through_percent": 19.7,
+   "of_these_beside_teacher_percent": 45.8,
+   "worst_teacher_kept_percent": 96.3,
+   "teacher_transcript": {
+    "wer": 67.18,
+    "low": 55.66,
+    "high": 79.24,
+    "substitutions": 49.89,
+    "deletions": 5.15,
+    "insertions": 12.14,
+    "words": 4909,
+    "utterances": 8
+   },
+   "repeated_words_percent": 23.6,
+   "lessons": 8,
+   "teacher_recognised_in": 8,
+   "by_cast": {
+    "mls_test": {
+     "teacher_kept_percent": 97.4,
+     "students_let_through_percent": 25.4,
+     "of_these_beside_teacher_percent": 22.7,
+     "worst_teacher_kept_percent": 96.4,
+     "teacher_transcript": {
+      "wer": 62.3,
+      "low": 47.15,
+      "high": 74.68,
+      "substitutions": 41.11,
+      "deletions": 7.61,
+      "insertions": 13.58,
+      "words": 1406,
+      "utterances": 2
+     },
+     "repeated_words_percent": 13.4,
+     "lessons": 2,
+     "teacher_recognised_in": 2
+    },
+    "mls_train": {
+     "teacher_kept_percent": 97.5,
+     "students_let_through_percent": 17.7,
+     "of_these_beside_teacher_percent": 57.6,
+     "worst_teacher_kept_percent": 96.3,
+     "teacher_transcript": {
+      "wer": 69.14,
+      "low": 54.59,
+      "high": 84.06,
+      "substitutions": 53.41,
+      "deletions": 4.17,
+      "insertions": 11.56,
+      "words": 3503,
+      "utterances": 6
+     },
+     "repeated_words_percent": 27.6,
+     "lessons": 6,
+     "teacher_recognised_in": 6
+    }
+   }
+  },
+  "busy": {
+   "teacher_kept_percent": 93.7,
+   "students_let_through_percent": 17.5,
+   "of_these_beside_teacher_percent": 57.1,
+   "worst_teacher_kept_percent": 87.7,
+   "teacher_transcript": {
+    "wer": 91.18,
+    "low": 82.08,
+    "high": 100.92,
+    "substitutions": 71.28,
+    "deletions": 11.02,
+    "insertions": 8.88,
+    "words": 3503,
+    "utterances": 6
+   },
+   "repeated_words_percent": 57.1,
+   "lessons": 6,
+   "teacher_recognised_in": 6,
+   "by_cast": {
+    "mls_train": {
+     "teacher_kept_percent": 93.7,
+     "students_let_through_percent": 17.5,
+     "of_these_beside_teacher_percent": 57.1,
+     "worst_teacher_kept_percent": 87.7,
+     "teacher_transcript": {
+      "wer": 91.18,
+      "low": 82.08,
+      "high": 100.92,
+      "substitutions": 71.28,
+      "deletions": 11.02,
+      "insertions": 8.88,
+      "words": 3503,
+      "utterances": 6
+     },
+     "repeated_words_percent": 57.1,
+     "lessons": 6,
+     "teacher_recognised_in": 6
+    }
+   }
+  }
+ },
+ "classroom_first": {
+  "label": "VoiceNotes 2, saved voice",
   "quiet": {
    "teacher_kept_percent": 99.1,
    "students_let_through_percent": 1.7,
@@ -567,106 +953,1711 @@
    }
   }
  },
- "classroom/old_filter": {
-  "label": "VoiceNotes 1, voice filter on",
+ "crowd/busy": {
+  "3 students, 6 minutes": {
+   "real": 2.9,
+   "found": 2.9,
+   "without_own_voice": 0.2,
+   "in_a_wrong_voice_percent": 12.3
+  },
+  "3 students, 20 minutes": {
+   "real": 4.0,
+   "found": 4.8,
+   "without_own_voice": 0.1,
+   "in_a_wrong_voice_percent": 9.3
+  },
+  "3 students, 60 minutes": {
+   "real": 4.0,
+   "found": 4.9,
+   "without_own_voice": 0.0,
+   "in_a_wrong_voice_percent": 12.8
+  },
+  "5 students, 6 minutes": {
+   "real": 4.7,
+   "found": 3.5,
+   "without_own_voice": 1.3,
+   "in_a_wrong_voice_percent": 34.0
+  },
+  "5 students, 20 minutes": {
+   "real": 5.9,
+   "found": 5.8,
+   "without_own_voice": 0.8,
+   "in_a_wrong_voice_percent": 23.1
+  },
+  "5 students, 60 minutes": {
+   "real": 6.0,
+   "found": 8.1,
+   "without_own_voice": 0.0,
+   "in_a_wrong_voice_percent": 16.3
+  },
+  "8 students, 6 minutes": {
+   "real": 7.4,
+   "found": 5.7,
+   "without_own_voice": 2.0,
+   "in_a_wrong_voice_percent": 25.5
+  },
+  "8 students, 20 minutes": {
+   "real": 8.9,
+   "found": 8.2,
+   "without_own_voice": 2.0,
+   "in_a_wrong_voice_percent": 34.7
+  },
+  "8 students, 60 minutes": {
+   "real": 9.0,
+   "found": 10.8,
+   "without_own_voice": 0.6,
+   "in_a_wrong_voice_percent": 21.1
+  },
+  "12 students, 6 minutes": {
+   "real": 11.3,
+   "found": 8.0,
+   "without_own_voice": 4.0,
+   "in_a_wrong_voice_percent": 38.5
+  },
+  "12 students, 20 minutes": {
+   "real": 13.0,
+   "found": 12.4,
+   "without_own_voice": 2.7,
+   "in_a_wrong_voice_percent": 32.7
+  },
+  "12 students, 60 minutes": {
+   "real": 13.0,
+   "found": 14.5,
+   "without_own_voice": 1.0,
+   "in_a_wrong_voice_percent": 23.4
+  }
+ },
+ "crowd/quiet": {
+  "3 students, 6 minutes": {
+   "real": 3.0,
+   "found": 2.8,
+   "without_own_voice": 0.3,
+   "in_a_wrong_voice_percent": 7.5
+  },
+  "3 students, 20 minutes": {
+   "real": 4.0,
+   "found": 4.8,
+   "without_own_voice": 0.0,
+   "in_a_wrong_voice_percent": 5.6
+  },
+  "3 students, 60 minutes": {
+   "real": 4.0,
+   "found": 5.1,
+   "without_own_voice": 0.0,
+   "in_a_wrong_voice_percent": 5.8
+  },
+  "5 students, 6 minutes": {
+   "real": 5.5,
+   "found": 4.5,
+   "without_own_voice": 1.1,
+   "in_a_wrong_voice_percent": 13.3
+  },
+  "5 students, 20 minutes": {
+   "real": 6.0,
+   "found": 6.2,
+   "without_own_voice": 0.3,
+   "in_a_wrong_voice_percent": 8.8
+  },
+  "5 students, 60 minutes": {
+   "real": 6.0,
+   "found": 7.3,
+   "without_own_voice": 0.0,
+   "in_a_wrong_voice_percent": 7.7
+  },
+  "8 students, 6 minutes": {
+   "real": 8.0,
+   "found": 6.4,
+   "without_own_voice": 1.8,
+   "in_a_wrong_voice_percent": 18.7
+  },
+  "8 students, 20 minutes": {
+   "real": 9.0,
+   "found": 9.6,
+   "without_own_voice": 0.4,
+   "in_a_wrong_voice_percent": 13.0
+  },
+  "8 students, 60 minutes": {
+   "real": 9.0,
+   "found": 10.8,
+   "without_own_voice": 0.0,
+   "in_a_wrong_voice_percent": 9.6
+  },
+  "12 students, 6 minutes": {
+   "real": 11.3,
+   "found": 9.8,
+   "without_own_voice": 1.9,
+   "in_a_wrong_voice_percent": 19.7
+  },
+  "12 students, 20 minutes": {
+   "real": 13.0,
+   "found": 13.2,
+   "without_own_voice": 1.0,
+   "in_a_wrong_voice_percent": 16.0
+  },
+  "12 students, 60 minutes": {
+   "real": 13.0,
+   "found": 15.2,
+   "without_own_voice": 0.0,
+   "in_a_wrong_voice_percent": 12.0
+  }
+ },
+ "crowd_first": {
   "quiet": {
-   "teacher_kept_percent": 97.4,
-   "students_let_through_percent": 19.7,
-   "of_these_beside_teacher_percent": 45.8,
-   "worst_teacher_kept_percent": 96.3,
-   "teacher_transcript": {
-    "wer": 67.18,
-    "low": 55.66,
-    "high": 79.24,
-    "substitutions": 49.89,
-    "deletions": 5.15,
-    "insertions": 12.14,
-    "words": 4909,
-    "utterances": 8
+   "3 students, 6 minutes": {
+    "real": 3.0,
+    "found": 2.8,
+    "without_own_voice": 0.3,
+    "in_a_wrong_voice_percent": 7.5
    },
-   "repeated_words_percent": 23.6,
-   "lessons": 8,
-   "teacher_recognised_in": 8,
-   "by_cast": {
-    "mls_test": {
-     "teacher_kept_percent": 97.4,
-     "students_let_through_percent": 25.4,
-     "of_these_beside_teacher_percent": 22.7,
-     "worst_teacher_kept_percent": 96.4,
-     "teacher_transcript": {
-      "wer": 62.3,
-      "low": 47.15,
-      "high": 74.68,
-      "substitutions": 41.11,
-      "deletions": 7.61,
-      "insertions": 13.58,
-      "words": 1406,
-      "utterances": 2
-     },
-     "repeated_words_percent": 13.4,
-     "lessons": 2,
-     "teacher_recognised_in": 2
-    },
-    "mls_train": {
-     "teacher_kept_percent": 97.5,
-     "students_let_through_percent": 17.7,
-     "of_these_beside_teacher_percent": 57.6,
-     "worst_teacher_kept_percent": 96.3,
-     "teacher_transcript": {
-      "wer": 69.14,
-      "low": 54.59,
-      "high": 84.06,
-      "substitutions": 53.41,
-      "deletions": 4.17,
-      "insertions": 11.56,
-      "words": 3503,
-      "utterances": 6
-     },
-     "repeated_words_percent": 27.6,
-     "lessons": 6,
-     "teacher_recognised_in": 6
-    }
+   "3 students, 20 minutes": {
+    "real": 4.0,
+    "found": 4.8,
+    "without_own_voice": 0.0,
+    "in_a_wrong_voice_percent": 5.6
+   },
+   "3 students, 60 minutes": {
+    "real": 4.0,
+    "found": 5.1,
+    "without_own_voice": 0.0,
+    "in_a_wrong_voice_percent": 5.8
+   },
+   "5 students, 6 minutes": {
+    "real": 5.5,
+    "found": 4.5,
+    "without_own_voice": 1.1,
+    "in_a_wrong_voice_percent": 13.3
+   },
+   "5 students, 20 minutes": {
+    "real": 6.0,
+    "found": 6.2,
+    "without_own_voice": 0.3,
+    "in_a_wrong_voice_percent": 8.8
+   },
+   "5 students, 60 minutes": {
+    "real": 6.0,
+    "found": 7.3,
+    "without_own_voice": 0.0,
+    "in_a_wrong_voice_percent": 7.7
+   },
+   "8 students, 6 minutes": {
+    "real": 8.0,
+    "found": 6.4,
+    "without_own_voice": 1.8,
+    "in_a_wrong_voice_percent": 18.7
+   },
+   "8 students, 20 minutes": {
+    "real": 9.0,
+    "found": 9.6,
+    "without_own_voice": 0.4,
+    "in_a_wrong_voice_percent": 13.0
+   },
+   "8 students, 60 minutes": {
+    "real": 9.0,
+    "found": 10.8,
+    "without_own_voice": 0.0,
+    "in_a_wrong_voice_percent": 9.6
+   },
+   "12 students, 6 minutes": {
+    "real": 11.3,
+    "found": 9.8,
+    "without_own_voice": 1.9,
+    "in_a_wrong_voice_percent": 19.7
+   },
+   "12 students, 20 minutes": {
+    "real": 13.0,
+    "found": 12.7,
+    "without_own_voice": 1.5,
+    "in_a_wrong_voice_percent": 18.8
+   },
+   "12 students, 60 minutes": {
+    "real": 13.0,
+    "found": 15.2,
+    "without_own_voice": 0.0,
+    "in_a_wrong_voice_percent": 12.0
    }
   },
   "busy": {
-   "teacher_kept_percent": 93.7,
-   "students_let_through_percent": 17.5,
-   "of_these_beside_teacher_percent": 57.1,
-   "worst_teacher_kept_percent": 87.7,
-   "teacher_transcript": {
-    "wer": 91.18,
-    "low": 82.08,
-    "high": 100.92,
-    "substitutions": 71.28,
-    "deletions": 11.02,
-    "insertions": 8.88,
-    "words": 3503,
-    "utterances": 6
+   "3 students, 6 minutes": {
+    "real": 2.9,
+    "found": 2.9,
+    "without_own_voice": 0.2,
+    "in_a_wrong_voice_percent": 12.3
    },
-   "repeated_words_percent": 57.1,
-   "lessons": 6,
-   "teacher_recognised_in": 6,
-   "by_cast": {
-    "mls_train": {
-     "teacher_kept_percent": 93.7,
-     "students_let_through_percent": 17.5,
-     "of_these_beside_teacher_percent": 57.1,
-     "worst_teacher_kept_percent": 87.7,
-     "teacher_transcript": {
-      "wer": 91.18,
-      "low": 82.08,
-      "high": 100.92,
-      "substitutions": 71.28,
-      "deletions": 11.02,
-      "insertions": 8.88,
-      "words": 3503,
-      "utterances": 6
-     },
-     "repeated_words_percent": 57.1,
-     "lessons": 6,
-     "teacher_recognised_in": 6
-    }
+   "3 students, 20 minutes": {
+    "real": 4.0,
+    "found": 4.8,
+    "without_own_voice": 0.1,
+    "in_a_wrong_voice_percent": 9.3
+   },
+   "3 students, 60 minutes": {
+    "real": 4.0,
+    "found": 4.8,
+    "without_own_voice": 0.2,
+    "in_a_wrong_voice_percent": 15.3
+   },
+   "5 students, 6 minutes": {
+    "real": 4.7,
+    "found": 3.5,
+    "without_own_voice": 1.3,
+    "in_a_wrong_voice_percent": 34.0
+   },
+   "5 students, 20 minutes": {
+    "real": 5.9,
+    "found": 5.7,
+    "without_own_voice": 0.9,
+    "in_a_wrong_voice_percent": 25.3
+   },
+   "5 students, 60 minutes": {
+    "real": 6.0,
+    "found": 7.6,
+    "without_own_voice": 0.5,
+    "in_a_wrong_voice_percent": 23.4
+   },
+   "8 students, 6 minutes": {
+    "real": 7.4,
+    "found": 5.7,
+    "without_own_voice": 2.0,
+    "in_a_wrong_voice_percent": 25.5
+   },
+   "8 students, 20 minutes": {
+    "real": 8.9,
+    "found": 7.8,
+    "without_own_voice": 2.4,
+    "in_a_wrong_voice_percent": 41.5
+   },
+   "8 students, 60 minutes": {
+    "real": 9.0,
+    "found": 9.5,
+    "without_own_voice": 1.7,
+    "in_a_wrong_voice_percent": 34.6
+   },
+   "12 students, 6 minutes": {
+    "real": 11.3,
+    "found": 8.0,
+    "without_own_voice": 4.0,
+    "in_a_wrong_voice_percent": 38.3
+   },
+   "12 students, 20 minutes": {
+    "real": 13.0,
+    "found": 10.6,
+    "without_own_voice": 4.3,
+    "in_a_wrong_voice_percent": 43.3
+   },
+   "12 students, 60 minutes": {
+    "real": 13.0,
+    "found": 8.6,
+    "without_own_voice": 5.9,
+    "in_a_wrong_voice_percent": 55.2
    }
+  }
+ },
+ "long_lessons": {
+  "long60 quiet normal": {
+   "minutes": 61.0,
+   "stages": {
+    "recognition": {
+     "seconds": 39.33758583400049,
+     "processor_seconds": 18.115402
+    },
+    "voices": {
+     "seconds": 53.26649912499124,
+     "processor_seconds": 132.27923399999997
+    },
+    "sorting": {
+     "seconds": 0.09896416598348878,
+     "processor_seconds": 0.092581000000024
+    },
+    "text": {
+     "seconds": 0.09234308401937596,
+     "processor_seconds": 0.08586499999998409
+    }
+   },
+   "peak_mb": 2609,
+   "run": "normal",
+   "teacher_kept_percent": 99.2,
+   "students_let_through_percent": 1.4,
+   "teacher_transcript": {
+    "wer": 6.91,
+    "low": 6.91,
+    "high": 6.91,
+    "substitutions": 4.91,
+    "deletions": 0.95,
+    "insertions": 1.05,
+    "words": 6743,
+    "utterances": 1
+   },
+   "diarisation_error": 5.5,
+   "confused": 1.4,
+   "people": {
+    "real": 13,
+    "found": 17,
+    "without_own_voice": 0,
+    "split": 4,
+    "words_of_others": 2165,
+    "in_no_voice_percent": 11.6,
+    "in_a_wrong_voice_percent": 8.8,
+    "in_their_largest_voice_percent": 78.8,
+    "in_a_second_voice_of_theirs_percent": 1.8,
+    "voices_of_teacher": 2,
+    "teacher_words_by_voice": [
+     6687,
+     3
+    ]
+   },
+   "over_time": [
+    {
+     "from_minute": 0,
+     "wer": 5.2
+    },
+    {
+     "from_minute": 10,
+     "wer": 7.4
+    },
+    {
+     "from_minute": 20,
+     "wer": 5.9
+    },
+    {
+     "from_minute": 30,
+     "wer": 7.8
+    },
+    {
+     "from_minute": 40,
+     "wer": 7.3
+    },
+    {
+     "from_minute": 50,
+     "wer": 7.6
+    }
+   ],
+   "same_text_without_saved_voice": true
+  },
+  "long60 quiet": {
+   "minutes": 61.0,
+   "stages": {
+    "recognition": {
+     "seconds": 103.4931920839881,
+     "processor_seconds": 62.477683
+    },
+    "voices": {
+     "seconds": 338.08705645799637,
+     "processor_seconds": 628.888602
+    },
+    "sorting": {
+     "seconds": 0.6762380420113914,
+     "processor_seconds": 0.5327760000000126
+    },
+    "text": {
+     "seconds": 0.5035304999910295,
+     "processor_seconds": 0.459412000000043
+    }
+   },
+   "peak_mb": 2548,
+   "run": "background",
+   "teacher_kept_percent": 99.2,
+   "students_let_through_percent": 1.4,
+   "teacher_transcript": {
+    "wer": 6.91,
+    "low": 6.91,
+    "high": 6.91,
+    "substitutions": 4.91,
+    "deletions": 0.95,
+    "insertions": 1.05,
+    "words": 6743,
+    "utterances": 1
+   },
+   "diarisation_error": 5.5,
+   "confused": 1.4,
+   "people": {
+    "real": 13,
+    "found": 17,
+    "without_own_voice": 0,
+    "split": 4,
+    "words_of_others": 2165,
+    "in_no_voice_percent": 11.6,
+    "in_a_wrong_voice_percent": 8.8,
+    "in_their_largest_voice_percent": 78.8,
+    "in_a_second_voice_of_theirs_percent": 1.8,
+    "voices_of_teacher": 2,
+    "teacher_words_by_voice": [
+     6687,
+     3
+    ]
+   },
+   "over_time": [
+    {
+     "from_minute": 0,
+     "wer": 5.2
+    },
+    {
+     "from_minute": 10,
+     "wer": 7.4
+    },
+    {
+     "from_minute": 20,
+     "wer": 5.9
+    },
+    {
+     "from_minute": 30,
+     "wer": 7.8
+    },
+    {
+     "from_minute": 40,
+     "wer": 7.3
+    },
+    {
+     "from_minute": 50,
+     "wer": 7.6
+    }
+   ],
+   "same_text_without_saved_voice": true
+  },
+  "long90 quiet": {
+   "minutes": 91.0,
+   "stages": {
+    "recognition": {
+     "seconds": 101.69106029198156,
+     "processor_seconds": 80.784692
+    },
+    "voices": {
+     "seconds": 359.5697035830235,
+     "processor_seconds": 810.213894
+    },
+    "sorting": {
+     "seconds": 3.1133141669852193,
+     "processor_seconds": 0.7764210000000276
+    },
+    "text": {
+     "seconds": 0.7590220829879399,
+     "processor_seconds": 0.37327400000003763
+    }
+   },
+   "peak_mb": 2676,
+   "run": "background",
+   "teacher_kept_percent": 98.8,
+   "students_let_through_percent": 1.1,
+   "teacher_transcript": {
+    "wer": 12.72,
+    "low": 12.72,
+    "high": 12.72,
+    "substitutions": 10.4,
+    "deletions": 1.3,
+    "insertions": 1.02,
+    "words": 8609,
+    "utterances": 1
+   },
+   "diarisation_error": 5.9,
+   "confused": 1.2,
+   "people": {
+    "real": 13,
+    "found": 18,
+    "without_own_voice": 0,
+    "split": 4,
+    "words_of_others": 2999,
+    "in_no_voice_percent": 10.6,
+    "in_a_wrong_voice_percent": 9.1,
+    "in_their_largest_voice_percent": 79.8,
+    "in_a_second_voice_of_theirs_percent": 1.5,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     8502
+    ]
+   },
+   "over_time": [
+    {
+     "from_minute": 0,
+     "wer": 11.8
+    },
+    {
+     "from_minute": 10,
+     "wer": 14.2
+    },
+    {
+     "from_minute": 20,
+     "wer": 14.5
+    },
+    {
+     "from_minute": 30,
+     "wer": 12.0
+    },
+    {
+     "from_minute": 40,
+     "wer": 12.9
+    },
+    {
+     "from_minute": 50,
+     "wer": 11.7
+    },
+    {
+     "from_minute": 60,
+     "wer": 12.8
+    },
+    {
+     "from_minute": 70,
+     "wer": 11.4
+    },
+    {
+     "from_minute": 80,
+     "wer": 13.3
+    }
+   ],
+   "same_text_without_saved_voice": true
+  },
+  "b0 quiet": {
+   "minutes": 6.253481249999999,
+   "stages": {
+    "recognition": {
+     "seconds": 7.156454500014661,
+     "processor_seconds": 5.459320999999999
+    },
+    "voices": {
+     "seconds": 19.05589483299991,
+     "processor_seconds": 42.225844
+    },
+    "sorting": {
+     "seconds": 0.027456666983198375,
+     "processor_seconds": 0.0219019999999972
+    },
+    "text": {
+     "seconds": 0.017725457990309224,
+     "processor_seconds": 0.01623100000000477
+    }
+   },
+   "peak_mb": 2025,
+   "run": "background",
+   "teacher_kept_percent": 98.2,
+   "students_let_through_percent": 0.0,
+   "teacher_transcript": {
+    "wer": 15.96,
+    "low": 15.96,
+    "high": 15.96,
+    "substitutions": 12.98,
+    "deletions": 1.23,
+    "insertions": 1.75,
+    "words": 570,
+    "utterances": 1
+   },
+   "diarisation_error": 3.9,
+   "confused": 0.4,
+   "people": {
+    "real": 7,
+    "found": 7,
+    "without_own_voice": 0,
+    "split": 0,
+    "words_of_others": 171,
+    "in_no_voice_percent": 6.4,
+    "in_a_wrong_voice_percent": 0.0,
+    "in_their_largest_voice_percent": 93.6,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     560
+    ]
+   },
+   "over_time": [
+    {
+     "from_minute": 0,
+     "wer": 16.0
+    }
+   ],
+   "same_text_without_saved_voice": true
+  },
+  "short quiet": [
+   {
+    "real": 7,
+    "found": 7,
+    "without_own_voice": 0,
+    "split": 0,
+    "words_of_others": 171,
+    "in_no_voice_percent": 6.4,
+    "in_a_wrong_voice_percent": 0.0,
+    "in_their_largest_voice_percent": 93.6,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     560
+    ]
+   },
+   {
+    "real": 7,
+    "found": 7,
+    "without_own_voice": 0,
+    "split": 0,
+    "words_of_others": 171,
+    "in_no_voice_percent": 7.0,
+    "in_a_wrong_voice_percent": 3.8,
+    "in_their_largest_voice_percent": 89.5,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     586
+    ]
+   },
+   {
+    "real": 5,
+    "found": 6,
+    "without_own_voice": 0,
+    "split": 1,
+    "words_of_others": 128,
+    "in_no_voice_percent": 10.9,
+    "in_a_wrong_voice_percent": 12.3,
+    "in_their_largest_voice_percent": 71.1,
+    "in_a_second_voice_of_theirs_percent": 7.0,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     571
+    ]
+   },
+   {
+    "real": 5,
+    "found": 5,
+    "without_own_voice": 0,
+    "split": 0,
+    "words_of_others": 111,
+    "in_no_voice_percent": 3.6,
+    "in_a_wrong_voice_percent": 10.3,
+    "in_their_largest_voice_percent": 86.5,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     609
+    ]
+   },
+   {
+    "real": 6,
+    "found": 6,
+    "without_own_voice": 0,
+    "split": 0,
+    "words_of_others": 176,
+    "in_no_voice_percent": 4.0,
+    "in_a_wrong_voice_percent": 3.0,
+    "in_their_largest_voice_percent": 93.2,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     644
+    ]
+   },
+   {
+    "real": 6,
+    "found": 7,
+    "without_own_voice": 0,
+    "split": 1,
+    "words_of_others": 216,
+    "in_no_voice_percent": 3.7,
+    "in_a_wrong_voice_percent": 9.1,
+    "in_their_largest_voice_percent": 85.2,
+    "in_a_second_voice_of_theirs_percent": 2.3,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     498
+    ]
+   }
+  ],
+  "long60 busy": {
+   "minutes": 61.0,
+   "stages": {
+    "recognition": {
+     "seconds": 87.04485800000839,
+     "processor_seconds": 67.37469899999999
+    },
+    "voices": {
+     "seconds": 410.3242172909959,
+     "processor_seconds": 641.3521119999999
+    },
+    "sorting": {
+     "seconds": 0.9382287090120371,
+     "processor_seconds": 0.8449380000000701
+    },
+    "text": {
+     "seconds": 0.3283803749945946,
+     "processor_seconds": 0.30996200000004137
+    }
+   },
+   "peak_mb": 2551,
+   "run": "background",
+   "teacher_kept_percent": 98.6,
+   "students_let_through_percent": 6.5,
+   "teacher_transcript": {
+    "wer": 12.81,
+    "low": 12.81,
+    "high": 12.81,
+    "substitutions": 8.11,
+    "deletions": 1.62,
+    "insertions": 3.08,
+    "words": 6743,
+    "utterances": 1
+   },
+   "diarisation_error": 10.8,
+   "confused": 3.6,
+   "people": {
+    "real": 13,
+    "found": 15,
+    "without_own_voice": 1,
+    "split": 3,
+    "words_of_others": 2165,
+    "in_no_voice_percent": 24.5,
+    "in_a_wrong_voice_percent": 22.6,
+    "in_their_largest_voice_percent": 56.4,
+    "in_a_second_voice_of_theirs_percent": 2.1,
+    "voices_of_teacher": 2,
+    "teacher_words_by_voice": [
+     6651,
+     4
+    ]
+   },
+   "over_time": [
+    {
+     "from_minute": 0,
+     "wer": 9.2
+    },
+    {
+     "from_minute": 10,
+     "wer": 16.8
+    },
+    {
+     "from_minute": 20,
+     "wer": 11.9
+    },
+    {
+     "from_minute": 30,
+     "wer": 13.8
+    },
+    {
+     "from_minute": 40,
+     "wer": 11.0
+    },
+    {
+     "from_minute": 50,
+     "wer": 13.6
+    }
+   ],
+   "same_text_without_saved_voice": true
+  },
+  "long90 busy": {
+   "minutes": 91.0,
+   "stages": {
+    "recognition": {
+     "seconds": 156.7963652080216,
+     "processor_seconds": 108.313173
+    },
+    "voices": {
+     "seconds": 434.69423495797673,
+     "processor_seconds": 974.0982260000001
+    },
+    "sorting": {
+     "seconds": 1.4793517500220332,
+     "processor_seconds": 1.4443019999998796
+    },
+    "text": {
+     "seconds": 0.6121190839912742,
+     "processor_seconds": 0.5980449999999564
+    }
+   },
+   "peak_mb": 2836,
+   "run": "background",
+   "teacher_kept_percent": 98.2,
+   "students_let_through_percent": 8.1,
+   "teacher_transcript": {
+    "wer": 21.91,
+    "low": 21.91,
+    "high": 21.91,
+    "substitutions": 15.81,
+    "deletions": 1.88,
+    "insertions": 4.22,
+    "words": 8609,
+    "utterances": 1
+   },
+   "diarisation_error": 11.3,
+   "confused": 2.8,
+   "people": {
+    "real": 13,
+    "found": 21,
+    "without_own_voice": 0,
+    "split": 5,
+    "words_of_others": 2999,
+    "in_no_voice_percent": 23.6,
+    "in_a_wrong_voice_percent": 22.5,
+    "in_their_largest_voice_percent": 57.3,
+    "in_a_second_voice_of_theirs_percent": 1.9,
+    "voices_of_teacher": 2,
+    "teacher_words_by_voice": [
+     8453,
+     1
+    ]
+   },
+   "over_time": [
+    {
+     "from_minute": 0,
+     "wer": 22.2
+    },
+    {
+     "from_minute": 10,
+     "wer": 21.5
+    },
+    {
+     "from_minute": 20,
+     "wer": 21.7
+    },
+    {
+     "from_minute": 30,
+     "wer": 22.9
+    },
+    {
+     "from_minute": 40,
+     "wer": 22.1
+    },
+    {
+     "from_minute": 50,
+     "wer": 18.3
+    },
+    {
+     "from_minute": 60,
+     "wer": 22.6
+    },
+    {
+     "from_minute": 70,
+     "wer": 21.5
+    },
+    {
+     "from_minute": 80,
+     "wer": 24.6
+    }
+   ],
+   "same_text_without_saved_voice": true
+  },
+  "unseen60 busy": {
+   "minutes": 61.0,
+   "stages": {
+    "recognition": {
+     "seconds": 119.16665433399612,
+     "processor_seconds": 71.229524
+    },
+    "voices": {
+     "seconds": 341.35466425001505,
+     "processor_seconds": 680.793277
+    },
+    "sorting": {
+     "seconds": 0.9441775410086848,
+     "processor_seconds": 0.5977510000000166
+    },
+    "text": {
+     "seconds": 0.18010287499055266,
+     "processor_seconds": 0.15932699999996203
+    }
+   },
+   "peak_mb": 2540,
+   "run": "background",
+   "teacher_kept_percent": 97.9,
+   "students_let_through_percent": 4.8,
+   "teacher_transcript": {
+    "wer": 18.24,
+    "low": 18.24,
+    "high": 18.24,
+    "substitutions": 11.5,
+    "deletions": 2.22,
+    "insertions": 4.52,
+    "words": 5445,
+    "utterances": 1
+   },
+   "diarisation_error": 11.8,
+   "confused": 2.0,
+   "people": {
+    "real": 13,
+    "found": 18,
+    "without_own_voice": 1,
+    "split": 3,
+    "words_of_others": 2167,
+    "in_no_voice_percent": 27.0,
+    "in_a_wrong_voice_percent": 14.8,
+    "in_their_largest_voice_percent": 61.3,
+    "in_a_second_voice_of_theirs_percent": 0.8,
+    "voices_of_teacher": 3,
+    "teacher_words_by_voice": [
+     5331,
+     13,
+     3
+    ]
+   },
+   "over_time": [
+    {
+     "from_minute": 0,
+     "wer": 16.8
+    },
+    {
+     "from_minute": 10,
+     "wer": 16.2
+    },
+    {
+     "from_minute": 20,
+     "wer": 17.8
+    },
+    {
+     "from_minute": 30,
+     "wer": 18.9
+    },
+    {
+     "from_minute": 40,
+     "wer": 20.7
+    },
+    {
+     "from_minute": 50,
+     "wer": 20.0
+    }
+   ],
+   "same_text_without_saved_voice": true
+  },
+  "short busy": [
+   {
+    "real": 7,
+    "found": 7,
+    "without_own_voice": 1,
+    "split": 1,
+    "words_of_others": 171,
+    "in_no_voice_percent": 19.9,
+    "in_a_wrong_voice_percent": 24.8,
+    "in_their_largest_voice_percent": 60.2,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 2,
+    "teacher_words_by_voice": [
+     544,
+     10
+    ]
+   },
+   {
+    "real": 7,
+    "found": 9,
+    "without_own_voice": 0,
+    "split": 2,
+    "words_of_others": 171,
+    "in_no_voice_percent": 20.5,
+    "in_a_wrong_voice_percent": 3.7,
+    "in_their_largest_voice_percent": 70.2,
+    "in_a_second_voice_of_theirs_percent": 6.4,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     582
+    ]
+   },
+   {
+    "real": 5,
+    "found": 6,
+    "without_own_voice": 0,
+    "split": 1,
+    "words_of_others": 128,
+    "in_no_voice_percent": 14.8,
+    "in_a_wrong_voice_percent": 36.7,
+    "in_their_largest_voice_percent": 51.6,
+    "in_a_second_voice_of_theirs_percent": 2.3,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     541
+    ]
+   },
+   {
+    "real": 5,
+    "found": 6,
+    "without_own_voice": 0,
+    "split": 1,
+    "words_of_others": 111,
+    "in_no_voice_percent": 33.3,
+    "in_a_wrong_voice_percent": 4.1,
+    "in_their_largest_voice_percent": 60.4,
+    "in_a_second_voice_of_theirs_percent": 3.6,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     595
+    ]
+   },
+   {
+    "real": 6,
+    "found": 6,
+    "without_own_voice": 0,
+    "split": 0,
+    "words_of_others": 176,
+    "in_no_voice_percent": 27.3,
+    "in_a_wrong_voice_percent": 8.6,
+    "in_their_largest_voice_percent": 66.5,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     643
+    ]
+   },
+   {
+    "real": 6,
+    "found": 6,
+    "without_own_voice": 1,
+    "split": 1,
+    "words_of_others": 216,
+    "in_no_voice_percent": 9.7,
+    "in_a_wrong_voice_percent": 30.8,
+    "in_their_largest_voice_percent": 62.5,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 2,
+    "teacher_words_by_voice": [
+     500,
+     4
+    ]
+   }
+  ]
+ },
+ "long_lessons_first": {
+  "long60 quiet": {
+   "minutes": 61.0,
+   "stages": {
+    "recognition": {
+     "seconds": 77.40197512498708,
+     "processor_seconds": 56.823800000000006
+    },
+    "voices": {
+     "seconds": 374.43827491701813,
+     "processor_seconds": 583.1188659999999
+    },
+    "sorting": {
+     "seconds": 0.27111537498421967,
+     "processor_seconds": 0.21721500000001015
+    },
+    "text": {
+     "seconds": 0.35015633300645277,
+     "processor_seconds": 0.25354600000002847
+    }
+   },
+   "peak_mb": 2545,
+   "run": "background",
+   "teacher_kept_percent": 99.2,
+   "students_let_through_percent": 1.5,
+   "teacher_transcript": {
+    "wer": 6.96,
+    "low": 6.96,
+    "high": 6.96,
+    "substitutions": 4.91,
+    "deletions": 0.95,
+    "insertions": 1.1,
+    "words": 6743,
+    "utterances": 1
+   },
+   "diarisation_error": 6.9,
+   "confused": 2.5,
+   "people": {
+    "real": 13,
+    "found": 17,
+    "without_own_voice": 1,
+    "split": 4,
+    "words_of_others": 2165,
+    "in_no_voice_percent": 11.0,
+    "in_a_wrong_voice_percent": 14.4,
+    "in_their_largest_voice_percent": 74.4,
+    "in_a_second_voice_of_theirs_percent": 1.8,
+    "voices_of_teacher": 3,
+    "teacher_words_by_voice": [
+     6688,
+     3,
+     1
+    ]
+   },
+   "over_time": [
+    {
+     "from_minute": 0,
+     "wer": 5.2
+    },
+    {
+     "from_minute": 10,
+     "wer": 7.4
+    },
+    {
+     "from_minute": 20,
+     "wer": 5.9
+    },
+    {
+     "from_minute": 30,
+     "wer": 8.0
+    },
+    {
+     "from_minute": 40,
+     "wer": 7.3
+    },
+    {
+     "from_minute": 50,
+     "wer": 7.6
+    }
+   ],
+   "same_text_without_saved_voice": true
+  },
+  "long90 quiet": {
+   "minutes": 91.0,
+   "stages": {
+    "recognition": {
+     "seconds": 111.64136558299651,
+     "processor_seconds": 98.932461
+    },
+    "voices": {
+     "seconds": 424.4102810419863,
+     "processor_seconds": 1017.6092050000001
+    },
+    "sorting": {
+     "seconds": 0.7148841670132242,
+     "processor_seconds": 0.7001350000000457
+    },
+    "text": {
+     "seconds": 0.5029986659938004,
+     "processor_seconds": 0.4874009999998634
+    }
+   },
+   "peak_mb": 2840,
+   "run": "background",
+   "teacher_kept_percent": 98.8,
+   "students_let_through_percent": 1.1,
+   "teacher_transcript": {
+    "wer": 12.72,
+    "low": 12.72,
+    "high": 12.72,
+    "substitutions": 10.45,
+    "deletions": 1.24,
+    "insertions": 1.02,
+    "words": 8609,
+    "utterances": 1
+   },
+   "diarisation_error": 5.8,
+   "confused": 1.2,
+   "people": {
+    "real": 13,
+    "found": 18,
+    "without_own_voice": 0,
+    "split": 4,
+    "words_of_others": 2999,
+    "in_no_voice_percent": 10.2,
+    "in_a_wrong_voice_percent": 9.1,
+    "in_their_largest_voice_percent": 80.2,
+    "in_a_second_voice_of_theirs_percent": 1.5,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     8509
+    ]
+   },
+   "over_time": [
+    {
+     "from_minute": 0,
+     "wer": 11.8
+    },
+    {
+     "from_minute": 10,
+     "wer": 14.2
+    },
+    {
+     "from_minute": 20,
+     "wer": 14.5
+    },
+    {
+     "from_minute": 30,
+     "wer": 12.0
+    },
+    {
+     "from_minute": 40,
+     "wer": 12.9
+    },
+    {
+     "from_minute": 50,
+     "wer": 11.7
+    },
+    {
+     "from_minute": 60,
+     "wer": 12.8
+    },
+    {
+     "from_minute": 70,
+     "wer": 11.4
+    },
+    {
+     "from_minute": 80,
+     "wer": 13.3
+    }
+   ],
+   "same_text_without_saved_voice": true
+  },
+  "b0 quiet": {
+   "minutes": 6.253481249999999,
+   "stages": {
+    "recognition": {
+     "seconds": 8.066335083014565,
+     "processor_seconds": 6.950282000000001
+    },
+    "voices": {
+     "seconds": 36.169442291982705,
+     "processor_seconds": 55.894778
+    },
+    "sorting": {
+     "seconds": 0.041802332998486236,
+     "processor_seconds": 0.03779600000000016
+    },
+    "text": {
+     "seconds": 0.03456887500942685,
+     "processor_seconds": 0.032443000000000666
+    }
+   },
+   "peak_mb": 2024,
+   "run": "background",
+   "teacher_kept_percent": 98.2,
+   "students_let_through_percent": 0.0,
+   "teacher_transcript": {
+    "wer": 15.96,
+    "low": 15.96,
+    "high": 15.96,
+    "substitutions": 12.98,
+    "deletions": 1.23,
+    "insertions": 1.75,
+    "words": 570,
+    "utterances": 1
+   },
+   "diarisation_error": 3.9,
+   "confused": 0.4,
+   "people": {
+    "real": 7,
+    "found": 7,
+    "without_own_voice": 0,
+    "split": 0,
+    "words_of_others": 171,
+    "in_a_wrong_voice_percent": 0.0,
+    "in_their_largest_voice_percent": 93.6,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     560
+    ]
+   },
+   "over_time": [
+    {
+     "from_minute": 0,
+     "wer": 16.0
+    }
+   ],
+   "same_text_without_saved_voice": true
+  },
+  "short quiet": [
+   {
+    "real": 7,
+    "found": 7,
+    "without_own_voice": 0,
+    "split": 0,
+    "words_of_others": 171,
+    "in_a_wrong_voice_percent": 0.0,
+    "in_their_largest_voice_percent": 93.6,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     560
+    ]
+   },
+   {
+    "real": 7,
+    "found": 7,
+    "without_own_voice": 0,
+    "split": 0,
+    "words_of_others": 171,
+    "in_a_wrong_voice_percent": 3.8,
+    "in_their_largest_voice_percent": 89.5,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     586
+    ]
+   },
+   {
+    "real": 5,
+    "found": 6,
+    "without_own_voice": 0,
+    "split": 1,
+    "words_of_others": 128,
+    "in_a_wrong_voice_percent": 12.3,
+    "in_their_largest_voice_percent": 71.1,
+    "in_a_second_voice_of_theirs_percent": 7.0,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     571
+    ]
+   },
+   {
+    "real": 5,
+    "found": 5,
+    "without_own_voice": 0,
+    "split": 0,
+    "words_of_others": 111,
+    "in_a_wrong_voice_percent": 10.3,
+    "in_their_largest_voice_percent": 86.5,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     609
+    ]
+   },
+   {
+    "real": 6,
+    "found": 6,
+    "without_own_voice": 0,
+    "split": 0,
+    "words_of_others": 176,
+    "in_a_wrong_voice_percent": 3.0,
+    "in_their_largest_voice_percent": 93.2,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     644
+    ]
+   },
+   {
+    "real": 6,
+    "found": 7,
+    "without_own_voice": 0,
+    "split": 1,
+    "words_of_others": 216,
+    "in_a_wrong_voice_percent": 9.1,
+    "in_their_largest_voice_percent": 85.2,
+    "in_a_second_voice_of_theirs_percent": 2.3,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     498
+    ]
+   }
+  ],
+  "long60 busy": {
+   "minutes": 61.0,
+   "stages": {
+    "recognition": {
+     "seconds": 102.86857529100962,
+     "processor_seconds": 73.03899
+    },
+    "voices": {
+     "seconds": 436.93982999998843,
+     "processor_seconds": 746.9807270000001
+    },
+    "sorting": {
+     "seconds": 0.7386467920150608,
+     "processor_seconds": 0.7234219999999141
+    },
+    "text": {
+     "seconds": 0.3455777079798281,
+     "processor_seconds": 0.3410750000000462
+    }
+   },
+   "peak_mb": 2560,
+   "run": "background",
+   "teacher_kept_percent": 98.7,
+   "students_let_through_percent": 17.1,
+   "teacher_transcript": {
+    "wer": 16.7,
+    "low": 16.7,
+    "high": 16.7,
+    "substitutions": 8.25,
+    "deletions": 1.56,
+    "insertions": 6.9,
+    "words": 6743,
+    "utterances": 1
+   },
+   "diarisation_error": 16.4,
+   "confused": 9.8,
+   "people": {
+    "real": 13,
+    "found": 9,
+    "without_own_voice": 6,
+    "split": 2,
+    "words_of_others": 2165,
+    "in_no_voice_percent": 19.2,
+    "in_a_wrong_voice_percent": 56.4,
+    "in_their_largest_voice_percent": 34.5,
+    "in_a_second_voice_of_theirs_percent": 0.7,
+    "voices_of_teacher": 2,
+    "teacher_words_by_voice": [
+     6653,
+     4
+    ]
+   },
+   "over_time": [
+    {
+     "from_minute": 0,
+     "wer": 15.2
+    },
+    {
+     "from_minute": 10,
+     "wer": 20.2
+    },
+    {
+     "from_minute": 20,
+     "wer": 17.0
+    },
+    {
+     "from_minute": 30,
+     "wer": 15.8
+    },
+    {
+     "from_minute": 40,
+     "wer": 14.6
+    },
+    {
+     "from_minute": 50,
+     "wer": 17.1
+    }
+   ],
+   "same_text_without_saved_voice": true
+  },
+  "long90 busy": {
+   "minutes": 91.0,
+   "stages": {
+    "recognition": {
+     "seconds": 127.88409091701033,
+     "processor_seconds": 102.93743
+    },
+    "voices": {
+     "seconds": 525.8615634169837,
+     "processor_seconds": 1078.375584
+    },
+    "sorting": {
+     "seconds": 1.2433555830211844,
+     "processor_seconds": 0.9907170000001315
+    },
+    "text": {
+     "seconds": 0.6954502500011586,
+     "processor_seconds": 0.5989819999999781
+    }
+   },
+   "peak_mb": 2837,
+   "run": "background",
+   "teacher_kept_percent": 98.2,
+   "students_let_through_percent": 8.5,
+   "teacher_transcript": {
+    "wer": 22.13,
+    "low": 22.13,
+    "high": 22.13,
+    "substitutions": 15.88,
+    "deletions": 1.81,
+    "insertions": 4.44,
+    "words": 8609,
+    "utterances": 1
+   },
+   "diarisation_error": 13.3,
+   "confused": 5.7,
+   "people": {
+    "real": 13,
+    "found": 18,
+    "without_own_voice": 2,
+    "split": 3,
+    "words_of_others": 2999,
+    "in_no_voice_percent": 19.9,
+    "in_a_wrong_voice_percent": 36.0,
+    "in_their_largest_voice_percent": 49.3,
+    "in_a_second_voice_of_theirs_percent": 1.9,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     8458
+    ]
+   },
+   "over_time": [
+    {
+     "from_minute": 0,
+     "wer": 22.5
+    },
+    {
+     "from_minute": 10,
+     "wer": 21.5
+    },
+    {
+     "from_minute": 20,
+     "wer": 21.7
+    },
+    {
+     "from_minute": 30,
+     "wer": 22.9
+    },
+    {
+     "from_minute": 40,
+     "wer": 21.6
+    },
+    {
+     "from_minute": 50,
+     "wer": 18.9
+    },
+    {
+     "from_minute": 60,
+     "wer": 23.0
+    },
+    {
+     "from_minute": 70,
+     "wer": 22.7
+    },
+    {
+     "from_minute": 80,
+     "wer": 24.6
+    }
+   ],
+   "same_text_without_saved_voice": true
+  },
+  "short busy": [
+   {
+    "real": 7,
+    "found": 7,
+    "without_own_voice": 1,
+    "split": 1,
+    "words_of_others": 171,
+    "in_a_wrong_voice_percent": 24.8,
+    "in_their_largest_voice_percent": 60.2,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 2,
+    "teacher_words_by_voice": [
+     544,
+     10
+    ]
+   },
+   {
+    "real": 7,
+    "found": 9,
+    "without_own_voice": 0,
+    "split": 2,
+    "words_of_others": 171,
+    "in_a_wrong_voice_percent": 3.6,
+    "in_their_largest_voice_percent": 71.9,
+    "in_a_second_voice_of_theirs_percent": 6.4,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     582
+    ]
+   },
+   {
+    "real": 5,
+    "found": 6,
+    "without_own_voice": 0,
+    "split": 1,
+    "words_of_others": 128,
+    "in_a_wrong_voice_percent": 34.5,
+    "in_their_largest_voice_percent": 57.0,
+    "in_a_second_voice_of_theirs_percent": 2.3,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     549
+    ]
+   },
+   {
+    "real": 5,
+    "found": 7,
+    "without_own_voice": 0,
+    "split": 1,
+    "words_of_others": 111,
+    "in_a_wrong_voice_percent": 8.4,
+    "in_their_largest_voice_percent": 62.2,
+    "in_a_second_voice_of_theirs_percent": 6.3,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     595
+    ]
+   },
+   {
+    "real": 6,
+    "found": 6,
+    "without_own_voice": 0,
+    "split": 0,
+    "words_of_others": 176,
+    "in_a_wrong_voice_percent": 8.1,
+    "in_their_largest_voice_percent": 70.5,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 1,
+    "teacher_words_by_voice": [
+     643
+    ]
+   },
+   {
+    "real": 6,
+    "found": 6,
+    "without_own_voice": 1,
+    "split": 1,
+    "words_of_others": 216,
+    "in_a_wrong_voice_percent": 30.8,
+    "in_their_largest_voice_percent": 62.5,
+    "in_a_second_voice_of_theirs_percent": 0.0,
+    "voices_of_teacher": 2,
+    "teacher_words_by_voice": [
+     500,
+     4
+    ]
+   }
+  ],
+  "unseen60 busy": {
+   "minutes": 61.0,
+   "stages": {
+    "recognition": {
+     "seconds": 96.19850458297879,
+     "processor_seconds": 65.79655000000001
+    },
+    "voices": {
+     "seconds": 415.16780845902395,
+     "processor_seconds": 689.797601
+    },
+    "sorting": {
+     "seconds": 0.7234416659921408,
+     "processor_seconds": 0.6003440000000637
+    },
+    "text": {
+     "seconds": 0.2112454590096604,
+     "processor_seconds": 0.18888700000002245
+    }
+   },
+   "peak_mb": 2557,
+   "run": "background",
+   "teacher_kept_percent": 97.9,
+   "students_let_through_percent": 5.1,
+   "teacher_transcript": {
+    "wer": 18.66,
+    "low": 18.66,
+    "high": 18.66,
+    "substitutions": 11.55,
+    "deletions": 2.24,
+    "insertions": 4.87,
+    "words": 5445,
+    "utterances": 1
+   },
+   "diarisation_error": 17.8,
+   "confused": 8.6,
+   "people": {
+    "real": 13,
+    "found": 14,
+    "without_own_voice": 6,
+    "split": 3,
+    "words_of_others": 2167,
+    "in_no_voice_percent": 24.2,
+    "in_a_wrong_voice_percent": 51.2,
+    "in_their_largest_voice_percent": 36.1,
+    "in_a_second_voice_of_theirs_percent": 0.9,
+    "voices_of_teacher": 3,
+    "teacher_words_by_voice": [
+     5332,
+     13,
+     3
+    ]
+   },
+   "over_time": [
+    {
+     "from_minute": 0,
+     "wer": 16.2
+    },
+    {
+     "from_minute": 10,
+     "wer": 17.2
+    },
+    {
+     "from_minute": 20,
+     "wer": 17.1
+    },
+    {
+     "from_minute": 30,
+     "wer": 20.4
+    },
+    {
+     "from_minute": 40,
+     "wer": 21.3
+    },
+    {
+     "from_minute": 50,
+     "wer": 20.7
+    }
+   ],
+   "same_text_without_saved_voice": true
   }
  },
  "processor_check": {
@@ -769,6 +2760,871 @@
    "label": "VoiceNotes 2 live: Parakeet on whole utterances",
    "results": {
     "mls_test clean": {
+     "wer": 6.56,
+     "low": 5.01,
+     "high": 8.39,
+     "substitutions": 5.04,
+     "deletions": 0.79,
+     "insertions": 0.73,
+     "words": 5460,
+     "utterances": 150,
+     "wer_old_spelling_counted": 6.58,
+     "against_old_live": {
+      "errors_left": 21.2,
+      "low": 16.8,
+      "high": 25.9
+     }
+    },
+    "mls_test 20 dB": {
+     "wer": 6.7,
+     "low": 5.01,
+     "high": 8.65,
+     "substitutions": 5.3,
+     "deletions": 0.73,
+     "insertions": 0.67,
+     "words": 3283,
+     "utterances": 90
+    },
+    "mls_test 10 dB": {
+     "wer": 9.41,
+     "low": 7.46,
+     "high": 11.27,
+     "substitutions": 7.52,
+     "deletions": 0.94,
+     "insertions": 0.94,
+     "words": 3283,
+     "utterances": 90,
+     "against_old_live": {
+      "errors_left": 19.4,
+      "low": 16.0,
+      "high": 22.9
+     }
+    },
+    "mls_test 0 dB": {
+     "wer": 60.95,
+     "low": 54.12,
+     "high": 67.11,
+     "substitutions": 27.08,
+     "deletions": 30.86,
+     "insertions": 3.02,
+     "words": 3283,
+     "utterances": 90
+    },
+    "fleurs_test clean": {
+     "wer": 6.04,
+     "low": 4.56,
+     "high": 7.64,
+     "substitutions": 4.42,
+     "deletions": 0.79,
+     "insertions": 0.83,
+     "words": 2283,
+     "utterances": 100,
+     "wer_old_spelling_counted": 6.04,
+     "against_old_live": {
+      "errors_left": 17.2,
+      "low": 13.1,
+      "high": 21.4
+     }
+    },
+    "fleurs_test 20 dB": {
+     "wer": 10.08,
+     "low": 7.08,
+     "high": 13.6,
+     "substitutions": 4.13,
+     "deletions": 0.73,
+     "insertions": 5.22,
+     "words": 1379,
+     "utterances": 60
+    },
+    "fleurs_test 10 dB": {
+     "wer": 20.16,
+     "low": 15.7,
+     "high": 24.79,
+     "substitutions": 10.22,
+     "deletions": 2.25,
+     "insertions": 7.69,
+     "words": 1379,
+     "utterances": 60,
+     "against_old_live": {
+      "errors_left": 18.7,
+      "low": 14.6,
+      "high": 24.1
+     }
+    },
+    "fleurs_test 0 dB": {
+     "wer": 91.95,
+     "low": 87.79,
+     "high": 95.79,
+     "substitutions": 18.85,
+     "deletions": 71.14,
+     "insertions": 1.96,
+     "words": 1379,
+     "utterances": 60
+    }
+   }
+  },
+  "old_file": {
+   "label": "VoiceNotes 1 files: Whisper medium",
+   "results": {
+    "mls_test clean": {
+     "wer": 6.63,
+     "low": 5.28,
+     "high": 8.13,
+     "substitutions": 4.71,
+     "deletions": 0.97,
+     "insertions": 0.95,
+     "words": 5460,
+     "utterances": 150,
+     "wer_old_spelling_counted": 6.63
+    },
+    "mls_test 10 dB": {
+     "wer": 11.88,
+     "low": 9.36,
+     "high": 14.28,
+     "substitutions": 9.35,
+     "deletions": 1.07,
+     "insertions": 1.46,
+     "words": 3283,
+     "utterances": 90
+    },
+    "fleurs_test clean": {
+     "wer": 4.73,
+     "low": 3.71,
+     "high": 5.85,
+     "substitutions": 3.46,
+     "deletions": 0.26,
+     "insertions": 1.01,
+     "words": 2283,
+     "utterances": 100,
+     "wer_old_spelling_counted": 4.73
+    },
+    "fleurs_test 10 dB": {
+     "wer": 16.97,
+     "low": 13.26,
+     "high": 20.97,
+     "substitutions": 12.69,
+     "deletions": 1.6,
+     "insertions": 2.68,
+     "words": 1379,
+     "utterances": 60
+    }
+   }
+  },
+  "new_file": {
+   "label": "VoiceNotes 2 files: Parakeet, full precision",
+   "results": {
+    "mls_test clean": {
+     "wer": 5.6,
+     "low": 4.43,
+     "high": 6.79,
+     "substitutions": 4.3,
+     "deletions": 0.84,
+     "insertions": 0.46,
+     "words": 5460,
+     "utterances": 150,
+     "wer_old_spelling_counted": 5.6,
+     "against_old_file": {
+      "errors_left": 84.5,
+      "low": 74.0,
+      "high": 94.8
+     }
+    },
+    "mls_test 20 dB": {
+     "wer": 6.55,
+     "low": 4.93,
+     "high": 8.33,
+     "substitutions": 5.27,
+     "deletions": 0.76,
+     "insertions": 0.52,
+     "words": 3283,
+     "utterances": 90
+    },
+    "mls_test 10 dB": {
+     "wer": 9.26,
+     "low": 7.38,
+     "high": 11.07,
+     "substitutions": 7.43,
+     "deletions": 0.94,
+     "insertions": 0.88,
+     "words": 3283,
+     "utterances": 90,
+     "against_old_file": {
+      "errors_left": 77.9,
+      "low": 68.2,
+      "high": 88.8
+     }
+    },
+    "mls_test 0 dB": {
+     "wer": 60.68,
+     "low": 53.86,
+     "high": 66.91,
+     "substitutions": 27.02,
+     "deletions": 30.64,
+     "insertions": 3.02,
+     "words": 3283,
+     "utterances": 90
+    },
+    "fleurs_test clean": {
+     "wer": 5.08,
+     "low": 3.99,
+     "high": 6.23,
+     "substitutions": 3.85,
+     "deletions": 0.61,
+     "insertions": 0.61,
+     "words": 2283,
+     "utterances": 100,
+     "wer_old_spelling_counted": 5.08,
+     "against_old_file": {
+      "errors_left": 107.4,
+      "low": 83.6,
+      "high": 138.3
+     }
+    },
+    "fleurs_test 20 dB": {
+     "wer": 10.37,
+     "low": 7.38,
+     "high": 13.82,
+     "substitutions": 4.21,
+     "deletions": 0.8,
+     "insertions": 5.37,
+     "words": 1379,
+     "utterances": 60
+    },
+    "fleurs_test 10 dB": {
+     "wer": 19.29,
+     "low": 15.25,
+     "high": 23.4,
+     "substitutions": 10.15,
+     "deletions": 2.25,
+     "insertions": 6.89,
+     "words": 1379,
+     "utterances": 60,
+     "against_old_file": {
+      "errors_left": 113.7,
+      "low": 87.2,
+      "high": 149.2
+     }
+    },
+    "fleurs_test 0 dB": {
+     "wer": 91.95,
+     "low": 87.62,
+     "high": 95.91,
+     "substitutions": 20.23,
+     "deletions": 69.76,
+     "insertions": 1.96,
+     "words": 1379,
+     "utterances": 60
+    }
+   }
+  },
+  "new_file_int8": {
+   "label": "VoiceNotes 2 files: Parakeet int8",
+   "results": {
+    "mls_test clean": {
+     "wer": 5.77,
+     "low": 4.56,
+     "high": 6.99,
+     "substitutions": 4.49,
+     "deletions": 0.88,
+     "insertions": 0.4,
+     "words": 5460,
+     "utterances": 150,
+     "wer_old_spelling_counted": 5.77,
+     "against_old_file": {
+      "errors_left": 87.0,
+      "low": 76.7,
+      "high": 98.0
+     }
+    },
+    "fleurs_test clean": {
+     "wer": 5.69,
+     "low": 4.6,
+     "high": 6.87,
+     "substitutions": 4.12,
+     "deletions": 0.83,
+     "insertions": 0.74,
+     "words": 2283,
+     "utterances": 100,
+     "wer_old_spelling_counted": 5.69,
+     "against_old_file": {
+      "errors_left": 120.4,
+      "low": 94.1,
+      "high": 157.6
+     }
+    }
+   }
+  },
+  "new_app": {
+   "label": "VoiceNotes 2, whole program",
+   "results": {
+    "mls_test clean": {
+     "wer": 5.66,
+     "low": 4.48,
+     "high": 6.83,
+     "substitutions": 4.41,
+     "deletions": 0.77,
+     "insertions": 0.48,
+     "words": 5460,
+     "utterances": 150,
+     "wer_old_spelling_counted": 5.66,
+     "main_voice_kept": {
+      "wer": 5.66,
+      "low": 4.48,
+      "high": 6.83,
+      "substitutions": 4.41,
+      "deletions": 0.77,
+      "insertions": 0.48,
+      "words": 5460,
+      "utterances": 150
+     },
+     "against_old_file": {
+      "errors_left": 85.4,
+      "low": 73.5,
+      "high": 97.6
+     }
+    },
+    "mls_test 20 dB": {
+     "wer": 7.07,
+     "low": 5.63,
+     "high": 8.54,
+     "substitutions": 5.33,
+     "deletions": 0.94,
+     "insertions": 0.79,
+     "words": 3283,
+     "utterances": 90,
+     "main_voice_kept": {
+      "wer": 7.07,
+      "low": 5.63,
+      "high": 8.54,
+      "substitutions": 5.33,
+      "deletions": 0.94,
+      "insertions": 0.79,
+      "words": 3283,
+      "utterances": 90
+     }
+    },
+    "mls_test 10 dB": {
+     "wer": 10.11,
+     "low": 7.85,
+     "high": 12.34,
+     "substitutions": 7.74,
+     "deletions": 1.1,
+     "insertions": 1.28,
+     "words": 3283,
+     "utterances": 90,
+     "main_voice_kept": {
+      "wer": 10.11,
+      "low": 7.85,
+      "high": 12.34,
+      "substitutions": 7.74,
+      "deletions": 1.1,
+      "insertions": 1.28,
+      "words": 3283,
+      "utterances": 90
+     },
+     "against_old_file": {
+      "errors_left": 85.1,
+      "low": 75.1,
+      "high": 97.1
+     }
+    },
+    "mls_test 0 dB": {
+     "wer": 63.27,
+     "low": 56.06,
+     "high": 69.84,
+     "substitutions": 25.13,
+     "deletions": 36.1,
+     "insertions": 2.04,
+     "words": 3283,
+     "utterances": 90,
+     "main_voice_kept": {
+      "wer": 63.9,
+      "low": 56.68,
+      "high": 70.56,
+      "substitutions": 24.22,
+      "deletions": 37.68,
+      "insertions": 2.01,
+      "words": 3283,
+      "utterances": 90
+     }
+    },
+    "fleurs_test clean": {
+     "wer": 4.56,
+     "low": 3.52,
+     "high": 5.71,
+     "substitutions": 3.5,
+     "deletions": 0.66,
+     "insertions": 0.39,
+     "words": 2283,
+     "utterances": 100,
+     "wer_old_spelling_counted": 4.56,
+     "main_voice_kept": {
+      "wer": 4.56,
+      "low": 3.52,
+      "high": 5.71,
+      "substitutions": 3.5,
+      "deletions": 0.66,
+      "insertions": 0.39,
+      "words": 2283,
+      "utterances": 100
+     },
+     "against_old_file": {
+      "errors_left": 96.3,
+      "low": 74.8,
+      "high": 125.0
+     }
+    },
+    "fleurs_test 20 dB": {
+     "wer": 7.54,
+     "low": 5.51,
+     "high": 9.93,
+     "substitutions": 4.57,
+     "deletions": 0.58,
+     "insertions": 2.39,
+     "words": 1379,
+     "utterances": 60,
+     "main_voice_kept": {
+      "wer": 7.32,
+      "low": 5.35,
+      "high": 9.57,
+      "substitutions": 4.57,
+      "deletions": 0.58,
+      "insertions": 2.18,
+      "words": 1379,
+      "utterances": 60
+     }
+    },
+    "fleurs_test 10 dB": {
+     "wer": 17.33,
+     "low": 13.32,
+     "high": 21.49,
+     "substitutions": 9.93,
+     "deletions": 2.61,
+     "insertions": 4.79,
+     "words": 1379,
+     "utterances": 60,
+     "main_voice_kept": {
+      "wer": 16.39,
+      "low": 12.79,
+      "high": 20.03,
+      "substitutions": 9.93,
+      "deletions": 2.68,
+      "insertions": 3.77,
+      "words": 1379,
+      "utterances": 60
+     },
+     "against_old_file": {
+      "errors_left": 102.1,
+      "low": 77.5,
+      "high": 133.5
+     }
+    },
+    "fleurs_test 0 dB": {
+     "wer": 93.18,
+     "low": 88.94,
+     "high": 96.85,
+     "substitutions": 20.52,
+     "deletions": 70.41,
+     "insertions": 2.25,
+     "words": 1379,
+     "utterances": 60,
+     "main_voice_kept": {
+      "wer": 92.46,
+      "low": 87.8,
+      "high": 96.57,
+      "substitutions": 17.77,
+      "deletions": 73.1,
+      "insertions": 1.6,
+      "words": 1379,
+      "utterances": 60
+     }
+    }
+   }
+  },
+  "new_live_german": {
+   "label": "VoiceNotes 2 live, language set to German",
+   "results": {
+    "mls_test clean": {
+     "wer": 6.56,
+     "low": 5.01,
+     "high": 8.39,
+     "substitutions": 5.04,
+     "deletions": 0.79,
+     "insertions": 0.73,
+     "words": 5460,
+     "utterances": 150,
+     "wer_old_spelling_counted": 6.58
+    },
+    "mls_test 20 dB": {
+     "wer": 6.61,
+     "low": 5.0,
+     "high": 8.34,
+     "substitutions": 5.3,
+     "deletions": 0.73,
+     "insertions": 0.58,
+     "words": 3283,
+     "utterances": 90
+    },
+    "mls_test 10 dB": {
+     "wer": 9.41,
+     "low": 7.46,
+     "high": 11.27,
+     "substitutions": 7.52,
+     "deletions": 0.94,
+     "insertions": 0.94,
+     "words": 3283,
+     "utterances": 90
+    },
+    "mls_test 0 dB": {
+     "wer": 60.95,
+     "low": 54.12,
+     "high": 67.11,
+     "substitutions": 26.71,
+     "deletions": 31.22,
+     "insertions": 3.02,
+     "words": 3283,
+     "utterances": 90
+    },
+    "fleurs_test clean": {
+     "wer": 6.04,
+     "low": 4.56,
+     "high": 7.64,
+     "substitutions": 4.42,
+     "deletions": 0.79,
+     "insertions": 0.83,
+     "words": 2283,
+     "utterances": 100,
+     "wer_old_spelling_counted": 6.04
+    },
+    "fleurs_test 20 dB": {
+     "wer": 9.86,
+     "low": 6.84,
+     "high": 13.4,
+     "substitutions": 4.13,
+     "deletions": 0.73,
+     "insertions": 5.0,
+     "words": 1379,
+     "utterances": 60
+    },
+    "fleurs_test 10 dB": {
+     "wer": 20.16,
+     "low": 15.7,
+     "high": 24.79,
+     "substitutions": 10.22,
+     "deletions": 2.25,
+     "insertions": 7.69,
+     "words": 1379,
+     "utterances": 60
+    },
+    "fleurs_test 0 dB": {
+     "wer": 91.73,
+     "low": 87.52,
+     "high": 95.43,
+     "substitutions": 15.08,
+     "deletions": 74.98,
+     "insertions": 1.67,
+     "words": 1379,
+     "utterances": 60
+    }
+   }
+  },
+  "new_file_german": {
+   "label": "VoiceNotes 2 files, language set to German",
+   "results": {
+    "mls_test clean": {
+     "wer": 5.6,
+     "low": 4.43,
+     "high": 6.79,
+     "substitutions": 4.3,
+     "deletions": 0.84,
+     "insertions": 0.46,
+     "words": 5460,
+     "utterances": 150,
+     "wer_old_spelling_counted": 5.6
+    },
+    "mls_test 20 dB": {
+     "wer": 6.55,
+     "low": 4.93,
+     "high": 8.33,
+     "substitutions": 5.27,
+     "deletions": 0.76,
+     "insertions": 0.52,
+     "words": 3283,
+     "utterances": 90
+    },
+    "mls_test 10 dB": {
+     "wer": 9.26,
+     "low": 7.38,
+     "high": 11.07,
+     "substitutions": 7.43,
+     "deletions": 0.94,
+     "insertions": 0.88,
+     "words": 3283,
+     "utterances": 90
+    },
+    "mls_test 0 dB": {
+     "wer": 60.68,
+     "low": 53.86,
+     "high": 66.91,
+     "substitutions": 26.65,
+     "deletions": 31.01,
+     "insertions": 3.02,
+     "words": 3283,
+     "utterances": 90
+    },
+    "fleurs_test clean": {
+     "wer": 5.08,
+     "low": 3.99,
+     "high": 6.23,
+     "substitutions": 3.85,
+     "deletions": 0.61,
+     "insertions": 0.61,
+     "words": 2283,
+     "utterances": 100,
+     "wer_old_spelling_counted": 5.08
+    },
+    "fleurs_test 20 dB": {
+     "wer": 10.37,
+     "low": 7.38,
+     "high": 13.82,
+     "substitutions": 4.21,
+     "deletions": 0.8,
+     "insertions": 5.37,
+     "words": 1379,
+     "utterances": 60
+    },
+    "fleurs_test 10 dB": {
+     "wer": 19.29,
+     "low": 15.25,
+     "high": 23.4,
+     "substitutions": 10.15,
+     "deletions": 2.25,
+     "insertions": 6.89,
+     "words": 1379,
+     "utterances": 60
+    },
+    "fleurs_test 0 dB": {
+     "wer": 91.73,
+     "low": 87.34,
+     "high": 95.59,
+     "substitutions": 15.59,
+     "deletions": 74.47,
+     "insertions": 1.67,
+     "words": 1379,
+     "utterances": 60
+    }
+   }
+  },
+  "new_app_german": {
+   "label": "VoiceNotes 2, whole program, language set to German",
+   "results": {
+    "mls_test clean": {
+     "wer": 5.66,
+     "low": 4.48,
+     "high": 6.83,
+     "substitutions": 4.41,
+     "deletions": 0.77,
+     "insertions": 0.48,
+     "words": 5460,
+     "utterances": 150,
+     "wer_old_spelling_counted": 5.66,
+     "main_voice_kept": {
+      "wer": 5.66,
+      "low": 4.48,
+      "high": 6.83,
+      "substitutions": 4.41,
+      "deletions": 0.77,
+      "insertions": 0.48,
+      "words": 5460,
+      "utterances": 150
+     }
+    },
+    "mls_test 20 dB": {
+     "wer": 7.07,
+     "low": 5.63,
+     "high": 8.54,
+     "substitutions": 5.33,
+     "deletions": 0.94,
+     "insertions": 0.79,
+     "words": 3283,
+     "utterances": 90,
+     "main_voice_kept": {
+      "wer": 7.07,
+      "low": 5.63,
+      "high": 8.54,
+      "substitutions": 5.33,
+      "deletions": 0.94,
+      "insertions": 0.79,
+      "words": 3283,
+      "utterances": 90
+     }
+    },
+    "mls_test 10 dB": {
+     "wer": 10.11,
+     "low": 7.85,
+     "high": 12.34,
+     "substitutions": 7.74,
+     "deletions": 1.1,
+     "insertions": 1.28,
+     "words": 3283,
+     "utterances": 90,
+     "main_voice_kept": {
+      "wer": 10.11,
+      "low": 7.85,
+      "high": 12.34,
+      "substitutions": 7.74,
+      "deletions": 1.1,
+      "insertions": 1.28,
+      "words": 3283,
+      "utterances": 90
+     }
+    },
+    "mls_test 0 dB": {
+     "wer": 63.17,
+     "low": 55.98,
+     "high": 69.81,
+     "substitutions": 24.06,
+     "deletions": 37.22,
+     "insertions": 1.89,
+     "words": 3283,
+     "utterances": 90,
+     "main_voice_kept": {
+      "wer": 63.78,
+      "low": 56.56,
+      "high": 70.43,
+      "substitutions": 23.27,
+      "deletions": 38.65,
+      "insertions": 1.86,
+      "words": 3283,
+      "utterances": 90
+     }
+    },
+    "fleurs_test clean": {
+     "wer": 4.56,
+     "low": 3.52,
+     "high": 5.71,
+     "substitutions": 3.5,
+     "deletions": 0.66,
+     "insertions": 0.39,
+     "words": 2283,
+     "utterances": 100,
+     "wer_old_spelling_counted": 4.56,
+     "main_voice_kept": {
+      "wer": 4.56,
+      "low": 3.52,
+      "high": 5.71,
+      "substitutions": 3.5,
+      "deletions": 0.66,
+      "insertions": 0.39,
+      "words": 2283,
+      "utterances": 100
+     }
+    },
+    "fleurs_test 20 dB": {
+     "wer": 7.54,
+     "low": 5.51,
+     "high": 9.93,
+     "substitutions": 4.57,
+     "deletions": 0.58,
+     "insertions": 2.39,
+     "words": 1379,
+     "utterances": 60,
+     "main_voice_kept": {
+      "wer": 7.32,
+      "low": 5.35,
+      "high": 9.57,
+      "substitutions": 4.57,
+      "deletions": 0.58,
+      "insertions": 2.18,
+      "words": 1379,
+      "utterances": 60
+     }
+    },
+    "fleurs_test 10 dB": {
+     "wer": 17.33,
+     "low": 13.32,
+     "high": 21.49,
+     "substitutions": 9.93,
+     "deletions": 2.61,
+     "insertions": 4.79,
+     "words": 1379,
+     "utterances": 60,
+     "main_voice_kept": {
+      "wer": 16.39,
+      "low": 12.79,
+      "high": 20.03,
+      "substitutions": 9.93,
+      "deletions": 2.68,
+      "insertions": 3.77,
+      "words": 1379,
+      "utterances": 60
+     }
+    },
+    "fleurs_test 0 dB": {
+     "wer": 92.97,
+     "low": 88.79,
+     "high": 96.63,
+     "substitutions": 13.92,
+     "deletions": 77.08,
+     "insertions": 1.96,
+     "words": 1379,
+     "utterances": 60,
+     "main_voice_kept": {
+      "wer": 92.24,
+      "low": 87.63,
+      "high": 96.25,
+      "substitutions": 12.76,
+      "deletions": 78.17,
+      "insertions": 1.31,
+      "words": 1379,
+      "utterances": 60
+     }
+    }
+   }
+  },
+  "old_live_uncut": {
+   "label": "Whisper small, live settings, clip not cut",
+   "results": {
+    "mls_test clean": {
+     "wer": 20.11,
+     "low": 15.74,
+     "high": 24.66,
+     "substitutions": 8.94,
+     "deletions": 10.15,
+     "insertions": 1.03,
+     "words": 5460,
+     "utterances": 150,
+     "wer_old_spelling_counted": 20.13,
+     "against_old_live": {
+      "errors_left": 65.0,
+      "low": 51.0,
+      "high": 82.8
+     }
+    },
+    "fleurs_test clean": {
+     "wer": 13.4,
+     "low": 10.7,
+     "high": 16.62,
+     "substitutions": 7.97,
+     "deletions": 4.16,
+     "insertions": 1.27,
+     "words": 2283,
+     "utterances": 100,
+     "wer_old_spelling_counted": 13.45,
+     "against_old_live": {
+      "errors_left": 38.1,
+      "low": 30.6,
+      "high": 47.7
+     }
+    }
+   }
+  }
+ },
+ "speech_recognition_first": {
+  "new_live": {
+   "label": "VoiceNotes 2 live: Parakeet on whole utterances",
+   "results": {
+    "mls_test clean": {
      "wer": 6.61,
      "low": 5.05,
      "high": 8.45,
@@ -867,53 +3723,6 @@
      "substitutions": 18.85,
      "deletions": 71.14,
      "insertions": 1.96,
-     "words": 1379,
-     "utterances": 60
-    }
-   }
-  },
-  "old_file": {
-   "label": "VoiceNotes 1 files: Whisper medium",
-   "results": {
-    "mls_test clean": {
-     "wer": 6.63,
-     "low": 5.28,
-     "high": 8.13,
-     "substitutions": 4.71,
-     "deletions": 0.97,
-     "insertions": 0.95,
-     "words": 5460,
-     "utterances": 150,
-     "wer_old_spelling_counted": 6.63
-    },
-    "mls_test 10 dB": {
-     "wer": 11.88,
-     "low": 9.36,
-     "high": 14.28,
-     "substitutions": 9.35,
-     "deletions": 1.07,
-     "insertions": 1.46,
-     "words": 3283,
-     "utterances": 90
-    },
-    "fleurs_test clean": {
-     "wer": 4.73,
-     "low": 3.71,
-     "high": 5.85,
-     "substitutions": 3.46,
-     "deletions": 0.26,
-     "insertions": 1.01,
-     "words": 2283,
-     "utterances": 100,
-     "wer_old_spelling_counted": 4.73
-    },
-    "fleurs_test 10 dB": {
-     "wer": 16.97,
-     "low": 13.26,
-     "high": 20.97,
-     "substitutions": 12.69,
-     "deletions": 1.6,
-     "insertions": 2.68,
      "words": 1379,
      "utterances": 60
     }
@@ -1023,43 +3832,6 @@
      "insertions": 1.96,
      "words": 1379,
      "utterances": 60
-    }
-   }
-  },
-  "new_file_int8": {
-   "label": "VoiceNotes 2 files: Parakeet int8",
-   "results": {
-    "mls_test clean": {
-     "wer": 5.77,
-     "low": 4.56,
-     "high": 6.99,
-     "substitutions": 4.49,
-     "deletions": 0.88,
-     "insertions": 0.4,
-     "words": 5460,
-     "utterances": 150,
-     "wer_old_spelling_counted": 5.77,
-     "against_old_file": {
-      "errors_left": 87.0,
-      "low": 76.7,
-      "high": 98.0
-     }
-    },
-    "fleurs_test clean": {
-     "wer": 5.69,
-     "low": 4.6,
-     "high": 6.87,
-     "substitutions": 4.12,
-     "deletions": 0.83,
-     "insertions": 0.74,
-     "words": 2283,
-     "utterances": 100,
-     "wer_old_spelling_counted": 5.69,
-     "against_old_file": {
-      "errors_left": 120.4,
-      "low": 94.1,
-      "high": 157.6
-     }
     }
    }
   },
@@ -1246,43 +4018,6 @@
       "insertions": 1.81,
       "words": 1379,
       "utterances": 60
-     }
-    }
-   }
-  },
-  "old_live_uncut": {
-   "label": "Whisper small, live settings, clip not cut",
-   "results": {
-    "mls_test clean": {
-     "wer": 20.11,
-     "low": 15.74,
-     "high": 24.66,
-     "substitutions": 8.94,
-     "deletions": 10.15,
-     "insertions": 1.03,
-     "words": 5460,
-     "utterances": 150,
-     "wer_old_spelling_counted": 20.13,
-     "against_old_live": {
-      "errors_left": 65.0,
-      "low": 51.0,
-      "high": 82.8
-     }
-    },
-    "fleurs_test clean": {
-     "wer": 13.4,
-     "low": 10.7,
-     "high": 16.62,
-     "substitutions": 7.97,
-     "deletions": 4.16,
-     "insertions": 1.27,
-     "words": 2283,
-     "utterances": 100,
-     "wer_old_spelling_counted": 13.45,
-     "against_old_live": {
-      "errors_left": 38.1,
-      "low": 30.6,
-      "high": 47.7
      }
     }
    }
@@ -2002,32 +4737,32 @@
    },
    "fleurs_test new_file": {
     "raw": {
-     "wer": 5.21,
-     "low": 4.12,
-     "high": 6.39,
+     "wer": 5.08,
+     "low": 3.99,
+     "high": 6.23,
      "substitutions": 3.85,
      "deletions": 0.61,
-     "insertions": 0.74,
+     "insertions": 0.61,
      "words": 2283,
      "utterances": 100
     },
     "correct_full": {
-     "wer": 5.3,
-     "low": 4.23,
-     "high": 6.46,
+     "wer": 5.17,
+     "low": 4.11,
+     "high": 6.29,
      "substitutions": 3.94,
      "deletions": 0.61,
-     "insertions": 0.74,
+     "insertions": 0.61,
      "words": 2283,
      "utterances": 100
     },
     "as_saved": {
-     "wer": 5.3,
-     "low": 4.23,
-     "high": 6.46,
+     "wer": 5.17,
+     "low": 4.11,
+     "high": 6.29,
      "substitutions": 3.94,
      "deletions": 0.61,
-     "insertions": 0.74,
+     "insertions": 0.61,
      "words": 2283,
      "utterances": 100
     }

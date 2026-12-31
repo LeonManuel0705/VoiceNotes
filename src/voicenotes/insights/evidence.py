@@ -10,7 +10,7 @@ from operator import attrgetter
 from ..text.sentences import is_sentence_end, word_set
 from .answers import Task
 from .corrections import corrected_date, only_objects, settled, with_date
-from .dates import dates_in
+from .dates import LATER, dates_in
 from .passages import Passage, Place
 
 TOKEN = re.compile(r"\w+")
@@ -18,7 +18,11 @@ POINTS_BACK = re.compile(
     r"(?:(?:Und|And|Also) )?(?:[Dd](?:ie|as|en|er|em)|[Ii]t|[Tt]h(?:ey|em|at|ose|is|ese)) [a-zäöü]"
 )
 PAGE_AT_END = re.compile(r"\d+\.")
-NUMBERED = word_set("seite aufgabe nummer kapitel übung zeile page exercise question chapter number")
+BETWEEN_NUMBERS = word_set("und bis and to")
+NUMBERED = word_set(
+    "seite seiten aufgabe aufgaben nummer kapitel übung übungen zeile page pages exercise exercises question "
+    "questions chapter chapters number"
+)
 SHORTEST_QUOTE = 3
 ENOUGH_OF_QUOTE = 0.8
 SLACK = 3
@@ -134,10 +138,15 @@ class Evidence:
             return f"{before.text} {sentence.text}"
         return sentence.text
 
+    def is_about_later(self, index: int) -> bool:
+        return any(LATER.search(sentence.text) for sentence in self._nearby(index))
+
+    def _nearby(self, index: int) -> list[Sentence]:
+        return self._sentences[max(0, index - SENTENCES_BEFORE) : index + SENTENCES_AFTER + 1]
+
     def context(self, index: int) -> str:
-        nearby = self._sentences[max(0, index - SENTENCES_BEFORE) : index + SENTENCES_AFTER + 1]
         lines = []
-        for speaker, group in groupby(nearby, key=attrgetter("speaker")):
+        for speaker, group in groupby(self._nearby(index), key=attrgetter("speaker")):
             text = " ".join(sentence.text for sentence in group)
             lines.append(f"{speaker}: {text}" if speaker else text)
         return "\n".join(lines)
@@ -228,8 +237,12 @@ def _sentence_ranges(tokens: Sequence[str]) -> Iterator[tuple[int, int]]:
 
 
 def _ends_with_page(tokens: Sequence[str], index: int) -> bool:
-    numbered = index > 0 and tokens[index - 1].lower() in NUMBERED and PAGE_AT_END.fullmatch(tokens[index])
-    return bool(numbered) and tokens[index + 1][0].isupper()
+    if not PAGE_AT_END.fullmatch(tokens[index]) or not tokens[index + 1][0].isupper():
+        return False
+    before = index - 1
+    while before > 0 and (tokens[before].strip(",").isdigit() or tokens[before] in BETWEEN_NUMBERS):
+        before -= 1
+    return before >= 0 and tokens[before].lower() in NUMBERED
 
 
 def _words(text: str) -> list[str]:

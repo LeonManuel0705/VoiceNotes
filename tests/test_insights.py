@@ -17,6 +17,11 @@ LESSON = [
     "Zur Hausaufgabe. Bis Donnerstag bearbeitet ihr bitte im Buch auf Seite 84 die Aufgaben 2 und 3.",
     "Die Klausur ist am 22. Januar in der dritten Stunde. Bringt bitte einen Taschenrechner mit.",
 ]
+START = [
+    "Guten Morgen, heute geht es um die Zellatmung und um die 38 ATP aus dem Lehrbuch.",
+    "Die Glykolyse läuft im Zellplasma ab, und dafür braucht die Zelle keinen Sauerstoff.",
+    "Der Citratzyklus läuft dann in den Mitochondrien ab, das sind die Kraftwerke der Zelle.",
+]
 HOMEWORK = "Bis Donnerstag bearbeitet ihr bitte im Buch auf Seite 84 die Aufgaben 2 und 3."
 
 
@@ -78,7 +83,7 @@ def test_result_has_the_insights_shape():
     points = ["Es gibt 38 ATP.", "Es gibt 38 ATP."]
     model = FakeModel(overview(key_points=points, topics=["Zellatmung"]), tasks())
     steps = []
-    assert summarise(model, lesson(), steps.append) == {
+    assert summarise(model, lesson(*START), steps.append) == {
         "summary": "Es geht um Zellatmung.",
         "key_points": ["Es gibt 38 ATP."],
         "tasks": [],
@@ -99,8 +104,9 @@ def test_tasks_need_a_quote_from_the_transcript_and_keep_its_order():
 
 
 def test_wording_that_adds_something_is_replaced_by_what_was_said():
-    quote = "Bringt bitte einen Taschenrechner mit."
-    assert found_tasks(("Taschenrechner und Lineal mitbringen", quote)) == [quote]
+    quote = "Bringt bitte morgen einen Taschenrechner mit."
+    note = lesson(*START, quote)
+    assert found_tasks(("Taschenrechner und Lineal mitbringen", quote), note=note) == [quote]
 
 
 @pytest.mark.parametrize(
@@ -140,7 +146,7 @@ def test_edited_segment_keeps_the_time_of_the_sentence():
 
 
 def test_sentence_across_two_segments_belongs_to_the_first():
-    note = lesson(*LESSON, "Gut. Lest bitte bis Freitag", "das ganze Kapitel vier.")
+    note = lesson(*START, "Gut. Lest bitte bis Freitag", "das ganze Kapitel vier.")
     sentence = "Lest bitte bis Freitag das ganze Kapitel vier."
     model = FakeModel(overview(), tasks(("Kapitel", sentence)))
     assert summarise(model, note)["tasks"] == [{"text": sentence, "segment_id": 3, "start": 30.5}]
@@ -161,7 +167,7 @@ def test_sentence_across_two_segments_belongs_to_the_first():
 def test_german_exam_announcements_are_recognised(sentence):
     assert announces_exam(sentence)
     verdict = {sentence: ASSIGNED | {"when": "now"}}
-    assert found_tasks(("Klausur", sentence), note=lesson(*LESSON, sentence), verdicts=verdict) == [sentence]
+    assert found_tasks(("Klausur", sentence), note=lesson(*START, sentence), verdicts=verdict) == [sentence]
 
 
 @pytest.mark.parametrize(
@@ -215,7 +221,7 @@ def test_clear_exam_dates_need_no_judge(sentence):
     ],
 )
 def test_doubtful_exam_dates_are_not_listed_against_the_judge(sentence, following):
-    note = lesson(*LESSON, f"{sentence} {following}")
+    note = lesson(*START, f"{sentence} {following}")
     assert found_tasks(("Prüfung", sentence), note=note, verdicts={sentence: NOTHING}) == []
 
 
@@ -224,7 +230,7 @@ EXAM = "Wir schreiben am Montag die Klausur."
 
 
 def talk(*turns):
-    turns = [(TEACHER, " ".join(LESSON)), *turns]
+    turns = [(TEACHER, " ".join(START)), *turns]
     segments = [segment(index, who, text) for index, (who, text) in enumerate(turns)]
     return make_note(segments=segments, speakers=[speaker(1), speaker(2)], insights=None)
 
@@ -243,8 +249,9 @@ def talk(*turns):
 )
 def test_other_dates_nearby_leave_the_exam_to_the_judge(turns):
     note = talk((TEACHER, EXAM), *turns)
-    assert found_tasks(note=note) == [EXAM]
-    assert found_tasks(note=note, verdicts={EXAM: NOTHING}) == []
+    others = {text: NOTHING for _, text in turns}
+    assert found_tasks(note=note, verdicts=others) == [EXAM]
+    assert found_tasks(note=note, verdicts=others | {EXAM: NOTHING}) == []
 
 
 @pytest.mark.parametrize(
@@ -271,6 +278,14 @@ def test_questions_and_groans_raise_no_doubt(turns):
 def test_other_dates_nearby_leave_the_homework_alone(turns):
     homework = "Lest bis Montag Seite 12."
     assert found_tasks(("Seite 12", homework), note=talk((TEACHER, homework), *turns)) == [homework]
+
+
+def test_a_date_alone_is_not_a_task():
+    note = talk(
+        (TEACHER, "Lest bis Montag Seite 12."), (STUDENT, "Nein, bis Dienstag!"), (TEACHER, "Montag.")
+    )
+    pairs = [("Seite 12", "Lest bis Montag Seite 12."), ("Bis Dienstag", "Nein, bis Dienstag!")]
+    assert found_tasks(*pairs, note=note) == ["Lest bis Montag Seite 12."]
 
 
 @pytest.mark.parametrize(
@@ -304,6 +319,10 @@ def test_the_speaker_can_correct_the_exam_date(correction):
             "Wir schreiben am Mittwoch die Klausur.",
         ),
         (
+            "Wir schreiben am Montag die Klausur. Nein, Moment, am Mittwoch, am Montag ist der Raum belegt.",
+            "Wir schreiben am Mittwoch die Klausur.",
+        ),
+        (
             "Wir schreiben am 9. Dezember, ach nein, am 12. Dezember.",
             "Wir schreiben am 12. Dezember.",
         ),
@@ -323,7 +342,7 @@ def test_the_speaker_can_correct_the_exam_date(correction):
     ],
 )
 def test_corrected_date_replaces_the_wrong_one(said, expected):
-    note = lesson(*LESSON, said)
+    note = lesson(*START, said)
     model = FakeModel(overview(), tasks(("Termin am Montag", " ".join(said.split()[:6]))))
     [task] = summarise(model, note)["tasks"]
     assert task == {"text": expected, "segment_id": 3, "start": 30.0}
@@ -336,11 +355,54 @@ def test_quote_of_a_correction_points_to_the_corrected_sentence():
 
 def test_exam_date_is_found_even_if_the_model_overlooks_it():
     sentence = "Und bitte merken: Wir schreiben am 9. Dezember."
-    assert found_tasks(note=lesson(*LESSON, sentence)) == [sentence]
+    assert found_tasks(note=lesson(*START, sentence)) == [sentence]
+
+
+def test_things_to_bring_count_as_a_task():
+    sentence = "Morgen messen wir, bringt also bitte ein Lineal mit."
+    verdict = {"who": "students", "when": "bring", "valid": "yes"}
+    note = lesson(*START, sentence)
+    assert found_tasks(("Lineal", sentence), note=note, verdicts={sentence: verdict}) == [sentence]
+    for change in ({"who": "teacher"}, {"who": "others"}, {"valid": "no"}):
+        assert found_tasks(("Lineal", sentence), note=note, verdicts={sentence: verdict | change}) == []
+
+
+@pytest.mark.parametrize("language", ["de", "en"])
+def test_judge_can_tell_bringing_from_doing_something_together(language):
+    model = FakeModel(overview(), tasks(("Aufgaben 2 und 3", HOMEWORK)))
+    summarise(model, lesson(language=language))
+    assert '"bring" (' in model.judged[0] and '"together" (' in model.judged[0]
+
+
+def test_homework_is_found_even_if_the_model_overlooks_it():
+    assert found_tasks(note=lesson(*START, HOMEWORK, "Ihr wart am Montag laut.")) == [
+        HOMEWORK,
+        "Ihr wart am Montag laut.",
+    ]
+    verdicts = {"laut": NOTHING}
+    assert found_tasks(note=lesson(*START, HOMEWORK, "Ihr wart am Montag laut."), verdicts=verdicts) == [
+        HOMEWORK
+    ]
+
+
+def test_work_without_a_later_time_nearby_is_no_task():
+    sentence = "Schreibt den Gedanken bitte in euer Heft."
+    model = FakeModel(overview(), tasks(("Gedanken aufschreiben", sentence)))
+    assert summarise(model, lesson(*START, sentence, "Gut."))["tasks"] == []
+    assert model.judged == []
+    note = lesson(*START, "Das ist für die nächste Stunde.", sentence)
+    assert found_tasks(("Gedanken aufschreiben", sentence), note=note) == [sentence]
+
+
+def test_languages_without_known_dates_leave_the_time_to_the_judge():
+    sentence = "Lisez le chapitre quatre pour jeudi."
+    pairs = [("Lire le chapitre quatre", sentence)]
+    assert found_tasks(*pairs, note=lesson(*START, sentence, language="fr")) == ["Lire le chapitre quatre"]
+    assert found_tasks(*pairs, note=lesson(*START, sentence, language="en")) == []
 
 
 def test_exam_date_counts_as_a_task():
-    verdicts = {"Klausur": {"who": "teacher", "when": "exam", "valid": "yes"}}
+    verdicts = {"Klausur": {"who": "teacher", "when": "exam", "valid": "yes"}, HOMEWORK: NOTHING}
     exam = "Die Klausur ist am 22. Januar in der dritten Stunde."
     assert found_tasks(("Klausur", exam), verdicts=verdicts) == [exam]
 
@@ -354,6 +416,9 @@ def test_exam_date_counts_as_a_task():
         "Der Test am Montag fällt aus.",
         "Wer möchte, liest bis Montag das ganze Buch.",
         "Das sollte eigentlich am Montag fertig sein.",
+        "Bis Montag gibt es keine Hausaufgaben.",
+        "Ihr habt bis Montag nichts auf.",
+        "There is no homework for Monday.",
         "You don't need to hand that in on Monday.",
         "You can skip page 12 for Monday.",
         "Könnt ihr das bis Montag machen?",
@@ -361,7 +426,7 @@ def test_exam_date_counts_as_a_task():
 )
 def test_waived_tasks_and_questions_never_reach_the_model(sentence):
     model = FakeModel(overview(), tasks(("Aufgabe", sentence)))
-    assert summarise(model, lesson(*LESSON, sentence))["tasks"] == []
+    assert summarise(model, lesson(*START, sentence))["tasks"] == []
     assert model.judged == []
 
 
@@ -371,7 +436,7 @@ def test_waived_tasks_and_questions_never_reach_the_model(sentence):
         "Unterstreicht bis Montag alle Adjektive im Text.",
         "Streicht bis Montag im Text alle Nebensätze an.",
         "Ihr müsst bis Freitag das Gedicht auswendig können und nicht nur ablesen.",
-        "Ihr müsst Seite 12 lesen und dabei nicht spicken.",
+        "Ihr müsst bis Montag Seite 12 lesen und dabei nicht spicken.",
         "Ihr müsst bis Montag nicht mehr als eine Seite schreiben.",
         "Eigentlich reicht es, wenn ihr bis Montag Seite 12 lest.",
         "Lest bis Montag das Kapitel über das freiwillige soziale Jahr.",
@@ -385,7 +450,7 @@ def test_waived_tasks_and_questions_never_reach_the_model(sentence):
 )
 def test_homework_that_only_sounds_waived_reaches_the_judge(sentence):
     assert without_waived(sentence) == sentence
-    assert found_tasks(("Aufgabe", sentence), note=lesson(*LESSON, sentence)) == [sentence]
+    assert found_tasks(("Aufgabe", sentence), note=lesson(*START, sentence)) == [sentence]
 
 
 @pytest.mark.parametrize(
@@ -405,6 +470,11 @@ def test_homework_that_only_sounds_waived_reaches_the_judge(sentence):
             "alle lesen bis Montag Seite 12.",
         ),
         ("Wer möchte, liest bis Montag das ganze Buch.", ""),
+        ("Wer eine Gitarre hat, darf sie am Freitag gern mitbringen, das ist aber kein Muss.", ""),
+        ("Lest Seite 12 bis Montag, ach nein, das lassen wir weg.", ""),
+        ("Read page 12 for Monday, but it is optional.", ""),
+        ("Macht Aufgabe 3 bis Montag, Aufgabe 4, die könnt ihr weglassen.", "Macht Aufgabe 3 bis Montag."),
+        ("Ihr müsst am Freitag nichts mitbringen.", ""),
         ("Lest bis Montag Seite 12, wenn ihr wollt.", ""),
         ("Die Aufgabe 4, die könnt ihr weglassen.", ""),
         ("Die Aufgabe 4 könnt ihr weglassen, die machen wir zusammen in der Stunde.", ""),
@@ -415,7 +485,7 @@ def test_homework_that_only_sounds_waived_reaches_the_judge(sentence):
 def test_only_the_part_that_still_holds_is_judged(sentence, remaining):
     assert without_waived(sentence) == remaining
     model = FakeModel(overview(), tasks(("Aufgabe", sentence)))
-    found = summarise(model, lesson(*LESSON, sentence))["tasks"]
+    found = summarise(model, lesson(*START, sentence))["tasks"]
     assert [task["text"] for task in found] == ([sentence] if remaining else [])
     assert [question.splitlines()[-1].split("Satz: ")[-1] for question in model.judged] == (
         [remaining] if remaining else []
@@ -425,36 +495,49 @@ def test_only_the_part_that_still_holds_is_judged(sentence, remaining):
 @pytest.mark.parametrize("quote", ["Lest bitte bis Montag die Seite 40.", "Lest das wirklich gründlich."])
 def test_question_of_a_student_does_not_take_the_place_of_the_homework(quote):
     question = "Müssen wir die Seite 40 bis Montag lesen oder nur überfliegen?"
-    note = lesson(*LESSON, f"Lest bitte bis Montag die Seite 40. {question} Lest das wirklich gründlich.")
+    note = lesson(*START, f"Lest bitte bis Montag die Seite 40. {question} Lest das wirklich gründlich.")
     assert found_tasks(("Seite 40 bis Montag lesen", quote), note=note) == ["Seite 40 bis Montag lesen"]
+
+
+@pytest.mark.parametrize(
+    ("text", "count"),
+    [
+        ("Macht bis Montag Seite 40. Müssen wir das abgeben?", 2),
+        ("Macht bis Montag die Aufgaben 2 und 3. Gibt es Fragen?", 2),
+        ("Das war im 19. Jahrhundert so.", 1),
+        ("Wir treffen uns zur 3. Stunde.", 1),
+    ],
+)
+def test_page_number_can_end_a_sentence(text, count):
+    assert len(evidence_of(text).indices(bool)) == count
 
 
 def test_homework_at_the_end_of_a_long_list_is_judged():
     homework = "Lest bis Montag das Kapitel zu Ende."
-    others = [f"Schlagt bitte Seite {number} im Buch auf." for number in range(20, 70)]
+    others = [f"Schlagt bis dahin bitte Seite {number} auf." for number in range(20, 70)]
     pairs = [(text, text) for text in (homework, *others, HOMEWORK, others[0].replace("20", "99"))]
-    note = lesson(*LESSON, " ".join(quote for _, quote in pairs))
+    note = lesson(*START, " ".join(quote for _, quote in pairs))
     model = FakeModel(overview(), tasks(*pairs), verdicts={"Schlagt": ASSIGNED | {"when": "now"}})
-    assert [task["text"] for task in summarise(model, note)["tasks"]] == [HOMEWORK, homework]
+    assert [task["text"] for task in summarise(model, note)["tasks"]] == [homework, HOMEWORK]
     assert len(model.judged) == MOST_CANDIDATES
 
 
 def test_moved_deadline_is_taken_from_the_sentence_with_the_new_date():
     old = "Das sollte eigentlich am Montag fertig sein."
-    note = lesson(*LESSON, f"{old} Gebt den Aufsatz am Freitag ab.")
+    note = lesson(*START, f"{old} Gebt den Aufsatz am Freitag ab.")
     assert found_tasks(("Aufsatz bis Freitag", old), note=note) == ["Aufsatz bis Freitag"]
 
 
 def test_only_the_assigning_sentence_of_a_long_quote_is_kept():
     text = "Zeichnet die Karte bis Montag fertig. Die ist ja wirklich schön geworden."
-    assert found_tasks(("Karte fertig zeichnen", text), note=lesson(*LESSON, text)) == [
+    assert found_tasks(("Karte fertig zeichnen", text), note=lesson(*START, text)) == [
         "Zeichnet die Karte bis Montag fertig."
     ]
 
 
 def test_sentence_that_points_back_is_shown_with_the_one_before():
     text = "Eure Karten sind noch nicht fertig. Die zeichnet ihr bitte bis Montag zu Ende."
-    note = lesson(*LESSON, text)
+    note = lesson(*START, text)
     assert found_tasks(("Karten zeichnen", "Die zeichnet ihr bitte bis Montag zu Ende."), note=note) == [text]
 
 
@@ -468,7 +551,8 @@ def test_judge_sees_the_sentence_in_its_context():
 
 
 def test_task_with_a_wrong_date_is_replaced_by_what_was_said():
-    assert found_tasks(("Klausur am 23. Januar", "Die Klausur ist am 22. Januar")) == [
+    note = lesson(*START, LESSON[2])
+    assert found_tasks(("Klausur am 23. Januar", "Die Klausur ist am 22. Januar"), note=note) == [
         "Die Klausur ist am 22. Januar in der dritten Stunde."
     ]
 
@@ -479,7 +563,7 @@ def test_vague_task_is_replaced_by_the_sentence_with_the_details():
 
 def test_deadline_in_the_next_sentence_is_found():
     quote = "Dazu schreibt ihr ein Protokoll mit Deutung."
-    note = lesson(*LESSON, f"{quote} Das Protokoll gebt ihr bis Freitag ab.")
+    note = lesson(*START, f"{quote} Das Protokoll gebt ihr bis Freitag ab.")
     assert found_tasks(("Protokoll zum Hefeversuch abgeben", quote), note=note) == [
         quote,
         "Das Protokoll gebt ihr bis Freitag ab.",

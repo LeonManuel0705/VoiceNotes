@@ -3,6 +3,8 @@ from __future__ import annotations
 from collections.abc import Sequence
 
 from .answers import Task
+from .corrections import names_only_a_date
+from .dates import asks_for_later
 from .evidence import Evidence, says_the_same
 from .exams import announces_exam, is_certain
 from .interview import Interview
@@ -17,7 +19,8 @@ def confirmed_tasks(tasks: Sequence[Task], evidence: Evidence, interview: Interv
         index = evidence.best_sentence(task)
         if index is not None:
             wording.setdefault(index, task.text)
-    strongest = sorted(wording, key=lambda index: (evidence.is_dated(index), index), reverse=True)
+    named = {*wording, *evidence.indices(asks_for_later)}
+    strongest = sorted(named, key=lambda index: (evidence.is_dated(index), index), reverse=True)
     candidates = {*strongest[:MOST_CANDIDATES], *evidence.indices(announces_exam)}
     judged = {index: _is_assigned(index, evidence, interview) for index in sorted(candidates)}
     for index in [index for index, assigned in judged.items() if assigned]:
@@ -34,7 +37,9 @@ def confirmed_tasks(tasks: Sequence[Task], evidence: Evidence, interview: Interv
 
 def _is_assigned(index: int, evidence: Evidence, interview: Interview) -> bool:
     sentence = without_waived(evidence.sentence(index))
-    if not sentence or sentence.endswith("?"):
+    if not sentence or sentence.endswith("?") or names_only_a_date(sentence):
+        return False
+    if interview.knows_dates and not evidence.is_about_later(index):
         return False
     if announces_exam(sentence) and is_certain(sentence, evidence.following(index)):
         return True

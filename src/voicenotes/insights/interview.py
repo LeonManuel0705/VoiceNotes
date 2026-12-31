@@ -2,8 +2,10 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+from ..text.cleanup import base_language
 from ..types import LanguageModel
 from .answers import AnswerError, parse_verdict
+from .dates import LANGUAGES_WITH_DATES
 from .errors import InsightsError
 from .prompts import Prompts, prompts_for
 
@@ -13,9 +15,11 @@ VERDICT_TOKENS = 40
 
 class Interview:
     prompts: Prompts
+    knows_dates: bool
 
     def __init__(self, model: LanguageModel, language: str | None) -> None:
         self.prompts, self._language = prompts_for(language)
+        self.knows_dates = base_language(language) in LANGUAGES_WITH_DATES
         self._model = model
         self._system = self.prompts.system.format(language=self._language)
 

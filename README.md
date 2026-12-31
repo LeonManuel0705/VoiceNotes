@@ -91,7 +91,8 @@ The scripts are in [bench](bench). All results, including the bad ones, are in
 * When two people talk at the same time, only one of them is written down properly.
 * In loud chatter the speech model sometimes puts English phrases into a German text that nobody said.
 * Someone who says two words in a whole lesson may end up under a different name.
-* The homework list misses things. It would rather leave one out than invent one.
+* The homework list is a help, not a promise. On eight lessons written for the test it found 6 of 10 tasks,
+  and 2 of its 8 entries were wrong. One click shows the sentence behind each of them.
 * The summary is written by a small model and can be wrong. The transcript is next to it for a reason.
 
 ## Privacy

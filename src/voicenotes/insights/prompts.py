@@ -93,14 +93,16 @@ Beurteile nur diesen einen Satz daraus:
 
 "who": Wer soll etwas tun? "students" (die Schüler, die angesprochen werden), "teacher", \
 "others" (eine andere Klasse, frühere Schüler, Dritte) oder "nobody"
-"when": "home" (selbst nach der Stunde oder zur nächsten Stunde), "now" (jetzt in dieser Stunde), \
+"when": "home" (selbst nach der Stunde oder zur nächsten Stunde), \
+"bring" (zu einem späteren Termin mitbringen, dabeihaben oder anziehen), "now" (jetzt in dieser Stunde), \
 "together" (gemeinsam in einer späteren Stunde), "exam" (Termin einer Prüfung) oder "past"
 "valid": "yes" oder "no" (gestrichen, erlassen, freiwillig oder noch offen)
 
 Beispiele:
 Lest bis Montag Seite 12. {{"who": "students", "when": "home", "valid": "yes"}}
-Bringt am Mittwoch bitte alle Kleber mit. {{"who": "students", "when": "home", "valid": "yes"}}
-Ich bringe euch dafür Papier mit. {{"who": "teacher", "when": "home", "valid": "yes"}}
+Am Mittwoch basteln wir, bringt dafür bitte alle Kleber mit. \
+{{"who": "students", "when": "bring", "valid": "yes"}}
+Ich bringe euch dafür Papier mit. {{"who": "teacher", "when": "bring", "valid": "yes"}}
 Schlagt bitte Seite 12 auf. {{"who": "students", "when": "now", "valid": "yes"}}
 Am Dienstag experimentieren wir wieder. {{"who": "students", "when": "together", "valid": "yes"}}
 Aufgabe 7 lassen wir weg. {{"who": "students", "when": "home", "valid": "no"}}
@@ -159,14 +161,16 @@ Judge only this one sentence from it:
 
 "who": Who has to do something? "students" (the ones spoken to), "teacher", \
 "others" (another class, earlier students, somebody else) or "nobody"
-"when": "home" (by themselves after the lesson or for the next one), "now" (during this lesson), \
+"when": "home" (by themselves after the lesson or for the next one), \
+"bring" (bring along, have with them or wear on a later day), "now" (during this lesson), \
 "together" (jointly in a later lesson), "exam" (the date of an exam) or "past"
 "valid": "yes" or "no" (cancelled, waived, voluntary or undecided)
 
 Examples:
 Read page 12 by Monday. {{"who": "students", "when": "home", "valid": "yes"}}
-Everybody please bring some glue on Wednesday. {{"who": "students", "when": "home", "valid": "yes"}}
-I will bring the paper for it. {{"who": "teacher", "when": "home", "valid": "yes"}}
+We will do crafts on Wednesday, so everybody please bring some glue. \
+{{"who": "students", "when": "bring", "valid": "yes"}}
+I will bring the paper for it. {{"who": "teacher", "when": "bring", "valid": "yes"}}
 Please open page 12. {{"who": "students", "when": "now", "valid": "yes"}}
 On Tuesday we will do experiments again. {{"who": "students", "when": "together", "valid": "yes"}}
 Leave out question 7. {{"who": "students", "when": "home", "valid": "no"}}

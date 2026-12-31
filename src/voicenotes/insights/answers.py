@@ -62,7 +62,7 @@ def parse_tasks(raw: str) -> tuple[Task, ...]:
 def parse_verdict(raw: str) -> bool:
     fields = _read_object(THOUGHTS.sub("", raw))
     who, when = fields.get("who"), fields.get("when")
-    is_homework = who == "students" and when == "home"
+    is_homework = who == "students" and when in ("home", "bring")
     is_exam = who in ("students", "teacher") and when == "exam"
     return fields.get("valid") == "yes" and (is_homework or is_exam)
 

@@ -4,7 +4,7 @@ import re
 
 from ..text.sentences import word_set
 from .dates import DATE
-from .exams import EXAM, OBJECTIONS
+from .exams import EXAM, OBJECTIONS, WRITING
 
 ONLY_OBJECTIONS = re.compile(rf"{OBJECTIONS}[\s.!…]*", re.IGNORECASE)
 OBJECTION_AT_START = re.compile(rf"{OBJECTIONS}[\s,.:;!…]+", re.IGNORECASE)
@@ -18,14 +18,22 @@ def only_objects(sentence: str) -> bool:
     return bool(ONLY_OBJECTIONS.fullmatch(sentence))
 
 
+def names_only_a_date(sentence: str) -> bool:
+    if EXAM.search(sentence) or WRITING.search(sentence):
+        return False
+    others = re.sub(OBJECTIONS, " ", DATE.sub(" ", sentence), flags=re.IGNORECASE)
+    return LINKING_WORDS.issuperset(re.findall(r"\w+", others.lower()))
+
+
 def corrected_date(sentence: str) -> re.Match[str] | None:
     objection = OBJECTION_AT_START.match(sentence)
-    dates = list(DATE.finditer(sentence))
-    if objection is None or len(dates) != 1 or sentence.endswith("?"):
+    date = DATE.search(sentence, objection.end()) if objection else None
+    if objection is None or date is None or sentence.endswith("?"):
         return None
-    others = f"{sentence[objection.end() : dates[0].start()]} {sentence[dates[0].end() :]}"
+    after = re.split(r"[,;:]", sentence[date.end() :])[0]
+    others = f"{sentence[objection.end() : date.start()]} {after}"
     words = re.findall(r"\w+", EXAM.sub(" ", others).lower())
-    return dates[0] if LINKING_WORDS.issuperset(words) else None
+    return date if LINKING_WORDS.issuperset(words) else None
 
 
 def with_date(sentence: str, date: str) -> str | None:
